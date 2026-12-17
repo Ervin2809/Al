@@ -304,6 +304,7 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 .tab.daftar::before{transform:translateX(100%)}
 .tab button{position:relative;padding:9px;font-weight:700;font-size:12px;letter-spacing:.05em;color:#8f9ac8}.tab button[aria-pressed=true]{color:#fff}
 #google{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;padding:13px;border-radius:13px;background:#fff;color:#1f1f1f;font-weight:600;font-size:14px}
+#google-gsi{display:flex;justify-content:center;color-scheme:light}
 .atau{display:flex;align-items:center;gap:10px;color:#6d77a8;font-size:11px;margin:16px 0 2px}.atau::before,.atau::after{content:"";flex:1;height:1px;background:#232f66}
 .lbl{display:flex;justify-content:space-between;margin:14px 0 6px;font-size:11px;font-weight:600;color:#8f9ac8}.lbl button{color:#4d86ff;font-size:11px;font-weight:600}
 .isian{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #232f66;border-radius:13px;background:#0a0e26}
@@ -328,6 +329,7 @@ body:has(#akun:not([hidden])) .wa,body:has(#akun:not([hidden])) footer,body:has(
   <div id="belum">
   <div class="tab"><button data-mode="masuk" aria-pressed="true">MASUK</button><button data-mode="daftar" aria-pressed="false">DAFTAR</button></div>
   <button id="google"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDQuNTkgNC4yMWE2My4yOCA2My4yOCAwIDAwNC4zMyAxMjAuOSA2Ny42IDY3LjYgMCAwMDMyLjM2LjM1IDU3LjEzIDU3LjEzIDAgMDAyNS45LTEzLjQ2IDU3LjQ0IDU3LjQ0IDAgMDAxNi0yNi4yNiA3NC4zMyA3NC4zMyAwIDAwMS42MS0zMy41OEg2NS4yN3YyNC42OWgzNC40N2EyOS43MiAyOS43MiAwIDAxLTEyLjY2IDE5LjUyIDM2LjE2IDM2LjE2IDAgMDEtMTMuOTMgNS41IDQxLjI5IDQxLjI5IDAgMDEtMTUuMSAwQTM3LjE2IDM3LjE2IDAgMDE0NCA5NS43NGEzOS4zIDM5LjMgMCAwMS0xNC41LTE5LjQyIDM4LjMxIDM4LjMxIDAgMDEwLTI0LjYzIDM5LjI1IDM5LjI1IDAgMDE5LjE4LTE0LjkxQTM3LjE3IDM3LjE3IDAgMDE3Ni4xMyAyN2EzNC4yOCAzNC4yOCAwIDAxMTMuNjQgOHE1LjgzLTUuOCAxMS42NC0xMS42M2MyLTIuMDkgNC4xOC00LjA4IDYuMTUtNi4yMkE2MS4yMiA2MS4yMiAwIDAwODcuMiA0LjU5YTY0IDY0IDAgMDAtNDIuNjEtLjM4eiIvPjxwYXRoIGZpbGw9IiNlMzM2MjkiIGQ9Ik00NC41OSA0LjIxYTY0IDY0IDAgMDE0Mi42MS4zNyA2MS4yMiA2MS4yMiAwIDAxMjAuMzUgMTIuNjJjLTIgMi4xNC00LjExIDQuMTQtNi4xNSA2LjIyUTk1LjU4IDI5LjIzIDg5Ljc3IDM1YTM0LjI4IDM0LjI4IDAgMDAtMTMuNjQtOCAzNy4xNyAzNy4xNyAwIDAwLTM3LjQ2IDkuNzQgMzkuMjUgMzkuMjUgMCAwMC05LjE4IDE0LjkxTDguNzYgMzUuNkE2My41MyA2My41MyAwIDAxNDQuNTkgNC4yMXoiLz48cGF0aCBmaWxsPSIjZjhiZDAwIiBkPSJNMy4yNiA1MS41YTYyLjkzIDYyLjkzIDAgMDE1LjUtMTUuOWwyMC43MyAxNi4wOWEzOC4zMSAzOC4zMSAwIDAwMCAyNC42M3EtMTAuMzYgOC0yMC43MyAxNi4wOGE2My4zMyA2My4zMyAwIDAxLTUuNS00MC45eiIvPjxwYXRoIGZpbGw9IiM1ODdkYmQiIGQ9Ik02NS4yNyA1Mi4xNWg1OS41MmE3NC4zMyA3NC4zMyAwIDAxLTEuNjEgMzMuNTggNTcuNDQgNTcuNDQgMCAwMS0xNiAyNi4yNmMtNi42OS01LjIyLTEzLjQxLTEwLjQtMjAuMS0xNS42MmEyOS43MiAyOS43MiAwIDAwMTIuNjYtMTkuNTRINjUuMjdjLS4wMS04LjIyIDAtMTYuNDUgMC0yNC42OHoiLz48cGF0aCBmaWxsPSIjMzE5ZjQzIiBkPSJNOC43NSA5Mi40cTEwLjM3LTggMjAuNzMtMTYuMDhBMzkuMyAzOS4zIDAgMDA0NCA5NS43NGEzNy4xNiAzNy4xNiAwIDAwMTQuMDggNi4wOCA0MS4yOSA0MS4yOSAwIDAwMTUuMSAwIDM2LjE2IDM2LjE2IDAgMDAxMy45My01LjVjNi42OSA1LjIyIDEzLjQxIDEwLjQgMjAuMSAxNS42MmE1Ny4xMyA1Ny4xMyAwIDAxLTI1LjkgMTMuNDcgNjcuNiA2Ny42IDAgMDEtMzIuMzYtLjM1IDYzIDYzIDAgMDEtMjMtMTEuNTlBNjMuNzMgNjMuNzMgMCAwMTguNzUgOTIuNHoiLz48L3N2Zz4=" width="20" height="20" alt="">Lanjutkan dengan Google</button>
+    <div id="google-gsi"></div>
   <div class="atau">atau</div>
   <form id="form-akun">
     <div id="baris-email" hidden><label class="lbl" for="email">Email</label><div class="isian"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="email" type="email" autocomplete="email" placeholder="email@contoh.com"></div></div>
@@ -1282,6 +1284,38 @@ $("form-akun").onsubmit = async e => { e.preventDefault();
   } catch (err) { info(err.message); }
 };
 $("google").onclick = async () => { try { await DB.masukGoogle(); await selesaiMasuk(); } catch (e) { info(e.message); } };
+// Login Google langsung di web, supaya layar Google menampilkan domain toko, bukan domain Supabase.
+// Hanya di domain yang terdaftar di "Authorized JavaScript origins"; selain itu tombol lama (redirect) tetap dipakai.
+const GOOGLE_ID = "344366471605-1sepon7gsrvurcfiie64jct5p4eivtgb.apps.googleusercontent.com";
+async function pasangGoogle(){
+  const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
+  const nonce = hex(crypto.getRandomValues(new Uint8Array(32)));
+  google.accounts.id.initialize({
+    client_id: GOOGLE_ID,
+    nonce: hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(nonce))),
+    callback: async ({ credential }) => {
+      info("");
+      try { cek(await klien().auth.signInWithIdToken({ provider: "google", token: credential, nonce })); await selesaiMasuk(); }
+      catch (e) { info(e.message); }
+    }
+  });
+  const wadah = $("google-gsi");
+  let lebar = 0;
+  // Tombol baru digambar saat halaman masuk terlihat (lebarnya sudah ada).
+  new ResizeObserver(() => {
+    const w = Math.min(400, wadah.clientWidth);
+    if (!w || w === lebar) return;
+    lebar = w;
+    google.accounts.id.renderButton(wadah, { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: "id", width: w });
+    $("google").hidden = true;
+  }).observe(wadah);
+}
+if (sb && location.origin === "https://al-store.biz.id") {
+  const skrip = document.createElement("script");
+  skrip.src = "https://accounts.google.com/gsi/client";
+  skrip.onload = () => pasangGoogle().catch(e => console.error(e));
+  document.head.appendChild(skrip);
+}
 $("lupa").onclick = async () => { try { await DB.lupaSandi($("nama").value.trim()); info("Cek email kamu untuk atur ulang password."); } catch (e) { info(e.message); } };
 $("keluar").onclick = keluar;
 const menu = buka => { document.body.classList.toggle("buka", buka); $("burger").setAttribute("aria-expanded", buka); };
