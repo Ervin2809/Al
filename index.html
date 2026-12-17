@@ -576,12 +576,13 @@ body:has(#admin:not([hidden])) .wa,body:has(#admin:not([hidden])) .info{display:
 <main class="wrap" id="admin" hidden>
   <a class="btn" href="#profil" style="padding:9px 16px;font-size:13px;border-radius:99px">&larr; Kembali</a>
   <h1>Panel Admin</h1>
-  <div id="adm-tabs"><button class="on" data-a="harga">Harga Member</button><button data-a="promo">Kode Promo</button><button data-a="tukar">Tukar Kode</button><button data-a="hadiah">Hadiah</button></div>
+  <div id="adm-tabs"><button class="on" data-a="harga">Harga Member</button><button data-a="modal">Modal Drip</button><button data-a="promo">Kode Promo</button><button data-a="tukar">Tukar Kode</button><button data-a="hadiah">Hadiah</button></div>
   <div id="a-harga">
     <div id="a-harga-list"></div>
     <button class="p-save" id="a-harga-simpan">Simpan Harga Member</button>
     <button class="p-out" id="a-harga-reset">Hapus Semua Harga Member</button>
   </div>
+  <div id="a-modal" hidden><div class="ak2"><b>Harga modal resmi Drip</b><p style="font-size:12px;color:var(--mute);margin:6px 0">Konversi 1 USD = Rp20.000. Modal dibulatkan ke atas per Rp200 agar sesuai pecahan harga Drip.</p><button class="p-save" id="a-modal-muat">Muat Harga Modal Drip</button><div id="a-modal-list" style="margin-top:12px"></div></div></div>
   <div id="a-promo" hidden>
     <div class="ak2">
       <h2 style="font:700 16px 'Space Grotesk';text-align:left">Buat Kode Promo</h2>
@@ -1493,9 +1494,32 @@ addEventListener("DOMContentLoaded", async () => {
   const aman = async f => { try { await f(); } catch (e) { dialog("Gagal", e.message); } };
   function tabA(n){
     document.querySelectorAll("#adm-tabs [data-a]").forEach(x => x.classList.toggle("on", x.dataset.a === n));
-    ["harga","promo","tukar","hadiah"].forEach(t => $("a-" + t).hidden = t !== n);
+    ["harga","modal","promo","tukar","hadiah"].forEach(t => $("a-" + t).hidden = t !== n);
+    if (n === "modal") aman(gambarModalDrip);
   }
   document.querySelectorAll("#adm-tabs [data-a]").forEach(x => x.onclick = () => tabA(x.dataset.a));
+  async function gambarModalDrip(){
+    const box = $("a-modal-list");
+    box.innerHTML = '<p style="color:var(--mute);font-size:13px">Mengambil harga modal langsung dari Drip...</p>';
+    const session = (await sb.auth.getSession()).data.session;
+    if (!session) throw new Error("Sesi login habis. Keluar lalu masuk lagi.");
+    const r = await fetch("https://dripervin.al-store.biz.id/admin/catalog", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + session.access_token, "Content-Type": "application/json" },
+      body: "{}"
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || "Gagal mengambil katalog harga Drip.");
+    const products = data.products || [];
+    if (!products.length) { box.innerHTML = '<p style="color:var(--mute)">Katalog Drip kosong.</p>'; return; }
+    box.innerHTML = '<p style="font-size:12px;color:var(--mute)">Kurs modal: Rp' + Number(data.rate || 20000).toLocaleString("id-ID") + ' per USD · Pembulatan Rp200</p>' +
+      products.map(p => '<details class="ak2" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">' + esc(p.title) + ' <small style="color:var(--mute);font-weight:400">(' + (p.items || []).length + ' paket)</small></summary>' +
+        (p.items || []).map(i => '<div class="a-row" style="align-items:flex-start"><span style="flex:1">' + esc(i.label) +
+          '<small>Modal Drip: <b style="color:#2ee59d">Rp' + Number(i.cost || 0).toLocaleString("id-ID") + '</b></small>' +
+          '<small>Harga jual: Rp' + Number(i.price || 0).toLocaleString("id-ID") + (i.manual ? ' · manual' : ' · otomatis') + '</small></span></div>').join("") +
+        '</details>').join("");
+  }
+  $("a-modal-muat").onclick = () => aman(gambarModalDrip);
   function gambarHarga(){
     const o = HARGA_MEMBER;
     $("a-harga-list").innerHTML = PRODUK.map(([k, n, h]) =>
