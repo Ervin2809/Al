@@ -1,7 +1,5 @@
-// AL-STORE: satu fungsi server untuk katalog, QRIS Mutasiku, dan pembelian key Drip.
-// Rute: POST /buat, POST /cek, POST /webhook (Mutasiku), POST /sinkron (cron).
-// Secret yang dibutuhkan: MUTASIKU_API_KEY, MUTASIKU_WALLET_ID, MUTASIKU_WEBHOOK_SECRET,
-// DRIP_API_KEY, DRIP_WORKER_URL, SINKRON_RAHASIA. SUPABASE_URL dan SERVICE_ROLE otomatis ada.
+// AL-STORE: satu fungsi server untuk katalog, QRIS Mutasiku, isi saldo, dan pembelian key Drip.
+// Rute: POST /buat, POST /isi (isi saldo QRIS), POST /cek, POST /webhook (Mutasiku), POST /sinkron (cron).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -39,6 +37,41 @@ async function mu(path: string, init: RequestInit = {}) {
   return j.data;
 }
 
+/* ---------- Mutasiku wallet lookup ---------- */
+async function cariWalletGopay() {
+  const data = await mu("/accounts?type=ewallet&providerCode=GOPAY-MERCHANT&isActive=true");
+  const accounts = Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : [];
+  const account = accounts.find((a: any) =>
+    String(a?.provider?.code ?? a?.providerCode ?? "").toUpperCase() === "GOPAY-MERCHANT" &&
+    a?.isActive !== false && typeof a?.id === "string" && a.id.length > 10
+  );
+  if (!account) {
+    throw new Error("Akun GOPAY-MERCHANT aktif tidak ditemukan di Mutasiku. Pastikan akun GoPay Merchant sudah terhubung dan aktif di Mutasiku.");
+  }
+  return account.id as string;
+}
+
+// Buat QRIS dinamis di Mutasiku (dipakai pesanan dan isi saldo).
+async function buatQris(jumlah: number, orderId: string, deskripsi: string) {
+  // Gunakan UUID wallet GoPay Merchant dari Mutasiku secara otomatis.
+  // MUTASIKU_WALLET_ID boleh dipakai sebagai override jika memang sudah diketahui.
+  const wallet = env("MUTASIKU_WALLET_ID").trim() || await cariWalletGopay();
+  if (wallet.toUpperCase() === "GATEWAY") {
+    throw new Error("Akses Payment Gateway Mutasiku belum disetujui. Gunakan UUID akun GoPay Merchant.");
+  }
+  return await mu("/payments", {
+    method: "POST",
+    body: JSON.stringify({
+      amount: jumlah,
+      walletAccountId: wallet,
+      redirectUrl: "https://al-store.biz.id/",
+      orderId,
+      type: "QRIS-DYNAMIC",
+      description: deskripsi.slice(0, 120),
+    }),
+  });
+}
+
 /* ---------- Drip ---------- */
 async function drip(path: string, init: RequestInit = {}) {
   const r = await panggil("https://dripclientofficial.dev" + path, {
@@ -61,6 +94,13 @@ function samaAman(a: string, b: string) {
   if (a.length !== b.length) return false;
   let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
+}
+
+async function uidDariToken(req: Request): Promise<string | null> {
+  const tok = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (tok.split(".").length !== 3) return null;
+  const { data } = await db.auth.getUser(tok);
+  return data?.user?.id ?? null;
 }
 
 /* ---------- alur pesanan ---------- */
@@ -112,13 +152,35 @@ async function proses(id: string) {
 async function periksaBayar(o: any) {
   if (o.status !== "menunggu" || !o.mutasiku_id) return;
   const s = await mu("/payments/status/" + o.mutasiku_id);
-  if (s.status === "COMPLETED") await tandaiDibayar(o.id, Number(s.totalAmount));
+  if (s.status === "PAID") await tandaiDibayar(o.id, Number(s.totalAmount));
   else if (s.status === "EXPIRED" || s.status === "FAILED") await db.from("orders").update({ status: "batal" }).eq("id", o.id).eq("status", "menunggu");
+}
+
+/* ---------- alur isi saldo ---------- */
+// Saldo ditambah sekali saja oleh fungsi database selesaikan_isi_saldo (aman dari webhook ganda).
+async function tandaiIsiDibayar(id: string, totalBayar: number | null) {
+  const { data: t } = await db.from("topups").select("status,bayar_total").eq("id", id).maybeSingle();
+  if (!t) return false;
+  if (totalBayar !== null && t.bayar_total !== null && Number(totalBayar) !== Number(t.bayar_total)) {
+    await db.from("topups").update({ status: "tinjau", catatan: `Nominal tidak cocok: dibayar ${totalBayar}, seharusnya ${t.bayar_total}` })
+      .eq("id", id).in("status", ["menunggu", "batal"]);
+    return false;
+  }
+  const { data, error } = await db.rpc("selesaikan_isi_saldo", { p_id: id });
+  if (error) throw error;
+  return data === true;
+}
+
+async function periksaIsi(t: any) {
+  if (t.status !== "menunggu" || !t.mutasiku_id) return;
+  const s = await mu("/payments/status/" + t.mutasiku_id);
+  if (s.status === "PAID") await tandaiIsiDibayar(t.id, Number(s.totalAmount));
+  else if (s.status === "EXPIRED" || s.status === "FAILED") await db.from("topups").update({ status: "batal" }).eq("id", t.id).eq("status", "menunggu");
 }
 
 /* ---------- rute ---------- */
 const acak = () => Array.from(crypto.getRandomValues(new Uint8Array(6))).map((b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
-const idBaru = () => "AL" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + acak();
+const idBaru = (awal = "AL") => awal + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + acak();
 
 async function buat(req: Request) {
   const b = await req.json().catch(() => ({}));
@@ -126,9 +188,7 @@ async function buat(req: Request) {
   const jumlah = Number(b.jumlah);
   if (!produk || !paket || !Number.isInteger(jumlah) || jumlah < 1 || jumlah > 10) throw new Gagal(400, "Data pesanan tidak valid.");
 
-  let uid: string | null = null;
-  const tok = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (tok.split(".").length === 3) { const { data } = await db.auth.getUser(tok); uid = data?.user?.id ?? null; }
+  const uid = await uidDariToken(req);
 
   const { count } = await db.from("orders").select("id", { count: "exact", head: true })
     .eq("status", "menunggu").gt("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
@@ -152,11 +212,7 @@ async function buat(req: Request) {
   if (e2) throw new Gagal(500, "Pesanan gagal dicatat.");
 
   try {
-    const wallet = env("MUTASIKU_WALLET_ID") || "GATEWAY";
-    const p = await mu("/payments", {
-      method: "POST",
-      body: JSON.stringify({ amount: Number(total), walletAccountId: wallet, ...(wallet === "GATEWAY" ? {} : { type: "QRIS-DYNAMIC" }), orderId: id, description: `${produk} - ${paket} x${jumlah}`.slice(0, 120) }),
-    });
+    const p = await buatQris(Number(total), id, produk + " - " + paket + " x" + jumlah);
     const bayar = Number(p.totalAmount ?? Number(total) + Number(p.uniqueCode ?? 0));
     await db.from("orders").update({ mutasiku_id: p.id, qris_image: p.qrisImage ?? null, bayar_total: bayar, expires_at: p.expiresAt ?? null }).eq("id", id);
     return out({ id, token: o.token, total: Number(total), bayar_total: bayar, qris_image: p.qrisImage ?? null, expires_at: p.expiresAt ?? null });
@@ -167,10 +223,51 @@ async function buat(req: Request) {
   }
 }
 
+// Isi saldo lewat QRIS. Wajib login; saldo masuk otomatis setelah pembayaran lunas.
+async function isi(req: Request) {
+  const b = await req.json().catch(() => ({}));
+  const nominal = Number(b.nominal);
+  if (!Number.isInteger(nominal) || nominal < 1000 || nominal > 5000000) throw new Gagal(400, "Nominal isi saldo harus Rp1.000 sampai Rp5.000.000.");
+  const uid = await uidDariToken(req);
+  if (!uid) throw new Gagal(401, "Masuk dulu untuk isi saldo.");
+
+  const { count } = await db.from("topups").select("id", { count: "exact", head: true })
+    .eq("user_id", uid).eq("status", "menunggu").gt("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
+  if ((count ?? 0) >= 5) throw new Gagal(429, "Masih ada isi saldo yang menunggu pembayaran. Tunggu beberapa menit lalu coba lagi.");
+
+  const id = idBaru("TP");
+  const { data: t, error: e2 } = await db.from("topups").insert({ id, user_id: uid, nominal, status: "menunggu" }).select("token").single();
+  if (e2) throw new Gagal(500, "Isi saldo gagal dicatat.");
+
+  try {
+    const p = await buatQris(nominal, id, "Isi saldo AL-STORE");
+    const bayar = Number(p.totalAmount ?? nominal + Number(p.uniqueCode ?? 0));
+    await db.from("topups").update({ mutasiku_id: p.id, qris_image: p.qrisImage ?? null, bayar_total: bayar, expires_at: p.expiresAt ?? null }).eq("id", id);
+    return out({ id, token: t.token, total: nominal, bayar_total: bayar, qris_image: p.qrisImage ?? null, expires_at: p.expiresAt ?? null });
+  } catch (e) {
+    console.error("mutasiku isi", (e as Error).message);
+    await db.from("topups").update({ status: "batal", catatan: "Gagal membuat QRIS" }).eq("id", id);
+    throw new Gagal(502, "QRIS belum bisa dibuat, coba lagi sebentar.");
+  }
+}
+
+async function cekIsi(id: string, token: string) {
+  let { data: t } = await db.from("topups").select("*").eq("id", id).eq("token", token).maybeSingle();
+  if (!t) throw new Gagal(404, "Pesanan tidak ditemukan.");
+  try {
+    if (t.status === "menunggu") {
+      await periksaIsi(t);
+      ({ data: t } = await db.from("topups").select("*").eq("id", id).single());
+    }
+  } catch (e) { console.error("cek isi", id, (e as Error).message); }
+  return out({ status: t.status, isi_saldo: true, nominal: t.nominal, keys: null, bayar_total: t.bayar_total, expires_at: t.expires_at, catatan: t.status === "tinjau" ? t.catatan : null });
+}
+
 async function cek(req: Request) {
   const b = await req.json().catch(() => ({}));
   const id = String(b.id ?? ""), token = String(b.token ?? "");
   if (!id || !/^[0-9a-f-]{36}$/i.test(token)) throw new Gagal(400, "Data tidak valid.");
+  if (id.startsWith("TP")) return await cekIsi(id, token);
   let { data: o } = await db.from("orders").select("*").eq("id", id).eq("token", token).maybeSingle();
   if (!o) throw new Gagal(404, "Pesanan tidak ditemukan.");
   try {
@@ -190,18 +287,26 @@ async function webhook(req: Request) {
   if (!samaAman(sig, await hmacHex(secret, JSON.stringify(p.data)))) throw new Gagal(401, "Tanda tangan tidak valid.");
   if (p.type !== "payment.completed") return out({ ok: true });
   const d = p.data;
+  const dibayar = Number(d.amount) + Number(d.uniqueCode ?? 0);
+
   let { data: o } = await db.from("orders").select("id,status,bayar_total").eq("mutasiku_id", String(d.paymentRequestId ?? "")).maybeSingle();
   if (!o && d.orderId) ({ data: o } = await db.from("orders").select("id,status,bayar_total").eq("id", String(d.orderId)).maybeSingle());
-  if (!o) return out({ ok: true, abaikan: true });
-  const dibayar = Number(d.amount) + Number(d.uniqueCode ?? 0);
-  if (await tandaiDibayar(o.id, dibayar)) await proses(o.id);
-  return out({ ok: true });
+  if (o) {
+    if (await tandaiDibayar(o.id, dibayar)) await proses(o.id);
+    return out({ ok: true });
+  }
+
+  // Bukan pesanan produk: cek apakah ini isi saldo.
+  let { data: t } = await db.from("topups").select("id").eq("mutasiku_id", String(d.paymentRequestId ?? "")).maybeSingle();
+  if (!t && d.orderId) ({ data: t } = await db.from("topups").select("id").eq("id", String(d.orderId)).maybeSingle());
+  if (t) { await tandaiIsiDibayar(t.id, dibayar); return out({ ok: true }); }
+  return out({ ok: true, abaikan: true });
 }
 
-// Dipanggil cron: sinkron katalog dari worker, lalu coba lagi pesanan yang tertunda.
+// Dipanggil cron: sinkron katalog dari worker, lalu coba lagi pesanan dan isi saldo yang tertunda.
 async function sinkron(req: Request) {
-  const r = env("SINKRON_RAHASIA");
-  if (!r || req.headers.get("x-rahasia") !== r) throw new Gagal(401, "Tidak diizinkan.");
+  const { data: k } = await db.from("kunci_internal").select("nilai").eq("nama", "sinkron").maybeSingle();
+  if (!k?.nilai || !samaAman(req.headers.get("x-rahasia") ?? "", k.nilai)) throw new Gagal(401, "Tidak diizinkan.");
   const hasil: Record<string, unknown> = {};
   const base = env("DRIP_WORKER_URL").replace(/\/$/, "");
   if (base) {
@@ -218,9 +323,11 @@ async function sinkron(req: Request) {
   const sejam = new Date(Date.now() - 2 * 3600e3).toISOString();
   const { data: tunggu } = await db.from("orders").select("*").eq("status", "menunggu").not("mutasiku_id", "is", null).gt("created_at", sejam).limit(20);
   for (const o of tunggu ?? []) { try { await periksaBayar(o); } catch (e) { console.error("periksa", o.id, (e as Error).message); } }
+  const { data: tungguIsi } = await db.from("topups").select("*").eq("status", "menunggu").not("mutasiku_id", "is", null).gt("created_at", sejam).limit(20);
+  for (const t of tungguIsi ?? []) { try { await periksaIsi(t); } catch (e) { console.error("periksa isi", t.id, (e as Error).message); } }
   const { data: antre } = await db.from("orders").select("id").in("status", ["dibayar", "diproses", "gagal"]).gt("paid_at", new Date(Date.now() - 24 * 3600e3).toISOString()).limit(10);
   for (const o of antre ?? []) { try { await proses(o.id); } catch (e) { console.error("proses", o.id, (e as Error).message); } }
-  hasil.menunggu = tunggu?.length ?? 0; hasil.antre = antre?.length ?? 0;
+  hasil.menunggu = tunggu?.length ?? 0; hasil.menunggu_isi = tungguIsi?.length ?? 0; hasil.antre = antre?.length ?? 0;
   return out(hasil);
 }
 
@@ -230,6 +337,7 @@ Deno.serve(async (req) => {
   const rute = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop();
   try {
     if (rute === "buat") return await buat(req);
+    if (rute === "isi") return await isi(req);
     if (rute === "cek") return await cek(req);
     if (rute === "webhook") return await webhook(req);
     if (rute === "sinkron") return await sinkron(req);
