@@ -664,7 +664,7 @@ body:has(#bantuan:not([hidden])) .wa,body:has(#bantuan:not([hidden])) .info{disp
     <details><summary>Apakah harus daftar akun untuk membeli?</summary><p>Tidak wajib untuk bayar lewat QRIS. Akun dibutuhkan untuk memakai saldo, menyimpan key di Kode Saya, menukar kode, mendapat harga member, dan ikut referral serta leaderboard.</p></details>
     <details><summary>Saya salah mengisi data tujuan. Apa yang harus dilakukan?</summary><p>Hubungi admin secepatnya sebelum pesanan diproses. Pesanan yang sudah terkirim ke tujuan yang kamu isi tidak bisa ditarik kembali, jadi cek ulang datanya sebelum menekan Beli Sekarang.</p></details>
     <h3>Produk &amp; key</h3>
-    <details><summary>Di mana saya bisa melihat key yang saya punya?</summary><p>Buka menu <b>Kode Saya</b>. Key yang aktif ada di tab <b>My Key</b>, dan catatan kode yang sudah terpakai ada di tab <b>Riwayat</b>. Key disamarkan dan bisa dibuka lewat tombol Lihat atau disalin lewat tombol Salin.</p></details>
+    <details><summary>Di mana saya bisa melihat key yang saya punya?</summary><p>Buka menu <b>Kode Saya</b>. Key produk yang berhasil diterbitkan ada di tab <b>My Key</b>. Semua riwayat pembelian, termasuk menunggu pembayaran, sukses, gagal, dan dibatalkan, ada di tab <b>Riwayat</b>.</p></details>
     <details><summary>Key saya tidak bisa dipakai atau muncul error.</summary><p>Coba langkah ini dulu:</p><ul><li>Salin ulang key secara lengkap, tanpa spasi di awal atau akhir.</li><li>Pastikan produk, paket, dan perangkat sudah sesuai dengan yang kamu beli.</li><li>Ikuti ulang petunjuk pemakaian produknya.</li></ul><p style="padding-top:8px">Kalau masih gagal, ajukan klaim sesuai <a href="#garansi">Kebijakan Garansi</a> dengan detail pesanan dan screenshot errornya.</p></details>
     <details><summary>Stok produk yang saya mau habis. Bagaimana?</summary><p>Stok terbatas dan berlaku siapa cepat dia dapat. Hubungi admin lewat WhatsApp untuk menanyakan kapan stok tersedia lagi.</p></details>
     <h3>Saldo, promo &amp; kode</h3>
@@ -1706,11 +1706,13 @@ addEventListener("DOMContentLoaded", async () => {
   let f = "aktif";
   const samar = k => k.length <= 8 ? "••••••••" : k.slice(0, 4) + "••••••••" + k.slice(-4);
   async function gambar(){
-    if (f === "terpakai") {
+    const tabDiminta = f;
+    if (tabDiminta === "terpakai") {
       $("c-list").innerHTML = '<div class="r-empty">Memuat riwayat pembelian...</div>';
       if (!userNow()) { $("c-list").innerHTML = '<div class="r-empty"><b>Masuk dulu</b>Masuk ke akunmu untuk melihat riwayat pembelian.</div>'; return; }
       try {
         const semua = await DB.riwayatPesananSaya();
+        if (f !== tabDiminta) return;
         const label = { lunas:"SUKSES", menunggu:"MENUNGGU", gagal:"GAGAL", batal:"DIBATALKAN", kedaluwarsa:"KEDALUWARSA", expired:"KEDALUWARSA" };
         const kelas = { lunas:"c-aktif", menunggu:"c-menunggu", gagal:"c-gagal", batal:"c-gagal", kedaluwarsa:"c-gagal", expired:"c-gagal" };
         $("c-list").innerHTML = semua.length ? semua.map(x =>
@@ -1727,6 +1729,7 @@ addEventListener("DOMContentLoaded", async () => {
     }
     let semua = [];
     if (userNow()) try { semua = await DB.kodeSaya(); } catch (e) { console.error(e); }
+    if (f !== tabDiminta) return;
     const d = semua.filter(x => x.status === f);
     $("c-list").innerHTML = d.length ? d.map((x, i) =>
       '<div class="c-item"><div class="c-top"><b>' + esc(x.produk) + '</b><em class="' + (x.status === "aktif" ? "c-aktif" : "c-pakai") + '">' + (x.status === "aktif" ? "AKTIF" : "TERPAKAI") + '</em></div>' +
@@ -1747,7 +1750,7 @@ addEventListener("DOMContentLoaded", async () => {
     if (!userNow()) { dialog("Masuk dulu", "Masuk ke akunmu dulu untuk menukar kode."); return; }
     try {
       const h = await DB.tukarKode(k.toUpperCase());
-      SESI = await DB.sesi(); segarSaldo(); tabC(h.jenis === "saldo" ? "terpakai" : "aktif");
+      SESI = await DB.sesi(); segarSaldo(); tabC("aktif");
       $("c-in").value = ""; dialog("Berhasil", h.pesan);
     } catch (e) { dialog("Gagal", e.message); }
   };
