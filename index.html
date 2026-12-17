@@ -136,7 +136,7 @@ h2{font-size:clamp(21px,5vw,32px);text-align:center;margin:10px 0 26px}
 <style>
 .head{display:flex;justify-content:space-between;align-items:center;margin:10px 0 20px}.head h2{margin:0;text-align:left;font-size:20px}
 .prod{display:flex;flex-direction:column;padding:12px;transition:transform .25s,border-color .25s}.prod:hover{transform:translateY(-4px);border-color:#2a6f8f}
-.thumb{aspect-ratio:16/11;border-radius:12px;display:grid;place-items:center;font:700 26px 'Space Grotesk';background:radial-gradient(circle at 30% 20%,hsl(var(--h) 80% 45% /.55),transparent 65%),#15162c;margin-bottom:14px}
+.thumb{position:relative;overflow:hidden;aspect-ratio:16/11;border-radius:12px;display:grid;place-items:center;font:700 26px 'Space Grotesk';background:radial-gradient(circle at 30% 20%,hsl(var(--h) 80% 45% /.55),transparent 65%),#15162c;margin-bottom:14px}
 .prod small{color:var(--cy);font-size:10px;letter-spacing:.12em}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:16px;font-weight:700}
 .go{width:32px;height:32px;border-radius:10px;background:#072634;border:1px solid #125066;color:var(--cy)}
@@ -193,7 +193,7 @@ details[open] summary::after{transform:rotate(45deg)}details p{padding:0 14px 14
 <main class="wrap" id="katalog" hidden>
   <a class="btn" href="#top" style="padding:7px 14px;font-size:12px">← Kembali</a>
   <h1>Katalog <span class="g">Produk</span></h1>
-  <p class="lead">Pilih produk lalu pesan lewat WhatsApp.</p>
+  <p class="lead">Pilih produk lalu bayar lewat QRIS.</p>
   <input id="cari" type="search" placeholder="Cari produk..." aria-label="Cari produk">
   <div id="filter"></div>
   <div class="grid" id="semua"></div>
@@ -267,7 +267,7 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 #binance label{display:block;text-align:left;font-size:12px;color:var(--mute);margin-bottom:6px}
 #bn-txid{width:100%;padding:13px 16px;border-radius:13px;border:1px solid #1d2650;background:#121a3d;color:var(--text);font:inherit;font-size:16px}
 #bn-err{color:#ff8a8a;font-size:12px;margin:6px 0;min-height:16px}#bn-cek{width:100%;padding:14px;border-radius:13px;margin-bottom:8px}
-#h-key{overflow-wrap:anywhere;min-width:0}#h-baris-key[hidden]{display:none}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#h-key{overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}#h-baris-key[hidden]{display:none}
 #q-wa{display:block;padding:14px;border-radius:13px}
 #opsi-saldo{display:none!important}
 </style>
@@ -651,7 +651,7 @@ body:has(#bantuan:not([hidden])) .wa,body:has(#bantuan:not([hidden])) .info{disp
       <li>Buka Katalog, pilih produk, lalu pilih paket atau nominal.</li>
       <li>Atur jumlah, maksimal 10 per transaksi.</li>
       <li>Pilih metode pembayaran, dan masukkan kode promo kalau punya.</li>
-      <li>Tekan <b>Beli Sekarang</b>, lalu scan QRIS yang muncul dan kirim bukti bayar ke admin lewat WhatsApp.</li></ol></details>
+      <li>Tekan <b>Beli Sekarang</b>, lalu scan QRIS yang muncul dan key muncul otomatis setelah pembayaran terdeteksi.</li></ol></details>
     <details><summary>Metode pembayaran apa saja yang tersedia?</summary><p><b>QRIS</b>, dengan kode QR yang muncul di halaman pembayaran dan bisa dibayar dari e-wallet atau m-banking yang mendukung QRIS. Ada juga <b>Saldo</b> untuk akun yang sudah masuk dan punya saldo.</p></details>
     <details><summary>Sudah bayar, tapi pesanan belum masuk. Bagaimana?</summary><p>Tunggu beberapa menit dulu. Kalau masih belum ada, kirim bukti pembayaran dan detail pesanan (produk, paket, dan data tujuan) ke admin lewat WhatsApp supaya segera dicek.</p></details>
     <details><summary>Apakah harus daftar akun untuk membeli?</summary><p>Tidak wajib untuk bayar lewat QRIS. Akun dibutuhkan untuk memakai saldo, menyimpan key di Kode Saya, menukar kode, mendapat harga member, dan ikut referral serta leaderboard.</p></details>
@@ -793,8 +793,7 @@ footer{padding-bottom:130px!important}
     <div class="q-info" role="timer"><span>Sisa waktu</span><b id="q-waktu"></b></div>
     <div class="q-kotak"><img id="q-img" alt="Kode QRIS AL-STORE" hidden><p id="q-kosong">Gambar QRIS toko belum dipasang.</p><p id="q-habis" role="alert" hidden>Waktu habis. Jangan bayar QR ini.</p></div>
     <button type="button" class="btn p" id="q-ulang" hidden>Buat transaksi baru</button>
-    <ol><li>Screenshot atau simpan kode QR ini.</li><li>Buka e-wallet atau m-banking, lalu scan.</li><li>Masukkan nominal persis sesuai total di atas.</li><li>Kirim bukti bayar ke admin.</li></ol>
-    <a class="btn p" id="q-wa" target="_blank" rel="noopener">Kirim bukti bayar via WhatsApp</a>
+    <ol><li>Buka e-wallet atau m-banking, lalu scan kode QR ini.</li><li>Bayar sesuai total di atas sampai digit terakhir (sudah termasuk kode unik).</li><li>Tunggu di halaman ini. Key muncul otomatis setelah pembayaran terdeteksi.</li></ol>
   </div>
 </dialog>
 <dialog id="hasil" aria-labelledby="h-judul">
@@ -836,7 +835,16 @@ const BINANCE_ID = ""; // ID Binance (Pay ID) toko
 const SALDO_AKTIF = false; // aktifkan hanya setelah saldo disimpan dan dicek di server
 // ===== DATABASE (Supabase) =====
 // Kunci "publishable" memang aman ada di browser; yang melindungi data adalah RLS dan function di Supabase.
-const sb = window.supabase ? window.supabase.createClient("https://ajtlmaltpzxduqzgfvum.supabase.co", "sb_publishable_VCtPBt4n_NOgVYmhe-4bYw_E-TOQhu3", { auth: { flowType: "pkce" } }) : null;
+const SB_URL = "https://ajtlmaltpzxduqzgfvum.supabase.co", SB_KUNCI = "sb_publishable_VCtPBt4n_NOgVYmhe-4bYw_E-TOQhu3";
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KUNCI, { auth: { flowType: "pkce" } }) : null;
+// Fungsi server toko: buat QRIS (Mutasiku) dan cek pesanan. Key Drip & Mutasiku hanya ada di server.
+const fn = async (rute, body) => {
+  const ss = sb ? (await sb.auth.getSession()).data.session : null;
+  const r = await fetch(SB_URL + "/functions/v1/toko/" + rute, { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KUNCI, ...(ss ? { Authorization: "Bearer " + ss.access_token } : {}) }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Terjadi gangguan, coba lagi.");
+  return j;
+};
 const klien = () => { if (!sb) throw new Error("Database tidak bisa dihubungi. Cek koneksi lalu muat ulang."); return sb; };
 const PESAN = { "Invalid login credentials": "Email atau password salah.", "Email not confirmed": "Email belum dikonfirmasi. Cek kotak masuk kamu.", "User already registered": "Email sudah terdaftar." };
 const cek = ({ data, error }) => { if (error) throw new Error(PESAN[error.message] || error.message); return data; };
@@ -863,7 +871,10 @@ const DB = {
     if (!/^[A-Za-z0-9_]{3,18}$/.test(username)) throw new Error("Username 3-18 karakter: huruf, angka, atau _.");
     if (!await rpc("username_tersedia", { p_nama: username })) throw new Error("Username sudah dipakai.");
     const d = cek(await klien().auth.signUp({ email, password, options: { data: { username }, emailRedirectTo: balik() } }));
-    if (!d.session) throw new Error("Cek email kamu untuk konfirmasi, lalu masuk.");
+    if (!d.session) {
+      const l = await klien().auth.signInWithPassword({ email, password });
+      if (l.error) throw new Error("Akun sudah dibuat. Silakan masuk dengan email dan password tadi.");
+    }
   },
   masukGoogle: async () => { cek(await klien().auth.signInWithOAuth({ provider: "google", options: { redirectTo: balik() } })); },
   keluar: async () => { if (sb) cek(await sb.auth.signOut()); },
@@ -883,13 +894,13 @@ const DB = {
   // --- produk & pesanan ---
   produk: async () => {
     if (!sb) klien();
-    const d = cek(await sb.from("products").select("kategori,nama,harga,warna,product_packages(label,harga,urutan)").eq("aktif", true).order("urutan").order("id"));
-    return d.map(p => ({ ...p, nominal: p.product_packages.sort((a, b) => a.urutan - b.urutan || a.harga - b.harga).map(x => [x.label, x.harga]) }));
+    const d = cek(await sb.from("products").select("kategori,nama,harga,warna,image,product_packages(label,harga,urutan,stok)").eq("aktif", true).order("urutan").order("id"));
+    return d.map(p => ({ ...p, nominal: p.product_packages.sort((a, b) => a.urutan - b.urutan || a.harga - b.harga).map(x => [x.label, x.harga, x.stok]) }));
   },
   hargaMember: async () => Object.fromEntries(cek(await klien().from("member_prices").select("kunci,harga")).map(x => [x.kunci, x.harga])),
   cekPromo: kode => rpc("cek_promo", { p_kode: kode }),
-  catatPesanan: ({ id, produk, paket, jumlah, promo }) => rpc("catat_pesanan", { p_id: id, p_produk: produk, p_paket: paket, p_jumlah: jumlah, p_promo: promo }),
-  bayarSaldo: ({ produk, paket, jumlah, promo }) => rpc("bayar_saldo", { p_produk: produk, p_paket: paket, p_jumlah: jumlah, p_promo: promo }),
+  buatPesanan: ({ produk, paket, jumlah, promo }) => fn("buat", { produk, paket, jumlah, promo }),
+  cekPesanan: (id, token) => fn("cek", { id, token }),
   // --- halaman member ---
   kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
@@ -931,8 +942,10 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const userNow = () => SESI?.username || "";
 const isAdmin = () => !!SESI?.admin;
 // Harga member: hanya berlaku kalau sudah masuk.
-const hargaM = (n, l, v) => { const o = SESI ? +HARGA_MEMBER[n + "|" + l] : 0; return o > 0 ? o : v; };
-const daftarHarga = (n, h) => (NOMINAL[n] || [["Paket standar", h]]).map(([l, v]) => [l, hargaM(n, l, v)]);
+const hargaM = (n, l, v) => { const o = +HARGA_MEMBER[n + "|" + l]; return o > 0 ? o : v; };
+const ada = st => st === undefined || st > 0;
+const gambar = u => u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+const daftarHarga = (n, h) => (NOMINAL[n] || [["Paket standar", h]]).map(([l, v, st]) => [l, hargaM(n, l, v), st]);
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 const saldoNow = () => +SESI?.saldo || 0;
@@ -972,8 +985,8 @@ addEventListener("popstate", e => {
   bersihkan();
   dispatchEvent(new Event("hashchange"));
 });
-const kartu = ([k,n,h,hue]) =>
-  `<article class="card prod" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}</div><small class="mono">${k}</small><b>${n}</b><div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`;
+const kartu = ([k,n,h,hue,img]) =>
+  `<article class="card prod" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}${gambar(img)}</div><small class="mono">${k}</small><b>${n}</b><div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`;
 $("list").innerHTML = PRODUK.slice(0,4).map(kartu).join("") || "<p>Produk segera hadir.</p>";
 $("all").onclick = () => goto("katalog");
 let kategori = "SEMUA";
@@ -995,16 +1008,18 @@ function diskon(sub){
   return p.jenis === "persen" ? Math.floor(sub * Math.min(p.nilai, 100) / 100) : Math.min(p.nilai, sub);
 }
 function detail(i){
-  const [k,n,h,hue] = PRODUK[i];
+  const [k,n,h,hue,img] = PRODUK[i];
   const daftar = daftarHarga(n, h);
-  if (aktif !== i) { aktif = i; pilih = 0; qty = 1; promoAktif = ""; $("promo-in").value = ""; $("promo-info").textContent = ""; }
+  if (aktif !== i) { aktif = i; pilih = Math.max(0, daftar.findIndex(x => ada(x[2]))); qty = 1; promoAktif = ""; $("promo-in").value = ""; $("promo-info").textContent = ""; }
   $("salah").textContent = "";
   $("saldo-bayar").textContent = rp(saldoNow());
   $("d-thumb").style.setProperty("--h", hue);
   $("d-thumb").textContent = n.split(" ").slice(0,2).map(w=>w[0]).join("");
+  $("d-thumb").insertAdjacentHTML("beforeend", gambar(img));
   $("d-kat").textContent = k;
   $("d-nama").textContent = n;
-  $("varian").innerHTML = daftar.map(([l,v],j) => `<button data-v="${j}" aria-pressed="${j === pilih}">${l}<b>${rp(v)}</b><span>● Stok Tersedia</span></button>`).join("");
+  $("varian").innerHTML = daftar.map(([l,v,st],j) => `<button data-v="${j}" aria-pressed="${j === pilih}"${ada(st) ? "" : ' disabled style="opacity:.45"'}>${l}<b>${rp(v)}</b><span>${ada(st) ? "● Stok Tersedia" : "● Stok Habis"}</span></button>`).join("");
+  $("pesan").disabled = !ada(daftar[pilih][2]);
   $("jumlah").textContent = qty;
   $("kurang").disabled = qty <= 1;
   $("tambah").disabled = qty >= MAKS;
@@ -1025,23 +1040,16 @@ $("promo-pakai").onclick = async () => {
 };
 $("promo-in").onkeydown = e => { if (e.key === "Enter" && !e.target.readOnly) $("promo-pakai").click(); };
 $("kurang").onclick = () => { qty = Math.max(1, qty - 1); detail(aktif); };
-$("tambah").onclick = () => { qty = Math.min(MAKS, qty + 1); detail(aktif); };
+$("tambah").onclick = () => { const st = daftarHarga(PRODUK[aktif][1], PRODUK[aktif][2])[pilih][2]; qty = Math.min(MAKS, st === undefined ? MAKS : Math.max(1, st), qty + 1); detail(aktif); };
 $("varian").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { pilih = +b.dataset.v; detail(aktif); } };
 $("pesan").onclick = async () => {
-  const [,n,h] = PRODUK[aktif], [l,v] = daftarHarga(n, h)[pilih];
-  const total = v * qty - diskon(v * qty);
-  const cara = document.querySelector("input[name=bayar]:checked").value;
-  if (cara === "Saldo" && total > saldoNow()) { $("salah").textContent = "Saldo tidak cukup. Pilih QRIS."; return; }
-  const pesan = `Halo AL-STORE, saya mau order ${n} - ${l} x${qty}. Total ${rp(total)}${promoAktif ? " (kode promo " + promoAktif + ")" : ""}, bayar via ${cara}`;
-  if (cara === "Saldo") {
-    try {
-      await DB.bayarSaldo({ produk: n, paket: l, jumlah: qty, promo: promoAktif });
-      SESI = await DB.sesi(); sesi(); dialog("Berhasil", "Pesanan dibayar dengan saldo. Admin akan mengirim produknya.");
-    } catch (e) { $("salah").textContent = e.message; }
-    return;
-  }
-  if (cara === "QRIS") { bukaQris(`${n} - ${l} x${qty}`, total, pesan, { produk: n, paket: l, jumlah: qty, promo: promoAktif }); return; }
-  dialog("Konfirmasi Pesanan", WA ? pesan : pesan + " — Nomor WhatsApp toko belum diisi.", WA ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(pesan) : "");
+  const [,n,h] = PRODUK[aktif], [l,,st] = daftarHarga(n, h)[pilih];
+  if (!ada(st)) { $("salah").textContent = "Stok paket ini sedang habis."; return; }
+  $("salah").textContent = "";
+  $("pesan").disabled = true;
+  try { await bukaQris(`${n} - ${l} x${qty}`, { produk: n, paket: l, jumlah: qty, promo: promoAktif }); }
+  catch (e) { $("salah").textContent = e.message; }
+  finally { $("pesan").disabled = !ada(daftarHarga(n, h)[pilih][2]); }
 };
 document.addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) goto("item-" + c.dataset.open); });
 function halaman(){
@@ -1082,24 +1090,29 @@ function halaman(){
 addEventListener("hashchange", halaman);
 document.querySelector('#nav [data-nav="home"]').addEventListener("click", () => { if (curHash() === "#top") scrollTo({top:0, behavior:"smooth"}); });
 halaman();
-const MASA_QRIS = 10 * 60 * 1000;
-let jamQris, trxAkhir;
+let jamQris, pantauId = null, trxAkhir = null, hasilAkhir = false;
 const idTrx = () => "AL" + new Date().toISOString().slice(2,10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2,8).toUpperCase();
-function bukaQris(item, total, pesan, rinci){
-  trxAkhir = [item, total, pesan, rinci];
-  const id = idTrx(), batas = Date.now() + MASA_QRIS;
+const SIMPAN = "al_trx";
+const simpanTrx = t => { try { t ? localStorage.setItem(SIMPAN, JSON.stringify(t)) : localStorage.removeItem(SIMPAN); } catch {} };
+const bacaTrx = () => { try { return JSON.parse(localStorage.getItem(SIMPAN) || "null"); } catch { return null; } };
+// Buat transaksi di server (QRIS Mutasiku), lalu pantau sampai lunas dan key terkirim.
+async function bukaQris(item, rinci){
+  trxAkhir = [item, rinci];
+  tampilQris(item, await DB.buatPesanan(rinci));
+}
+function tampilQris(item, r){
+  const batas = r.expires_at ? Date.parse(r.expires_at) : Date.now() + 10 * 60 * 1000;
+  const trx = { id: r.id, token: r.token, item, total: r.bayar_total, img: r.qris_image, exp: batas };
+  simpanTrx(trx);
   $("q-item").textContent = item;
-  $("q-total").textContent = rp(total);
-  $("q-id").textContent = id;
-  if (rinci) DB.catatPesanan({ id, ...rinci }).catch(e => console.error(e));
+  $("q-total").textContent = rp(r.bayar_total);
+  $("q-id").textContent = r.id;
   $("q-salin").textContent = "Salin";
   $("q-salin").classList.remove("ok");
   $("q-habis").hidden = $("q-ulang").hidden = true;
-  $("q-img").hidden = !QRIS_GAMBAR; $("q-kosong").hidden = !!QRIS_GAMBAR;
-  if (QRIS_GAMBAR) $("q-img").src = QRIS_GAMBAR;
-  // Tombol WhatsApp tetap ada setelah waktu habis, untuk pembeli yang sudah terlanjur bayar
-  $("q-wa").style.display = WA ? "" : "none";
-  if (WA) $("q-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(pesan + ". ID TRX: " + id + ". Saya sudah bayar, ini buktinya:");
+  $("q-img").hidden = !r.qris_image; $("q-kosong").hidden = !!r.qris_image;
+  $("q-kosong").textContent = "Kode QRIS belum tersedia. Buat transaksi baru.";
+  if (r.qris_image) $("q-img").src = r.qris_image;
   const detik = () => {
     const sisa = Math.max(0, Math.ceil((batas - Date.now()) / 1000));
     $("q-waktu").textContent = String(Math.floor(sisa / 60)).padStart(2, "0") + ":" + String(sisa % 60).padStart(2, "0");
@@ -1110,37 +1123,63 @@ function bukaQris(item, total, pesan, rinci){
   };
   clearInterval(jamQris); jamQris = setInterval(detik, 1000); detik();
   if (!$("bayar-qris").open) $("bayar-qris").showModal();
+  pantau(trx);
 }
-// berhasil = true HANYA boleh dipanggil setelah pembayaran diverifikasi (nanti dari server / payment gateway)
-// Dipanggil saat key dari penyedia sudah diterima server (hasil callback)
-function terimaKey(id, key){
-  if ($("h-id").textContent !== id || !key) return;
-  $("h-key").textContent = key;
-  $("h-baris-key").classList.remove("tunggu");
-  $("h-salin").hidden = false;
+async function pantau(trx){
+  const saya = pantauId = trx.id + ":" + Date.now();
+  while (pantauId === saya) {
+    if (!$("bayar-qris").open && !$("hasil").open) return;
+    try {
+      const s = await DB.cekPesanan(trx.id, trx.token);
+      if (pantauId !== saya) return;
+      if (s.status === "lunas" || s.status === "tinjau") { tampilHasil(trx, s); return; }
+      if (s.status === "batal") {
+        simpanTrx(null); clearInterval(jamQris);
+        $("q-img").hidden = $("q-kosong").hidden = true;
+        $("q-habis").hidden = $("q-ulang").hidden = false;
+        return;
+      }
+      if (s.status !== "menunggu") tampilHasil(trx, s); // dibayar / diproses / gagal: key masih disiapkan
+    } catch (e) { console.error(e); }
+    await new Promise(r => setTimeout(r, 3000));
+  }
 }
-function tampilHasil(berhasil, cara){
-  const [item, total] = trxAkhir;
-  $("h-ikon").textContent = berhasil ? "✓" : "…";
-  $("h-ikon").classList.toggle("ok", berhasil);
-  $("h-judul").textContent = berhasil ? "Pembayaran berhasil" : "Menunggu konfirmasi";
-  $("h-teks").textContent = berhasil ? "Terima kasih. Pesanan kamu sedang diproses." : "Kirim bukti bayar di WhatsApp. Admin akan mengecek pembayaranmu.";
-  $("h-item").textContent = item;
-  $("h-total").textContent = rp(total);
-  $("h-id").textContent = $("q-id").textContent;
-  $("h-baris-key").hidden = !berhasil;
-  $("h-baris-key").classList.add("tunggu");
-  $("h-key").textContent = "Key anda sedang disiapkan, mohon sabar";
-  $("h-salin").hidden = true;
-  $("h-salin").textContent = "Salin";
-  $("h-salin").classList.remove("ok");
-  $("bayar-qris").close();
+function tampilHasil(trx, s){
+  const lunas = s.status === "lunas", tinjau = s.status === "tinjau";
+  hasilAkhir = lunas || tinjau;
+  $("h-ikon").textContent = lunas ? "✓" : "…";
+  $("h-ikon").classList.toggle("ok", lunas);
+  $("h-judul").textContent = lunas ? "Pembayaran berhasil" : "Pembayaran diterima";
+  $("h-teks").textContent = lunas ? "Terima kasih. Salin key di bawah dan simpan baik-baik."
+    : tinjau ? "Pembayaran sudah masuk, tetapi pesanan perlu dicek admin. Simpan ID TRX di bawah dan hubungi admin."
+    : "Key sedang disiapkan, jangan tutup halaman ini." + (s.status === "gagal" ? " Penyedia sedang sibuk, sistem mencoba lagi otomatis." : "");
+  $("h-item").textContent = trx.item;
+  $("h-total").textContent = rp(trx.total);
+  $("h-id").textContent = trx.id;
+  $("h-baris-key").hidden = tinjau;
+  $("h-baris-key").classList.toggle("tunggu", !lunas);
+  $("h-key").textContent = lunas ? (s.keys || []).join("\n") : "Key anda sedang disiapkan, mohon sabar";
+  $("h-salin").hidden = !lunas;
+  if (!$("hasil").open) { $("h-salin").textContent = "Salin"; $("h-salin").classList.remove("ok"); }
+  if ($("bayar-qris").open) $("bayar-qris").close();
   if (!$("hasil").open) $("hasil").showModal();
 }
-$("q-wa").addEventListener("click", () => setTimeout(() => tampilHasil(false), 300));
+// Setelah halaman dimuat ulang: lanjutkan transaksi terakhir (mis. tab tertutup saat sudah bayar).
+async function lanjutTrx(){
+  const t = bacaTrx(); if (!t) return;
+  try {
+    const s = await DB.cekPesanan(t.id, t.token);
+    if (s.status === "menunggu") {
+      if (t.exp > Date.now()) { trxAkhir = null; tampilQris(t.item, { id: t.id, token: t.token, bayar_total: t.total, qris_image: t.img, expires_at: new Date(t.exp).toISOString() }); }
+      else simpanTrx(null);
+    } else if (s.status === "batal") simpanTrx(null);
+    else { tampilHasil(t, s); if (s.status !== "lunas" && s.status !== "tinjau") pantau(t); }
+  } catch (e) { if (/tidak ditemukan/i.test(e.message)) simpanTrx(null); }
+}
+$("hasil").addEventListener("close", () => { if (hasilAkhir) { simpanTrx(null); hasilAkhir = false; } });
 $("h-tutup").onclick = () => $("hasil").close();
 addEventListener("hashchange", () => $("hasil").close());
-$("q-ulang").onclick = () => bukaQris(...trxAkhir);
+$("q-ulang").onclick = () => { if (trxAkhir) bukaQris(...trxAkhir).catch(e => dialog("Gagal", e.message)); else $("bayar-qris").close(); };
 function salin(tombol, sumber){
   navigator.clipboard?.writeText($(sumber).textContent).then(() => { tombol.textContent = "Tersalin"; tombol.classList.add("ok"); }, () => {});
 }
@@ -1251,11 +1290,12 @@ addEventListener("DOMContentLoaded", async () => {
   try {
     SESI = await DB.sesi();
     const produk = await DB.produk();
-    PRODUK.splice(0, PRODUK.length, ...produk.map(p => [p.kategori, p.nama, p.harga, p.warna]));
+    PRODUK.splice(0, PRODUK.length, ...produk.map(p => [p.kategori, p.nama, p.harga, p.warna, p.image]));
     produk.forEach(p => { if (p.nominal?.length) NOMINAL[p.nama] = p.nominal; });
-    if (SESI) HARGA_MEMBER = await DB.hargaMember();
+    HARGA_MEMBER = await DB.hargaMember();
   } catch (e) { dialog("Gagal memuat data", e.message); }
   SIAP = true; sesi(); dispatchEvent(new Event("hashchange"));
+  lanjutTrx();
 });
 </script>
 <script>
@@ -1377,8 +1417,7 @@ addEventListener("DOMContentLoaded", async () => {
     trxAkhir = ["Isi saldo via Binance", bnNominal];
     $("q-id").textContent = $("bn-trx").textContent;
     $("binance").close();
-    tampilHasil(false);
-    $("h-total").textContent = usd(bnNominal);
+    dialog("Terkirim", "Admin akan mengecek pembayaranmu.");
   };
   $("bn-salin").onclick = () => salin($("bn-salin"), "bn-id");
   $("bn-salin-trx").onclick = () => salin($("bn-salin-trx"), "bn-trx");
