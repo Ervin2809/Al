@@ -270,7 +270,7 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 #binance label{display:block;text-align:left;font-size:12px;color:var(--mute);margin-bottom:6px}
 #bn-txid{width:100%;padding:13px 16px;border-radius:13px;border:1px solid #3a1d50;background:#2a123d;color:var(--text);font:inherit;font-size:16px}
 #bn-err{color:#ff8a8a;font-size:12px;margin:6px 0;min-height:16px}#bn-cek{width:100%;padding:14px;border-radius:13px;margin-bottom:8px}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#h-key{overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}#h-baris-key[hidden]{display:none}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.prod.off .thumb img{filter:grayscale(1) brightness(.55)}.label-off{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;padding:4px 6px;border-radius:8px;background:#7a1530;color:#fff;font:700 10px Inter,sans-serif;font-style:normal;text-align:center}#h-key{overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}#h-baris-key[hidden]{display:none}
 #q-wa{display:block;padding:14px;border-radius:13px}
 #opsi-saldo{display:none!important}
 </style>
@@ -1017,8 +1017,10 @@ addEventListener("popstate", e => {
   bersihkan();
   dispatchEvent(new Event("hashchange"));
 });
+// Semua paket stoknya 0 (habis atau maintenance di Drip).
+const kosong = n => !!NOMINAL[n]?.length && NOMINAL[n].every(x => !ada(x[2]));
 const kartu = ([k,n,h,hue,img]) =>
-  `<article class="card prod" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}${gambar(img)}</div><small class="mono">${k}</small><b>${n}</b><div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`;
+  `<article class="card prod${kosong(n) ? " off" : ""}" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}${gambar(img)}${kosong(n) ? '<em class="label-off">HABIS / MAINTENANCE</em>' : ""}</div><small class="mono">${k}</small><b>${n}</b><div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`;
 $("list").innerHTML = PRODUK.slice(0,4).map(kartu).join("") || "<p>Produk segera hadir.</p>";
 $("all").onclick = () => goto("katalog");
 let kategori = "SEMUA";
