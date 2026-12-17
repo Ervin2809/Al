@@ -862,17 +862,17 @@ const rp = n => "Rp" + n.toLocaleString("id-ID");
 const saldoNow = () => { const u = userNow(); return u ? (+muat("saldo-" + u, 0) || 0) : 0; };
 function segarSaldo(){ const t = rp(saldoNow()); ["p-saldo","w-saldo","saldo-bayar"].forEach(i => { const e = document.getElementById(i); if (e) e.textContent = t; }); }
 
-// ===== ROUTER: tiap halaman punya URL sendiri (/home, /produk, /produk.01/nama-produk, dst) =====
+// ===== ROUTER: tiap halaman punya URL sendiri (/, /produk, /produk.01/nama-produk, dst) =====
 // Kalau dibuka lewat file:// atau pratinjau (bukan http/https), otomatis pakai #hash seperti biasa.
 const PRETTY = (() => { try { return /^https?:$/.test(location.protocol) && !!history.pushState; } catch { return false; } })();
 const slug = t => t.toLowerCase().replace(/&/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const RUTE = { katalog:"/produk", codes:"/codes", masuk:"/masuk", profil:"/profil", referral:"/referral", wallet:"/wallet", leaderboard:"/leaderboard", admin:"/admin", faq:"/faq", syarat:"/syarat-dan-ketentuan", garansi:"/garansi", privasi:"/privasi" };
 function urlDari(t){
-  if (t === "top" || t === "") return "/home";
+  if (t === "top" || t === "") return "/";
   if (RUTE[t]) return RUTE[t];
   const m = t.match(/^item-(\d+)$/);
   if (m) return PRODUK[+m[1]] ? "/produk." + String(+m[1] + 1).padStart(2, "0") + "/" + slug(PRODUK[+m[1]][1]) : "/produk";
-  return "/home#" + t;
+  return "/#" + t;
 }
 function curHash(){
   if (!PRETTY) return location.hash;
