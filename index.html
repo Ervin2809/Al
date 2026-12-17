@@ -102,11 +102,6 @@ h1{font-size:clamp(30px,7.6vw,58px);letter-spacing:-.02em;margin:30px 0 16px;lin
   <h1>Level Up Your Game,<br><span class="g">Tanpa Ribet.</span></h1>
   <p class="lead">Top up game, voucher, dan berbagai produk digital premium dengan harga terjangkau dan proses otomatis 24/7.</p>
   <div class="cta"><a class="btn p" href="#katalog">Jelajahi Produk →</a><a class="btn" href="#cara">Cara Order</a></div>
-  <div class="proof"><div class="av"><i>R</i><i>A</i><i>D</i><i>+</i></div><div style="margin-left:8px"><b style="color:var(--text)">15.000+ transaksi sukses</b></div></div>
-  <div class="stack">
-    <div class="mini"><small class="mono" style="color:var(--cy)">NON ROOT</small><b>Diamond Game</b><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b class="g">Rp3.000</b><button class="btn p" style="padding:4px 14px;font-size:11px" data-buy="Diamond Game">Beli</button></div></div>
-    <div class="toast"><i>✓</i><div><b>Pembayaran diterima</b><br><span style="color:var(--mute)">Pesanan diproses otomatis</span></div></div>
-  </div>
   <div class="pay mono"><small>PEMBAYARAN</small><span>QRIS</span><span>DANA</span><span>OVO</span><span>GoPay</span><span>ShopeePay</span><span>BCA</span><span>BRI</span><span>Mandiri</span></div>
 </main>
 
@@ -134,7 +129,6 @@ h2{font-size:clamp(21px,5vw,32px);text-align:center;margin:10px 0 26px}
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Garansi Penuh</h3><p>Setiap produk bergaransi. Kendala? Kami ganti atau refund — tanpa drama, tanpa potongan.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3>Semua Pembayaran</h3><p>QRIS, e-wallet, hingga transfer bank — deteksi otomatis.</p><div class="tags mono"><span>QRIS</span><span>DANA</span><span>OVO</span><span>GoPay</span><span>Bank</span></div></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Support 24/7</h3><p>Tim support aktif nonstop. Balas cepat, sabar, sampai masalah beres.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Uptime 99,9%</h3><p>Server premium dengan monitoring real-time.</p><div class="meter"></div><p class="mono" style="font-size:10px;margin-top:6px">angka contoh · 30 hari terakhir</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.700 6.200.9-4.500 4.400 1.100 6.200-5.600-2.900-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z"/></svg></div><h3>Harga Terbaik</h3><p>Harga bersahabat dengan kualitas premium. Sering ada promo diskon.</p></div>
   </div>
 </section>
@@ -328,14 +322,14 @@ body:has(#akun:not([hidden])) .wa,body:has(#akun:not([hidden])) footer,body:has(
   <div class="bulat">AL</div>
   <h1>AL-<span>STORE</span></h1>
   <p id="sub">Masuk untuk lanjut belanja</p>
-  <div id="sudah" hidden style="text-align:center;margin-top:18px"><p class="ket">Kamu masuk sebagai <b id="siapa" style="color:var(--text)"></b> (mode demo)</p><button type="button" id="keluar" style="margin-top:14px;padding:11px 28px;border-radius:13px;border:1px solid #232f66;font-weight:700">Keluar</button></div>
+  <div id="sudah" hidden style="text-align:center;margin-top:18px"><p class="ket">Kamu masuk sebagai <b id="siapa" style="color:var(--text)"></b></p><button type="button" id="keluar" style="margin-top:14px;padding:11px 28px;border-radius:13px;border:1px solid #232f66;font-weight:700">Keluar</button></div>
   <div id="belum">
   <div class="tab"><button data-mode="masuk" aria-pressed="true">MASUK</button><button data-mode="daftar" aria-pressed="false">DAFTAR</button></div>
   <button id="google"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDQuNTkgNC4yMWE2My4yOCA2My4yOCAwIDAwNC4zMyAxMjAuOSA2Ny42IDY3LjYgMCAwMDMyLjM2LjM1IDU3LjEzIDU3LjEzIDAgMDAyNS45LTEzLjQ2IDU3LjQ0IDU3LjQ0IDAgMDAxNi0yNi4yNiA3NC4zMyA3NC4zMyAwIDAwMS42MS0zMy41OEg2NS4yN3YyNC42OWgzNC40N2EyOS43MiAyOS43MiAwIDAxLTEyLjY2IDE5LjUyIDM2LjE2IDM2LjE2IDAgMDEtMTMuOTMgNS41IDQxLjI5IDQxLjI5IDAgMDEtMTUuMSAwQTM3LjE2IDM3LjE2IDAgMDE0NCA5NS43NGEzOS4zIDM5LjMgMCAwMS0xNC41LTE5LjQyIDM4LjMxIDM4LjMxIDAgMDEwLTI0LjYzIDM5LjI1IDM5LjI1IDAgMDE5LjE4LTE0LjkxQTM3LjE3IDM3LjE3IDAgMDE3Ni4xMyAyN2EzNC4yOCAzNC4yOCAwIDAxMTMuNjQgOHE1LjgzLTUuOCAxMS42NC0xMS42M2MyLTIuMDkgNC4xOC00LjA4IDYuMTUtNi4yMkE2MS4yMiA2MS4yMiAwIDAwODcuMiA0LjU5YTY0IDY0IDAgMDAtNDIuNjEtLjM4eiIvPjxwYXRoIGZpbGw9IiNlMzM2MjkiIGQ9Ik00NC41OSA0LjIxYTY0IDY0IDAgMDE0Mi42MS4zNyA2MS4yMiA2MS4yMiAwIDAxMjAuMzUgMTIuNjJjLTIgMi4xNC00LjExIDQuMTQtNi4xNSA2LjIyUTk1LjU4IDI5LjIzIDg5Ljc3IDM1YTM0LjI4IDM0LjI4IDAgMDAtMTMuNjQtOCAzNy4xNyAzNy4xNyAwIDAwLTM3LjQ2IDkuNzQgMzkuMjUgMzkuMjUgMCAwMC05LjE4IDE0LjkxTDguNzYgMzUuNkE2My41MyA2My41MyAwIDAxNDQuNTkgNC4yMXoiLz48cGF0aCBmaWxsPSIjZjhiZDAwIiBkPSJNMy4yNiA1MS41YTYyLjkzIDYyLjkzIDAgMDE1LjUtMTUuOWwyMC43MyAxNi4wOWEzOC4zMSAzOC4zMSAwIDAwMCAyNC42M3EtMTAuMzYgOC0yMC43MyAxNi4wOGE2My4zMyA2My4zMyAwIDAxLTUuNS00MC45eiIvPjxwYXRoIGZpbGw9IiM1ODdkYmQiIGQ9Ik02NS4yNyA1Mi4xNWg1OS41MmE3NC4zMyA3NC4zMyAwIDAxLTEuNjEgMzMuNTggNTcuNDQgNTcuNDQgMCAwMS0xNiAyNi4yNmMtNi42OS01LjIyLTEzLjQxLTEwLjQtMjAuMS0xNS42MmEyOS43MiAyOS43MiAwIDAwMTIuNjYtMTkuNTRINjUuMjdjLS4wMS04LjIyIDAtMTYuNDUgMC0yNC42OHoiLz48cGF0aCBmaWxsPSIjMzE5ZjQzIiBkPSJNOC43NSA5Mi40cTEwLjM3LTggMjAuNzMtMTYuMDhBMzkuMyAzOS4zIDAgMDA0NCA5NS43NGEzNy4xNiAzNy4xNiAwIDAwMTQuMDggNi4wOCA0MS4yOSA0MS4yOSAwIDAwMTUuMSAwIDM2LjE2IDM2LjE2IDAgMDAxMy45My01LjVjNi42OSA1LjIyIDEzLjQxIDEwLjQgMjAuMSAxNS42MmE1Ny4xMyA1Ny4xMyAwIDAxLTI1LjkgMTMuNDcgNjcuNiA2Ny42IDAgMDEtMzIuMzYtLjM1IDYzIDYzIDAgMDEtMjMtMTEuNTlBNjMuNzMgNjMuNzMgMCAwMTguNzUgOTIuNHoiLz48L3N2Zz4=" width="20" height="20" alt="">Lanjutkan dengan Google</button>
   <div class="atau">atau</div>
   <form id="form-akun">
     <div id="baris-email" hidden><label class="lbl" for="email">Email</label><div class="isian"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="email" type="email" autocomplete="email" placeholder="email@contoh.com"></div></div>
-    <label class="lbl" for="nama" id="l-nama">Username / Email</label><div class="isian"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="nama" autocomplete="username" placeholder="username atau email" required></div>
+    <label class="lbl" for="nama" id="l-nama">Email</label><div class="isian"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="nama" autocomplete="username" placeholder="email@contoh.com" required></div>
     <div class="lbl"><label for="sandi">Password</label><button type="button" id="lupa">Lupa Password?</button></div>
     <div class="isian"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="sandi" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button type="button" id="lihat" aria-label="Tampilkan password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div id="kuat" hidden><i></i><i></i><i></i><i></i></div>
@@ -395,7 +389,7 @@ body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{displa
 <main class="wrap" id="profil" hidden>
   <div class="pk p-head" style="margin-top:0"><div class="p-av" id="p-av"></div><div><b id="p-nama"></b><small>UID <span id="p-uid"></span> <button id="p-uidcopy" aria-label="Salin UID" style="color:#4d86ff;font-size:11px;font-weight:700;margin-left:4px">SALIN</button></small><span class="p-ok">Member</span></div></div>
   <div class="p-saldo"><small>Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="wallet">Riwayat</button></div></div>
-  <div class="pk p-stat"><div><small>Pesanan</small><b>0</b></div><div><small>Total belanja</small><b>Rp0</b></div><div><small>Komisi referral</small><b>Rp0</b></div><div><small>Member sejak</small><b id="p-sejak"></b></div></div>
+  <div class="pk p-stat"><div><small>Pesanan</small><b id="p-pesanan">0</b></div><div><small>Total belanja</small><b id="p-belanja">Rp0</b></div><div><small>Komisi referral</small><b id="p-komisi">Rp0</b></div><div><small>Member sejak</small><b id="p-sejak"></b></div></div>
   <div class="pk p-link">
     <button data-go="codes"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>Kode Saya</button>
     <button data-soon="Pesanan belum tersedia."><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>Pesanan</button>
@@ -418,9 +412,9 @@ body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{displa
   </div>
   <div class="pk" id="tab-sec" hidden>
     <div class="p-h"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Keamanan</div>
-    <label class="p-f">Password lama<input type="password" autocomplete="current-password"></label>
-    <label class="p-f">Password baru<input type="password" autocomplete="new-password"></label>
-    <button class="p-save" data-soon="Ganti password belum tersedia (mode demo).">Ganti Password</button>
+    <label class="p-f">Password lama<input id="p-lama" type="password" autocomplete="current-password"></label>
+    <label class="p-f">Password baru<input id="p-baru" type="password" autocomplete="new-password"></label>
+    <button class="p-save" id="p-sandi">Ganti Password</button>
     <button class="p-out" id="p-logout" style="color:#ff6b6b;border-color:#4a2130;margin-top:12px">Keluar</button>
   </div>
   <div class="pk p-lang" id="tab-bhs" hidden>
@@ -582,7 +576,6 @@ body:has(#admin:not([hidden])) .wa,body:has(#admin:not([hidden])) .info{display:
 <main class="wrap" id="admin" hidden>
   <a class="btn" href="#profil" style="padding:9px 16px;font-size:13px;border-radius:99px">&larr; Kembali</a>
   <h1>Panel Admin</h1>
-  <p class="a-note">Mode demo: pengaturan hanya tersimpan dan berlaku di perangkat ini. Agar berlaku untuk semua member, panel ini perlu disambungkan ke server.</p>
   <div id="adm-tabs"><button class="on" data-a="harga">Harga Member</button><button data-a="promo">Kode Promo</button><button data-a="tukar">Tukar Kode</button><button data-a="hadiah">Hadiah</button></div>
   <div id="a-harga">
     <div id="a-harga-list"></div>
@@ -725,7 +718,7 @@ body:has(#bantuan:not([hidden])) .wa,body:has(#bantuan:not([hidden])) .info{disp
   // Tab ditampilkan langsung, alamat hanya DIGANTI lewat replaceState (tidak menambah riwayat).
   // Kalau browser/pratinjau menolak replaceState, tab tetap berpindah, hanya alamatnya yang tidak ikut berubah.
   function pindah(t){
-    try { history.replaceState(null, "", PRETTY ? urlDari(t) : "#" + t); } catch (err) {}
+    setHal(t, true);
     tampil(t);
   }
   const bantuan = document.getElementById("bantuan");
@@ -833,6 +826,7 @@ footer{padding-bottom:130px!important}
 </dialog>
 <dialog id="dlg"><h3 id="dt"></h3><p id="dp"></p><a class="btn p" id="dl" target="_blank" rel="noopener">Buka WhatsApp</a><button class="btn" id="dx">Tutup</button></dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 // ===== GANTI DI SINI =====
 const WA = "";   // nomor WhatsApp, format 628xxxx
@@ -840,57 +834,144 @@ const WA = "";   // nomor WhatsApp, format 628xxxx
 const QRIS_GAMBAR = "";
 const BINANCE_ID = ""; // ID Binance (Pay ID) toko
 const SALDO_AKTIF = false; // aktifkan hanya setelah saldo disimpan dan dicek di server
-const ADMIN_EMAIL = ["alpintandjung@gmail.com"];   // email yang jadi admin (mode demo, belum aman tanpa server)
-const isAdmin = () => { try { return ADMIN_EMAIL.includes((localStorage.getItem("demo-email") || "").toLowerCase()); } catch { return false; } };
+// ===== DATABASE (Supabase) =====
+// Kunci "publishable" memang aman ada di browser; yang melindungi data adalah RLS dan function di Supabase.
+const sb = window.supabase ? window.supabase.createClient("https://ajtlmaltpzxduqzgfvum.supabase.co", "sb_publishable_VCtPBt4n_NOgVYmhe-4bYw_E-TOQhu3", { auth: { flowType: "pkce" } }) : null;
+const klien = () => { if (!sb) throw new Error("Database tidak bisa dihubungi. Cek koneksi lalu muat ulang."); return sb; };
+const PESAN = { "Invalid login credentials": "Email atau password salah.", "Email not confirmed": "Email belum dikonfirmasi. Cek kotak masuk kamu.", "User already registered": "Email sudah terdaftar." };
+const cek = ({ data, error }) => { if (error) throw new Error(PESAN[error.message] || error.message); return data; };
+const rpc = async (nama, arg) => cek(await klien().rpc(nama, arg));
+const emailSaya = async () => (await klien().auth.getSession()).data.session?.user.email;
+const balik = () => location.origin + location.pathname;
+const tanggal = t => t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
+const DB = {
+  // --- akun ---
+  sesi: async () => {
+    if (!sb) return null;
+    const s = cek(await sb.auth.getSession()).session;
+    if (!s) return null;
+    const p = cek(await sb.from("profiles").select("*").eq("id", s.user.id).single());
+    const o = cek(await sb.from("orders").select("total").eq("user_id", s.user.id).eq("status", "lunas"));
+    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, sejak: p.created_at, saldo: p.saldo, admin: p.is_admin,
+      pesanan: o.length, belanja: o.reduce((a, x) => a + x.total, 0), komisi: 0 };
+  },
+  masuk: async ({ login, password }) => {
+    if (!login.includes("@")) throw new Error("Masuk memakai email, ya.");
+    cek(await klien().auth.signInWithPassword({ email: login, password }));
+  },
+  daftar: async ({ username, email, password }) => {
+    if (!/^[A-Za-z0-9_]{3,18}$/.test(username)) throw new Error("Username 3-18 karakter: huruf, angka, atau _.");
+    if (!await rpc("username_tersedia", { p_nama: username })) throw new Error("Username sudah dipakai.");
+    const d = cek(await klien().auth.signUp({ email, password, options: { data: { username }, emailRedirectTo: balik() } }));
+    if (!d.session) throw new Error("Cek email kamu untuk konfirmasi, lalu masuk.");
+  },
+  masukGoogle: async () => { cek(await klien().auth.signInWithOAuth({ provider: "google", options: { redirectTo: balik() } })); },
+  keluar: async () => { if (sb) cek(await sb.auth.signOut()); },
+  lupaSandi: async login => {
+    if (!login.includes("@")) throw new Error("Isi email kamu di kolom atas dulu.");
+    cek(await klien().auth.resetPasswordForEmail(login, { redirectTo: balik() }));
+  },
+  gantiSandi: async ({ lama, baru }) => {
+    if (baru.length < 6) throw new Error("Password baru minimal 6 karakter.");
+    cek(await klien().auth.signInWithPassword({ email: await emailSaya(), password: lama }));
+    cek(await klien().auth.updateUser({ password: baru }));
+  },
+  simpanProfil: async ({ hp }) => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    cek(await klien().from("profiles").update({ hp }).eq("id", id));
+  },
+  // --- produk & pesanan ---
+  produk: async () => {
+    if (!sb) klien();
+    const d = cek(await sb.from("products").select("kategori,nama,harga,warna,product_packages(label,harga,urutan)").eq("aktif", true).order("urutan").order("id"));
+    return d.map(p => ({ ...p, nominal: p.product_packages.sort((a, b) => a.urutan - b.urutan || a.harga - b.harga).map(x => [x.label, x.harga]) }));
+  },
+  hargaMember: async () => Object.fromEntries(cek(await klien().from("member_prices").select("kunci,harga")).map(x => [x.kunci, x.harga])),
+  cekPromo: kode => rpc("cek_promo", { p_kode: kode }),
+  catatPesanan: ({ id, produk, paket, jumlah, promo }) => rpc("catat_pesanan", { p_id: id, p_produk: produk, p_paket: paket, p_jumlah: jumlah, p_promo: promo }),
+  bayarSaldo: ({ produk, paket, jumlah, promo }) => rpc("bayar_saldo", { p_produk: produk, p_paket: paket, p_jumlah: jumlah, p_promo: promo }),
+  // --- halaman member ---
+  kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))
+    .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
+  tukarKode: kode => rpc("tukar_kode", { p_kode: kode }),
+  leaderboard: periode => rpc("leaderboard", { p_periode: periode }),
+  hadiah: async () => cek(await klien().from("prizes").select("*")).reduce((o, x) => { (o[x.periode] = o[x.periode] || {})[x.juara] = x.hadiah; return o; }, {}),
+  // --- admin (dibatasi oleh RLS di server) ---
+  simpanHargaMember: harga => rpc("simpan_harga_member", { p_harga: harga }),
+  daftarPromo: async () => cek(await klien().from("promos").select("*").order("created_at", { ascending: false })),
+  buatPromo: async p => cek(await klien().from("promos").insert({ ...p, sampai: p.sampai || null })),
+  hapusPromo: async kode => cek(await klien().from("promos").delete().eq("kode", kode)),
+  daftarTukar: async () => cek(await klien().from("redeem_codes").select("*,profiles(username)").order("created_at"))
+    .map(x => ({ ...x, dipakai: x.profiles?.username || (x.waktu ? "akun terhapus" : ""), waktu: tanggal(x.waktu) })),
+  buatTukar: async o => cek(await klien().from("redeem_codes").insert({ ...o, sampai: o.sampai || null })),
+  hapusTukar: async kode => cek(await klien().from("redeem_codes").delete().eq("kode", kode)),
+  simpanHadiah: hadiah => rpc("simpan_hadiah", { p_hadiah: hadiah })
+};
+// Link "lupa password" kembali ke sini
+if (sb) sb.auth.onAuthStateChange(ev => {
+  if (ev !== "PASSWORD_RECOVERY") return;
+  setTimeout(async () => {
+    const baru = prompt("Masukkan password baru (minimal 6 karakter):");
+    if (!baru) return;
+    const { error } = await sb.auth.updateUser({ password: baru });
+    alert(error ? error.message : "Password sudah diganti.");
+  }, 0);
+});
+
 const KATEGORI = ["SEMUA","NON ROOT","PROXY","IOS","ROOT","PC"];
-// Isi produk asli: ["KATEGORI", "Nama produk", harga_mulai, warna_0_360]
+// Diisi dari DB.produk(): ["KATEGORI", "Nama produk", harga_mulai, warna_0_360]
 const PRODUK = [
 ];
 // =========================
 // Nominal per produk: "Nama produk": [["label", harga], ...]
 const NOMINAL = {
 };
-const muat = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const userNow = () => { try { return localStorage.getItem("demo-user") || ""; } catch { return ""; } };
-// Harga member: hanya berlaku kalau sudah masuk. Diatur lewat Panel Admin.
-const hargaM = (n, l, v) => { if (!userNow()) return v; const o = +muat("admin-harga", {})[n + "|" + l]; return o > 0 ? o : v; };
+let SESI = null, SIAP = false, HARGA_MEMBER = {}, PROMO = null;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const userNow = () => SESI?.username || "";
+const isAdmin = () => !!SESI?.admin;
+// Harga member: hanya berlaku kalau sudah masuk.
+const hargaM = (n, l, v) => { const o = SESI ? +HARGA_MEMBER[n + "|" + l] : 0; return o > 0 ? o : v; };
 const daftarHarga = (n, h) => (NOMINAL[n] || [["Paket standar", h]]).map(([l, v]) => [l, hargaM(n, l, v)]);
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + n.toLocaleString("id-ID");
-// Saldo per akun (mode demo: tersimpan di perangkat ini, nanti diambil dari server)
-const saldoNow = () => { const u = userNow(); return u ? (+muat("saldo-" + u, 0) || 0) : 0; };
+const saldoNow = () => +SESI?.saldo || 0;
 function segarSaldo(){ const t = rp(saldoNow()); ["p-saldo","w-saldo","saldo-bayar"].forEach(i => { const e = document.getElementById(i); if (e) e.textContent = t; }); }
 
-// ===== ROUTER: tiap halaman punya URL sendiri (/, /produk, /produk.01/nama-produk, dst) =====
-// Kalau dibuka lewat file:// atau pratinjau (bukan http/https), otomatis pakai #hash seperti biasa.
-const PRETTY = (() => { try { return /^https?:$/.test(location.protocol) && !!history.pushState; } catch { return false; } })();
+// ===== ROUTER: semua halaman memakai satu alamat yang sama. Halaman aktif disimpan di HAL dan history.state. =====
 const slug = t => t.toLowerCase().replace(/&/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const RUTE = { katalog:"/produk", codes:"/codes", masuk:"/masuk", profil:"/profil", referral:"/referral", wallet:"/wallet", leaderboard:"/leaderboard", admin:"/admin", faq:"/faq", syarat:"/syarat-dan-ketentuan", garansi:"/garansi", privasi:"/privasi" };
-function urlDari(t){
-  if (t === "top" || t === "") return "/";
-  if (RUTE[t]) return RUTE[t];
-  const m = t.match(/^item-(\d+)$/);
-  if (m) return PRODUK[+m[1]] ? "/produk." + String(+m[1] + 1).padStart(2, "0") + "/" + slug(PRODUK[+m[1]][1]) : "/produk";
-  return "/#" + t;
-}
-function curHash(){
-  if (!PRETTY) return location.hash;
-  const p = location.pathname.replace(/\/+$/, "") || "/";
-  if (p === "/" || p === "/home" || p === "/index.html") return location.hash || "#top";
-  for (const k in RUTE) if (RUTE[k] === p) return "#" + k;
+// Link lama (/faq, /produk.01/nama, #faq) tetap membuka halaman yang benar, lalu alamatnya dibersihkan.
+function dariAlamat(){
+  if (location.hash.length > 1) return location.hash.slice(1);
+  const p = location.pathname.replace(/\/+$/, "");
+  for (const k in RUTE) if (RUTE[k] === p) return k;
   const m = p.match(/^\/produk\.(\d+)(\/|$)/);
-  return m ? "#item-" + (+m[1] - 1) : "#top";
+  return m ? "item-" + (+m[1] - 1) : "";
+}
+function bersihkan(){
+  if (!/^https?:$/.test(location.protocol)) return;
+  const lama = dariAlamat() || /^\/(home|index\.html)$/.test(location.pathname);
+  try { history.replaceState({hal:HAL}, "", lama ? "/" + location.search : location.href); } catch {}
+}
+let HAL = (history.state && history.state.hal) || dariAlamat() || "top";
+bersihkan();
+function curHash(){ return "#" + HAL; }
+function setHal(t, ganti){
+  HAL = t;
+  try { history[ganti ? "replaceState" : "pushState"]({hal:t}, ""); } catch {}
 }
 function goto(t, ganti){
-  t = String(t).replace(/^#/, "");
-  if (!PRETTY) { if (ganti) location.replace("#" + t); else location.hash = t; return; }
-  const u = urlDari(t);
-  if (u !== location.pathname + location.hash) history[ganti ? "replaceState" : "pushState"](null, "", u);
+  t = String(t).replace(/^#/, "") || "top";
+  setHal(t, ganti || t === HAL);
   dispatchEvent(new Event("hashchange"));
   if (!RUTE[t] && !/^item-/.test(t)) setTimeout(() => t === "top" ? scrollTo({top:0, behavior:"smooth"}) : document.getElementById(t)?.scrollIntoView({behavior:"smooth"}), 30);
 }
-addEventListener("popstate", () => { if (PRETTY) dispatchEvent(new Event("hashchange")); });
+addEventListener("popstate", e => {
+  HAL = (e.state && e.state.hal) || dariAlamat() || "top";
+  bersihkan();
+  dispatchEvent(new Event("hashchange"));
+});
 const kartu = ([k,n,h,hue]) =>
   `<article class="card prod" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}</div><small class="mono">${k}</small><b>${n}</b><div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`;
 $("list").innerHTML = PRODUK.slice(0,4).map(kartu).join("") || "<p>Produk segera hadir.</p>";
@@ -909,16 +990,9 @@ katalog();
 const MAKS = 10;
 let aktif = null, pilih = 0, qty = 1, promoAktif = "";
 function diskon(sub){
-  const p = muat("admin-promo", []).find(x => x.kode === promoAktif);
-  if (!p) return 0;
+  const p = PROMO;
+  if (!p || p.kode !== promoAktif) return 0;
   return p.jenis === "persen" ? Math.floor(sub * Math.min(p.nilai, 100) / 100) : Math.min(p.nilai, sub);
-}
-function cekPromo(kode){
-  const p = muat("admin-promo", []).find(x => x.kode === kode);
-  if (!p) return "Kode promo tidak ditemukan.";
-  if (p.sampai && new Date(p.sampai + "T23:59:59") < new Date()) return "Kode promo sudah kedaluwarsa.";
-  if (p.kuota > 0 && (p.terpakai || 0) >= p.kuota) return "Kuota kode promo sudah habis.";
-  return "";
 }
 function detail(i){
   const [k,n,h,hue] = PRODUK[i];
@@ -943,40 +1017,44 @@ function detail(i){
   $("promo-pakai").textContent = dk ? "Hapus" : "Pakai";
   if (dk) $("promo-info").textContent = "Kode " + promoAktif + " dipakai, hemat " + rp(dk) + ".";
 }
-$("promo-pakai").onclick = () => {
-  if ($("promo").classList.contains("aktif")) { promoAktif = ""; $("promo-in").value = $("promo-info").textContent = ""; detail(aktif); return; }
+$("promo-pakai").onclick = async () => {
+  if ($("promo").classList.contains("aktif")) { promoAktif = ""; PROMO = null; $("promo-in").value = $("promo-info").textContent = ""; detail(aktif); return; }
   const k = $("promo-in").value.trim().toUpperCase(); if (!k) { $("promo-in").focus(); return; }
-  const err = cekPromo(k);
-  if (err) { promoAktif = ""; $("promo-info").style.color = "#ff8a8a"; $("promo-info").textContent = err; detail(aktif); $("promo-info").textContent = err; return; }
-  promoAktif = k; detail(aktif);
+  try { PROMO = await DB.cekPromo(k); promoAktif = PROMO.kode; detail(aktif); }
+  catch (e) { PROMO = null; promoAktif = ""; detail(aktif); $("promo-info").style.color = "#ff8a8a"; $("promo-info").textContent = e.message; }
 };
 $("promo-in").onkeydown = e => { if (e.key === "Enter" && !e.target.readOnly) $("promo-pakai").click(); };
 $("kurang").onclick = () => { qty = Math.max(1, qty - 1); detail(aktif); };
 $("tambah").onclick = () => { qty = Math.min(MAKS, qty + 1); detail(aktif); };
 $("varian").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { pilih = +b.dataset.v; detail(aktif); } };
-$("pesan").onclick = () => {
+$("pesan").onclick = async () => {
   const [,n,h] = PRODUK[aktif], [l,v] = daftarHarga(n, h)[pilih];
   const total = v * qty - diskon(v * qty);
   const cara = document.querySelector("input[name=bayar]:checked").value;
   if (cara === "Saldo" && total > saldoNow()) { $("salah").textContent = "Saldo tidak cukup. Pilih QRIS."; return; }
-  if (promoAktif) { const ps = muat("admin-promo", []), px = ps.find(x => x.kode === promoAktif); if (px) { px.terpakai = (px.terpakai || 0) + 1; simpan("admin-promo", ps); } }
   const pesan = `Halo AL-STORE, saya mau order ${n} - ${l} x${qty}. Total ${rp(total)}${promoAktif ? " (kode promo " + promoAktif + ")" : ""}, bayar via ${cara}`;
-  if (cara === "QRIS") { bukaQris(`${n} - ${l} x${qty}`, total, pesan); return; }
+  if (cara === "Saldo") {
+    try {
+      await DB.bayarSaldo({ produk: n, paket: l, jumlah: qty, promo: promoAktif });
+      SESI = await DB.sesi(); sesi(); dialog("Berhasil", "Pesanan dibayar dengan saldo. Admin akan mengirim produknya.");
+    } catch (e) { $("salah").textContent = e.message; }
+    return;
+  }
+  if (cara === "QRIS") { bukaQris(`${n} - ${l} x${qty}`, total, pesan, { produk: n, paket: l, jumlah: qty, promo: promoAktif }); return; }
   dialog("Konfirmasi Pesanan", WA ? pesan : pesan + " — Nomor WhatsApp toko belum diisi.", WA ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(pesan) : "");
 };
 document.addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) goto("item-" + c.dataset.open); });
 function halaman(){
-  if (PRETTY) { const c = urlDari(curHash().slice(1)); if (c !== location.pathname + location.hash) history.replaceState(null, "", c); }
   const m = curHash().match(/^#item-(\d+)$/);
   const item = m && PRODUK[+m[1]] ? +m[1] : null;
   const kat = curHash() === "#katalog";
   const akun = curHash() === "#masuk";
-  let punya = ""; try { punya = localStorage.getItem("demo-user") || ""; } catch {}
-  if ((curHash() === "#profil" || curHash() === "#referral" || curHash() === "#wallet" || curHash() === "#codes") && !punya) { goto("masuk", true); return; }
+  const punya = userNow();
+  if ((curHash() === "#profil" || curHash() === "#referral" || curHash() === "#wallet" || curHash() === "#codes") && SIAP && !punya) { goto("masuk", true); return; }
   const refp = curHash() === "#referral";
   const wal = curHash() === "#wallet";
   const adm = curHash() === "#admin";
-  if (adm && !isAdmin()) { goto("profil", true); return; }
+  if (adm && SIAP && !isAdmin()) { goto("profil", true); return; }
   const lb = curHash() === "#leaderboard";
   const cod = curHash() === "#codes";
   const prof = curHash() === "#profil";
@@ -1007,12 +1085,13 @@ halaman();
 const MASA_QRIS = 10 * 60 * 1000;
 let jamQris, trxAkhir;
 const idTrx = () => "AL" + new Date().toISOString().slice(2,10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2,8).toUpperCase();
-function bukaQris(item, total, pesan){
-  trxAkhir = [item, total, pesan];
+function bukaQris(item, total, pesan, rinci){
+  trxAkhir = [item, total, pesan, rinci];
   const id = idTrx(), batas = Date.now() + MASA_QRIS;
   $("q-item").textContent = item;
   $("q-total").textContent = rp(total);
   $("q-id").textContent = id;
+  if (rinci) DB.catatPesanan({ id, ...rinci }).catch(e => console.error(e));
   $("q-salin").textContent = "Salin";
   $("q-salin").classList.remove("ok");
   $("q-habis").hidden = $("q-ulang").hidden = true;
@@ -1092,12 +1171,12 @@ addEventListener("scroll", () => {
 const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add("in")));
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
 
-// Halaman akun: tampilan saja, belum tersambung ke server
+// Halaman akun
 let mode = "masuk";
-const belum = () => $("info-akun").textContent = "Fitur ini belum tersedia.";
-// MODE DEMO: belum ada server. Password tidak diperiksa dan tidak disimpan.
-let user = ""; try { user = localStorage.getItem("demo-user") || ""; } catch {}
+let user = "";
+const info = t => $("info-akun").textContent = t;
 function sesi(){
+  user = userNow();
   if (typeof katalog === "function") { $("list").innerHTML = PRODUK.slice(0,4).map(kartu).join(""); katalog(); }
   $("m-tamu").hidden = !!user;
   $("m-user").hidden = !user;
@@ -1112,13 +1191,14 @@ function sesi(){
   $("sub").hidden = !!user;
   $("siapa").textContent = user;
 }
-function masuk(nama, email){
-  user = nama; try { localStorage.setItem("demo-user", nama); localStorage.setItem("demo-email", (email || "").toLowerCase()); } catch {}
-  sesi(); goto("top");
+async function selesaiMasuk(){
+  SESI = await DB.sesi();
+  if (!SESI) return;
+  HARGA_MEMBER = await DB.hargaMember(); sesi(); goto("top");
 }
-function keluar(){
-  user = ""; try { localStorage.removeItem("demo-user"); localStorage.removeItem("demo-email"); } catch {}
-  $("form-akun").reset(); setMode("masuk"); sesi();
+async function keluar(){
+  try { await DB.keluar(); } catch (e) { dialog("Gagal keluar", e.message); return; }
+  SESI = null; HARGA_MEMBER = {}; $("form-akun").reset(); setMode("masuk"); sesi();
 }
 function setMode(m){
   mode = m; const d = m === "daftar";
@@ -1128,8 +1208,8 @@ function setMode(m){
   $("baris-email").hidden = $("kuat").hidden = $("setuju").hidden = !d;
   $("email").required = d;
   $("lupa").hidden = d;
-  $("l-nama").textContent = d ? "Username" : "Username / Email";
-  $("nama").placeholder = d ? "pilih username unik" : "username atau email";
+  $("l-nama").textContent = d ? "Username" : "Email";
+  $("nama").placeholder = d ? "pilih username unik" : "email@contoh.com";
   $("sandi").placeholder = d ? "minimal 6 karakter" : "Masukkan password";
   $("sandi").autocomplete = d ? "new-password" : "current-password";
   $("sandi").minLength = d ? 6 : 0;
@@ -1146,14 +1226,18 @@ $("sandi").oninput = () => {
   const n = [v.length >= 6, v.length >= 10, /\d/.test(v), /[^a-zA-Z0-9]/.test(v)].filter(Boolean).length;
   [...$("kuat").children].forEach((el,i) => el.style.background = i < n ? "#4d86ff" : "");
 };
-$("form-akun").onsubmit = e => { e.preventDefault();
-  const raw = $("nama").value.trim(), nama = raw.split("@")[0];
-  if (!nama) return;
-  const email = mode === "daftar" ? $("email").value.trim() : (raw.includes("@") ? raw : "");
-  $("sandi").value = ""; $("sandi").oninput(); masuk(nama, email);
+$("form-akun").onsubmit = async e => { e.preventDefault();
+  const login = $("nama").value.trim(), password = $("sandi").value;
+  if (!login) return;
+  info("");
+  try {
+    if (mode === "daftar") await DB.daftar({ username: login, email: $("email").value.trim(), password });
+    else await DB.masuk({ login, password });
+    $("sandi").value = ""; $("sandi").oninput(); await selesaiMasuk();
+  } catch (err) { info(err.message); }
 };
-$("google").onclick = () => masuk("Google");
-$("lupa").onclick = belum;
+$("google").onclick = async () => { try { await DB.masukGoogle(); await selesaiMasuk(); } catch (e) { info(e.message); } };
+$("lupa").onclick = async () => { try { await DB.lupaSandi($("nama").value.trim()); info("Cek email kamu untuk atur ulang password."); } catch (e) { info(e.message); } };
 $("keluar").onclick = keluar;
 const menu = buka => { document.body.classList.toggle("buka", buka); $("burger").setAttribute("aria-expanded", buka); };
 $("burger").onclick = () => menu(true);
@@ -1162,43 +1246,62 @@ $("menu").addEventListener("click", e => { if (e.target.closest("a,button")) men
 if ($("logout")) $("logout").onclick = keluar;
 addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
 sesi();
+// Muat data awal dari database setelah semua skrip halaman siap.
+addEventListener("DOMContentLoaded", async () => {
+  try {
+    SESI = await DB.sesi();
+    const produk = await DB.produk();
+    PRODUK.splice(0, PRODUK.length, ...produk.map(p => [p.kategori, p.nama, p.harga, p.warna]));
+    produk.forEach(p => { if (p.nominal?.length) NOMINAL[p.nama] = p.nominal; });
+    if (SESI) HARGA_MEMBER = await DB.hargaMember();
+  } catch (e) { dialog("Gagal memuat data", e.message); }
+  SIAP = true; sesi(); dispatchEvent(new Event("hashchange"));
+});
 </script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const get = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
-  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  const rp = n => "Rp" + (+n || 0).toLocaleString("id-ID");
   function isi(){
-    const u = get("demo-user"); if (!u) return;
-    if (!get("demo-sejak")) set("demo-sejak", String(Date.now()));
-    const d = new Date(+get("demo-sejak"));
+    const u = userNow(); if (!u) return;
     $("p-av").textContent = u.charAt(0).toUpperCase();
     $("p-nama").textContent = "@" + u; $("p-user").value = u;
-    let h = 7; for (const c of u) h = (h * 31 + c.charCodeAt(0)) % 90000;
-    $("p-uid").textContent = String(10000 + h);
+    $("p-uid").textContent = SESI.uid || "-";
     $("p-admin").hidden = !isAdmin();
-    $("p-sejak").textContent = String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear();
-    $("p-ref").textContent = "https://al-store.biz.id/?ref=" + u;
-    $("p-hp").value = get("demo-hp");
-    const b = get("demo-bhs") || "id"; document.querySelector('input[name=bhs][value=' + b + ']').checked = true;
+    const d = SESI.sejak ? new Date(SESI.sejak) : null;
+    $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
+    $("p-ref").textContent = "https://al-store.biz.id/?ref=" + encodeURIComponent(u);
+    $("p-hp").value = SESI.hp || "";
+    $("p-pesanan").textContent = SESI.pesanan || 0;
+    $("p-belanja").textContent = rp(SESI.belanja);
+    $("p-komisi").textContent = rp(SESI.komisi);
+    let b = "id"; try { b = localStorage.getItem("bhs") || "id"; } catch {}
+    document.querySelector('input[name=bhs][value=' + b + ']').checked = true;
   }
   function tab(n){
     document.querySelectorAll("#profil [data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === n));
     ["info","sec","bhs"].forEach(t => $("tab-" + t).hidden = t !== n);
   }
   document.querySelectorAll("#profil [data-tab]").forEach(x => x.onclick = () => tab(x.dataset.tab));
-  $("p-simpan").onclick = () => { set("demo-hp", $("p-hp").value.trim()); dialog("Berhasil", "Profil diperbarui (tersimpan di perangkat ini, mode demo)."); };
+  $("p-simpan").onclick = async () => {
+    try { await DB.simpanProfil({ hp: $("p-hp").value.trim() }); SESI = await DB.sesi(); dialog("Berhasil", "Profil diperbarui."); }
+    catch (e) { dialog("Gagal", e.message); }
+  };
+  $("p-sandi").onclick = async () => {
+    try { await DB.gantiSandi({ lama: $("p-lama").value, baru: $("p-baru").value }); $("p-lama").value = $("p-baru").value = ""; dialog("Berhasil", "Password diganti."); }
+    catch (e) { dialog("Gagal", e.message); }
+  };
   $("p-copy").onclick = () => {
     const t = $("p-ref").textContent;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "Link referral sudah disalin."), () => dialog("Link referral", t));
   };
   $("p-uidcopy").onclick = () => { const t = $("p-uid").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "UID " + t + " sudah disalin."), () => dialog("UID kamu", t)); };
-  document.querySelectorAll("input[name=bhs]").forEach(r => r.onchange = () => set("demo-bhs", r.value));
-  $("p-logout").onclick = () => { keluar(); goto("top"); };
+  document.querySelectorAll("input[name=bhs]").forEach(r => r.onchange = () => { try { localStorage.setItem("bhs", r.value); } catch {} });
+  $("p-logout").onclick = async () => { await keluar(); goto("top"); };
   document.addEventListener("click", e => {
     const a = e.target.closest('#nav [data-nav=profile], #tombol-akun');
-    if (a && get("demo-user")) { e.preventDefault(); if (curHash() === "#profil") scrollTo({top:0}); else goto("profil"); }
+    if (a && userNow()) { e.preventDefault(); if (curHash() === "#profil") scrollTo({top:0}); else goto("profil"); }
   });
   addEventListener("hashchange", () => { if (curHash() === "#profil") { isi(); tab("info"); } });
   if (curHash() === "#profil") { isi(); tab("info"); }
@@ -1209,9 +1312,9 @@ sesi();
   const $ = id => document.getElementById(id);
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) goto(g.dataset.go); });
   function isi(){
-    let u = ""; try { u = localStorage.getItem("demo-user") || ""; } catch {}
+    const u = userNow();
     if (!u) return;
-    const url = "https://al-store.biz.id/?ref=" + u, tx = "Yuk belanja top up game & voucher digital di AL-STORE: ";
+    const url = "https://al-store.biz.id/?ref=" + encodeURIComponent(u), tx = "Yuk belanja top up game & voucher digital di AL-STORE: ";
     $("r-url").textContent = url; $("r-kode").textContent = u.toUpperCase().slice(0, 8);
     const q = encodeURIComponent;
     $("s-wa").href = "https://wa.me/?text=" + q(tx + url);
@@ -1308,27 +1411,27 @@ sesi();
 (function(){
   const $ = id => document.getElementById(id);
   const rp = n => "Rp" + n.toLocaleString("id-ID");
-  // DATA LEADERBOARD: nanti diisi dari server. Bentuk: {nama:"username", total:angka, pesanan:angka}
-  window.LEADERBOARD = window.LEADERBOARD || { minggu: [], bulan: [], semua: [] };
-  const samar = n => n.length <= 3 ? n.charAt(0) + "**" : n.slice(0, 2) + "***" + n.slice(-1);
   let per = "minggu";
-  function gambar(){
-    let me = ""; try { me = localStorage.getItem("demo-user") || ""; } catch {}
-    const d = (window.LEADERBOARD[per] || []).slice().sort((a, b) => b.total - a.total).slice(0, 10);
+  async function gambar(){
+    const me = userNow(), p = per;
+    let data = [], semuaHadiah = {};
+    try { [data, semuaHadiah] = await Promise.all([DB.leaderboard(p), DB.hadiah()]); } catch (e) { console.error(e); }
+    if (p !== per) return;
+    const d = data.slice().sort((a, b) => b.total - a.total).slice(0, 10);
     const medali = ["🥇", "🥈", "🥉"], urut = [1, 0, 2];
-    let hd = {}; try { hd = (JSON.parse(localStorage.getItem("admin-hadiah")) || {})[per] || {}; } catch {}
-    const brs = [1, 2, 3].filter(i => hd[i]).map(i => medali[i - 1] + " " + hd[i]);
+    const hd = semuaHadiah[p] || {};
+    const brs = [1, 2, 3].filter(i => hd[i]).map(i => medali[i - 1] + " " + esc(hd[i]));
     $("l-hadiah").innerHTML = brs.length ? "<b>HADIAH</b><br>" + brs.join("<br>") : "";
     $("l-pod").innerHTML = urut.map(i => {
       const x = d[i];
-      return '<div class="p' + (i + 1) + (x ? "" : " kosong") + '"><span class="md">' + medali[i] + '</span><b>' + (x ? samar(x.nama) : "Kosong") + '</b><small>' + (x ? rp(x.total) : "-") + '</small></div>';
+      return '<div class="p' + (i + 1) + (x ? "" : " kosong") + '"><span class="md">' + medali[i] + '</span><b>' + (x ? esc(x.nama) : "Kosong") + '</b><small>' + (x ? rp(x.total) : "-") + '</small></div>';
     }).join("");
     $("l-list").innerHTML = d.length > 3
-      ? d.slice(3).map((x, i) => '<div class="l-row"><span class="no">' + (i + 4) + '</span><b>' + samar(x.nama) + '<small>' + x.pesanan + ' pesanan</small></b><span class="t">' + rp(x.total) + '</span></div>').join("")
+      ? d.slice(3).map((x, i) => '<div class="l-row"><span class="no">' + (i + 4) + '</span><b>' + esc(x.nama) + '<small>' + x.pesanan + ' pesanan</small></b><span class="t">' + rp(x.total) + '</span></div>').join("")
       : '<div class="l-empty"><b>' + (d.length ? "Baru " + d.length + " peringkat" : "Belum ada peringkat") + '</b>Peringkat muncul setelah ada pembelian.</div>';
-    const idx = d.findIndex(x => x.nama === me);
+    const idx = d.findIndex(x => x.saya);
     $("l-me").innerHTML = me
-      ? '<span class="no" style="font:700 18px Space Grotesk;color:#8ea6ff">' + (idx >= 0 ? "#" + (idx + 1) : "-") + '</span><div><b>@' + me + '</b><small>' + (idx >= 0 ? rp(d[idx].total) : "Belum masuk peringkat, ayo belanja!") + '</small></div>'
+      ? '<span class="no" style="font:700 18px Space Grotesk;color:#8ea6ff">' + (idx >= 0 ? "#" + (idx + 1) : "-") + '</span><div><b>@' + esc(me) + '</b><small>' + (idx >= 0 ? rp(d[idx].total) : "Belum masuk peringkat, ayo belanja!") + '</small></div>'
       : '<div><b>Masuk untuk lihat peringkatmu</b><small><a href="#masuk" style="color:#4d86ff">Masuk / Daftar</a></small></div>';
   }
   window.gambarLeaderboard = gambar;
@@ -1344,15 +1447,15 @@ sesi();
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const PER = [["minggu","Minggu Ini"],["bulan","Bulan Ini"],["semua","Semua Waktu"]];
+  const aman = async f => { try { await f(); } catch (e) { dialog("Gagal", e.message); } };
   function tabA(n){
     document.querySelectorAll("#adm-tabs [data-a]").forEach(x => x.classList.toggle("on", x.dataset.a === n));
     ["harga","promo","tukar","hadiah"].forEach(t => $("a-" + t).hidden = t !== n);
   }
   document.querySelectorAll("#adm-tabs [data-a]").forEach(x => x.onclick = () => tabA(x.dataset.a));
   function gambarHarga(){
-    const o = muat("admin-harga", {});
+    const o = HARGA_MEMBER;
     $("a-harga-list").innerHTML = PRODUK.map(([k, n, h]) =>
       '<div class="ak2 a-pr"><b class="n">' + esc(n) + ' <small style="color:var(--mute);font-weight:400">' + esc(k) + '</small></b>' +
       (NOMINAL[n] || [["Paket standar", h]]).map(([l, v]) =>
@@ -1361,31 +1464,31 @@ sesi();
   $("a-harga-simpan").onclick = () => {
     const o = {};
     document.querySelectorAll("#a-harga-list input").forEach(i => { const v = parseInt(i.value.replace(/\D/g, ""), 10); if (v > 0) o[i.dataset.k] = v; });
-    simpan("admin-harga", o); sesi();
-    dialog("Tersimpan", Object.keys(o).length + " harga member disimpan. Berlaku untuk akun yang sudah masuk di perangkat ini.");
+    aman(async () => { await DB.simpanHargaMember(o); HARGA_MEMBER = await DB.hargaMember(); sesi(); dialog("Tersimpan", Object.keys(o).length + " harga member disimpan."); });
   };
-  $("a-harga-reset").onclick = () => { simpan("admin-harga", {}); gambarHarga(); sesi(); dialog("Selesai", "Semua harga member dihapus, harga kembali normal."); };
-  function gambarPromo(){
-    const ps = muat("admin-promo", []);
+  $("a-harga-reset").onclick = () => aman(async () => { await DB.simpanHargaMember({}); HARGA_MEMBER = {}; gambarHarga(); sesi(); dialog("Selesai", "Semua harga member dihapus, harga kembali normal."); });
+  async function gambarPromo(){
+    const ps = await DB.daftarPromo();
     $("pr-list").innerHTML = ps.length ? ps.map(p =>
-      '<div class="a-promo"><div><b>' + esc(p.kode) + '</b><small>' + (p.jenis === "persen" ? p.nilai + "%" : rp(p.nilai)) + ' &middot; dipakai ' + (p.terpakai || 0) + "/" + (p.kuota || "&infin;") + (p.sampai ? " &middot; s/d " + esc(p.sampai) : "") + '</small></div><button data-hapus="' + esc(p.kode) + '">Hapus</button></div>').join("")
+      '<div class="a-promo"><div><b>' + esc(p.kode) + '</b><small>' + (p.jenis === "persen" ? +p.nilai + "%" : rp(+p.nilai)) + ' &middot; dipakai ' + (+p.terpakai || 0) + "/" + (+p.kuota || "&infin;") + (p.sampai ? " &middot; s/d " + esc(p.sampai) : "") + '</small></div><button data-hapus="' + esc(p.kode) + '">Hapus</button></div>').join("")
       : '<p style="font-size:13px;color:var(--mute);margin-top:10px">Belum ada kode promo.</p>';
   }
-  $("pr-list").onclick = e => { const b = e.target.closest("[data-hapus]"); if (b) { simpan("admin-promo", muat("admin-promo", []).filter(x => x.kode !== b.dataset.hapus)); gambarPromo(); } };
+  $("pr-list").onclick = e => { const b = e.target.closest("[data-hapus]"); if (b) aman(async () => { await DB.hapusPromo(b.dataset.hapus); await gambarPromo(); }); };
   $("pr-buat").onclick = () => {
     const kode = $("pr-kode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ""), jenis = $("pr-jenis").value;
     const nilai = parseInt($("pr-nilai").value.replace(/\D/g, ""), 10) || 0, kuota = parseInt($("pr-kuota").value.replace(/\D/g, ""), 10) || 0;
-    const ps = muat("admin-promo", []), er = $("pr-err");
+    const er = $("pr-err");
     if (kode.length < 3) { er.textContent = "Kode minimal 3 huruf atau angka."; return; }
-    if (ps.some(x => x.kode === kode)) { er.textContent = "Kode itu sudah ada."; return; }
     if (nilai <= 0 || (jenis === "persen" && nilai > 100)) { er.textContent = jenis === "persen" ? "Persen harus 1 sampai 100." : "Isi nilai potongan."; return; }
-    ps.push({ kode, jenis, nilai, kuota, sampai: $("pr-sampai").value, terpakai: 0 });
-    simpan("admin-promo", ps); er.textContent = "";
-    $("pr-kode").value = $("pr-nilai").value = $("pr-sampai").value = ""; $("pr-kuota").value = "0";
-    gambarPromo();
+    er.textContent = "";
+    aman(async () => {
+      await DB.buatPromo({ kode, jenis, nilai, kuota, sampai: $("pr-sampai").value });
+      $("pr-kode").value = $("pr-nilai").value = $("pr-sampai").value = ""; $("pr-kuota").value = "0";
+      await gambarPromo();
+    });
   };
-  function gambarHadiah(){
-    const o = muat("admin-hadiah", {});
+  async function gambarHadiah(){
+    const o = await DB.hadiah();
     $("hd-box").innerHTML = PER.map(([k, nama]) =>
       '<h2 style="font:700 15px \'Space Grotesk\';text-align:left;margin-top:' + (k === "minggu" ? 0 : 18) + 'px">' + nama + '</h2>' +
       [1, 2, 3].map(i => '<label class="a-f">' + ["🥇 Juara 1", "🥈 Juara 2", "🥉 Juara 3"][i - 1] + '<input data-p="' + k + '" data-i="' + i + '" placeholder="Contoh: Saldo Rp50.000" value="' + esc((o[k] || {})[i] || "") + '"></label>').join("")).join("");
@@ -1393,11 +1496,11 @@ sesi();
   $("hd-simpan").onclick = () => {
     const o = {};
     document.querySelectorAll("#hd-box input").forEach(i => { const v = i.value.trim(); if (v) (o[i.dataset.p] = o[i.dataset.p] || {})[i.dataset.i] = v; });
-    simpan("admin-hadiah", o); dialog("Tersimpan", "Hadiah tampil di halaman Leaderboard.");
+    aman(async () => { await DB.simpanHadiah(o); dialog("Tersimpan", "Hadiah tampil di halaman Leaderboard."); });
   };
   // ===== Tukar Kode: admin membuat kode, member menukar di halaman Kode Saya =====
   const BLN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-  $("tk-produk").innerHTML = PRODUK.map(x => '<option>' + esc(x[1]) + '</option>').join("");
+
   const tkJenis = () => { const k = $("tk-jenis").value === "key"; $("tk-key-box").classList.toggle("a-hide", !k); $("tk-saldo-box").classList.toggle("a-hide", k); };
   $("tk-jenis").onchange = tkJenis;
   $("tk-acak").onclick = () => {
@@ -1405,11 +1508,11 @@ sesi();
     const c = Array.from(b, v => A[v % A.length]).join("");
     $("tk-kode").value = "TKR-" + c.slice(0, 4) + "-" + c.slice(4);
   };
-  function gambarTukar(){
-    const ls = muat("admin-tukar", []);
+  async function gambarTukar(){
+    const ls = await DB.daftarTukar();
     $("tk-list").innerHTML = ls.length ? ls.slice().reverse().map(x =>
       '<div class="a-promo"><div><b>' + esc(x.kode) + '</b><small>' +
-      (x.jenis === "saldo" ? "Saldo " + rp(x.nilai) : "Key: " + esc(x.produk) + (x.paket ? " - " + esc(x.paket) : "")) +
+      (x.jenis === "saldo" ? "Saldo " + rp(+x.nilai) : "Key: " + esc(x.produk) + (x.paket ? " - " + esc(x.paket) : "")) +
       (x.sampai ? " &middot; s/d " + esc(x.sampai) : "") + '</small><small style="color:' + (x.dipakai ? "#ffb86b" : "#2ee59d") + '">' +
       (x.dipakai ? "Sudah ditukar oleh @" + esc(x.dipakai) + (x.waktu ? " &middot; " + esc(x.waktu) : "") : "Belum ditukar") + '</small></div>' +
       '<div style="margin-left:auto;display:flex;gap:6px"><button data-tsalin="' + esc(x.kode) + '" style="margin-left:0;color:#8ea6ff;border-color:#232f66">Salin</button><button data-thapus="' + esc(x.kode) + '" style="margin-left:0">Hapus</button></div></div>').join("")
@@ -1417,15 +1520,14 @@ sesi();
   }
   $("tk-list").onclick = e => {
     const h = e.target.closest("[data-thapus]"), c = e.target.closest("[data-tsalin]");
-    if (h) { simpan("admin-tukar", muat("admin-tukar", []).filter(x => x.kode !== h.dataset.thapus)); gambarTukar(); }
+    if (h) aman(async () => { await DB.hapusTukar(h.dataset.thapus); await gambarTukar(); });
     if (c) (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.tsalin) : Promise.reject()).then(() => dialog("Tersalin", "Kode sudah disalin."), () => dialog("Kode tukar", c.dataset.tsalin));
   };
   $("tk-buat").onclick = () => {
-    const er = $("tk-err"), jenis = $("tk-jenis").value, ls = muat("admin-tukar", []);
+    const er = $("tk-err"), jenis = $("tk-jenis").value;
     const kode = $("tk-kode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    if (kode.length < 4) { er.textContent = "Kode minimal 4 huruf atau angka. Bisa klik Acak."; return; }
-    if (ls.some(x => x.kode === kode)) { er.textContent = "Kode itu sudah ada."; return; }
-    const o = { kode, jenis, sampai: $("tk-sampai").value, dipakai: "", waktu: "" };
+    if (kode.length < 8) { er.textContent = "Kode minimal 8 karakter. Bisa klik Acak."; return; }
+    const o = { kode, jenis, sampai: $("tk-sampai").value };
     if (jenis === "saldo") {
       const n = parseInt($("tk-nilai").value.replace(/\D/g, ""), 10) || 0;
       if (n < 1000 || n > 10000000) { er.textContent = "Nominal saldo antara Rp1.000 dan Rp10.000.000."; return; }
@@ -1435,41 +1537,39 @@ sesi();
       if (!key) { er.textContent = "Isi key produk dulu."; return; }
       o.produk = $("tk-produk").value; o.paket = $("tk-paket").value.trim(); o.key = key;
     }
-    ls.push(o); simpan("admin-tukar", ls); er.textContent = "";
-    $("tk-kode").value = $("tk-nilai").value = $("tk-paket").value = $("tk-key").value = $("tk-sampai").value = "";
-    gambarTukar();
-    dialog("Kode dibuat", "Kode " + kode + " siap dibagikan. Member bisa menukarnya di halaman Kode Saya.");
+    er.textContent = "";
+    aman(async () => {
+      await DB.buatTukar(o);
+      $("tk-kode").value = $("tk-nilai").value = $("tk-paket").value = $("tk-key").value = $("tk-sampai").value = "";
+      await gambarTukar();
+      dialog("Kode dibuat", "Kode " + kode + " siap dibagikan. Member bisa menukarnya di halaman Kode Saya.");
+    });
   };
-  function buka(){ gambarHarga(); gambarPromo(); gambarTukar(); tkJenis(); gambarHadiah(); tabA("harga"); }
+  function buka(){ if (!isAdmin()) return; $("tk-produk").innerHTML = PRODUK.map(x => '<option>' + esc(x[1]) + '</option>').join(""); gambarHarga(); tkJenis(); tabA("harga"); aman(async () => { await Promise.all([gambarPromo(), gambarTukar(), gambarHadiah()]); }); }
   addEventListener("hashchange", () => { if (curHash() === "#admin") buka(); });
   if (curHash() === "#admin") buka();
 })();
 </script>
 <script>
 (function(){
-  if (!PRETTY) return;
-  const ubah = r => r.querySelectorAll('a[href^="#"]').forEach(a => { const h = a.getAttribute("href"); if (h.length > 1) { a.dataset.h = h.slice(1); a.setAttribute("href", urlDari(h.slice(1))); } });
-  ubah(document);
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const a = e.target.closest("a[data-h], a[href^='#']"); if (!a) return;
-    const h = a.dataset.h || a.getAttribute("href").slice(1);
+    const a = e.target.closest("a[href^='#']"); if (!a) return;
+    const h = a.getAttribute("href").slice(1);
     if (!h) return;
     e.preventDefault(); goto(h);
   });
-  new MutationObserver(() => ubah(document)).observe(document.body, {childList:true, subtree:true});
 })();
 </script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  // DATA KODE: nanti diisi dari server. Bentuk: {produk:"Nama produk", kode:"KEY-XXXX", tanggal:"17 Des 2026", status:"aktif"|"terpakai"}
-  window.KODE = window.KODE || [];
   let f = "aktif";
   const samar = k => k.length <= 8 ? "••••••••" : k.slice(0, 4) + "••••••••" + k.slice(-4);
-  function gambar(){
-    const d = (window.KODE || []).concat(muat("kode-" + userNow(), [])).filter(x => x.status === f);
+  async function gambar(){
+    let semua = [];
+    if (userNow()) try { semua = await DB.kodeSaya(); } catch (e) { console.error(e); }
+    const d = semua.filter(x => x.status === f);
     $("c-list").innerHTML = d.length ? d.map((x, i) =>
       '<div class="c-item"><div class="c-top"><b>' + esc(x.produk) + '</b><em class="' + (x.status === "aktif" ? "c-aktif" : "c-pakai") + '">' + (x.status === "aktif" ? "AKTIF" : "TERPAKAI") + '</em></div>' +
       '<div class="c-key"><code data-k="' + esc(x.kode) + '" data-s="1">' + esc(samar(x.kode)) + '</code><button data-lihat>LIHAT</button><button data-salin="' + esc(x.kode) + '">SALIN</button></div><small>' + esc(x.tanggal || "") + '</small></div>').join("")
@@ -1478,36 +1578,20 @@ sesi();
   window.gambarCodes = gambar;
   function tabC(n){ f = n; document.querySelectorAll("#codes [data-c]").forEach(x => x.classList.toggle("on", x.dataset.c === n)); gambar(); }
   document.querySelectorAll("#codes [data-c]").forEach(b => b.onclick = () => tabC(b.dataset.c));
-  const BLN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-  const tgl = () => { const d = new Date(); return d.getDate() + " " + BLN[d.getMonth()] + " " + d.getFullYear(); };
-  const hariIni = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   $("c-list").onclick = e => {
     const l = e.target.closest("[data-lihat]"), s = e.target.closest("[data-salin]");
     if (l) { const c = l.previousElementSibling, tutup = c.dataset.s === "1"; c.dataset.s = tutup ? "0" : "1"; c.textContent = tutup ? c.dataset.k : samar(c.dataset.k); l.textContent = tutup ? "SEMBUNYI" : "LIHAT"; }
     if (s) (navigator.clipboard ? navigator.clipboard.writeText(s.dataset.salin) : Promise.reject()).then(() => dialog("Tersalin", "Kode sudah disalin."), () => dialog("Kode kamu", s.dataset.salin));
   };
-  $("c-tukar").onclick = () => {
+  $("c-tukar").onclick = async () => {
     const k = $("c-in").value.trim();
     if (!k) { dialog("Isi kode dulu", "Masukkan kode yang mau ditukar."); return; }
-    const u = userNow();
-    if (!u) { dialog("Masuk dulu", "Masuk ke akunmu dulu untuk menukar kode."); return; }
-    const ls = muat("admin-tukar", []), x = ls.find(y => y.kode === k.toUpperCase());
-    if (!x) { dialog("Kode tidak valid", "Kode tidak ditemukan. Cek lagi penulisannya."); return; }
-    if (x.dipakai) { dialog("Kode sudah dipakai", "Kode ini sudah pernah ditukar."); return; }
-    if (x.sampai && x.sampai < hariIni()) { dialog("Kode kedaluwarsa", "Masa berlaku kode ini sudah habis."); return; }
-    x.dipakai = u; x.waktu = tgl(); simpan("admin-tukar", ls);
-    const mine = muat("kode-" + u, []);
-    if (x.jenis === "saldo") {
-      simpan("saldo-" + u, saldoNow() + x.nilai);
-      mine.unshift({ produk: "Tukar kode: Saldo " + rp(x.nilai), kode: x.kode, tanggal: tgl(), status: "terpakai" });
-      simpan("kode-" + u, mine); segarSaldo(); tabC("terpakai");
-      dialog("Berhasil", "Saldo " + rp(x.nilai) + " sudah masuk ke akunmu. Saldo sekarang " + rp(saldoNow()) + ".");
-    } else {
-      mine.unshift({ produk: x.produk + (x.paket ? " - " + x.paket : ""), kode: x.key, tanggal: tgl(), status: "aktif" });
-      simpan("kode-" + u, mine); tabC("aktif");
-      dialog("Berhasil", "Key " + x.produk + " sudah masuk ke My Key.");
-    }
-    $("c-in").value = "";
+    if (!userNow()) { dialog("Masuk dulu", "Masuk ke akunmu dulu untuk menukar kode."); return; }
+    try {
+      const h = await DB.tukarKode(k.toUpperCase());
+      SESI = await DB.sesi(); segarSaldo(); tabC(h.jenis === "saldo" ? "terpakai" : "aktif");
+      $("c-in").value = ""; dialog("Berhasil", h.pesan);
+    } catch (e) { dialog("Gagal", e.message); }
   };
   addEventListener("hashchange", () => { segarSaldo(); if (curHash() === "#codes") gambar(); });
   segarSaldo();
