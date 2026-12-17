@@ -1516,7 +1516,8 @@ addEventListener("DOMContentLoaded", async () => {
       products.map(p => '<details class="ak2" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">' + esc(p.title) + ' <small style="color:var(--mute);font-weight:400">(' + (p.items || []).length + ' paket)</small></summary>' +
         (p.items || []).map(i => '<div class="a-row" style="align-items:flex-start"><span style="flex:1">' + esc(i.label) +
           '<small>Modal Drip: <b style="color:#2ee59d">Rp' + Number(i.cost || 0).toLocaleString("id-ID") + '</b></small>' +
-          '<small>Harga jual: Rp' + Number(i.price || 0).toLocaleString("id-ID") + (i.manual ? ' · manual' : ' · otomatis') + '</small></span></div>').join("") +
+          '<small>Harga jual: Rp' + Number(i.price || 0).toLocaleString("id-ID") + (i.manual ? ' · manual' : ' · otomatis') + '</small>' +
+          '<small style="color:' + (Number(i.price || 0) - Number(i.cost || 0) >= 0 ? '#2ee59d' : '#ff7777') + ';font-weight:700">Perkiraan untung: ' + (Number(i.price || 0) - Number(i.cost || 0) < 0 ? '-Rp' : 'Rp') + Math.abs(Number(i.price || 0) - Number(i.cost || 0)).toLocaleString("id-ID") + '</small></span></div>').join("") +
         '</details>').join("");
   }
   $("a-modal-muat").onclick = () => aman(gambarModalDrip);
