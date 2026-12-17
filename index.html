@@ -1099,7 +1099,22 @@ function halaman(){
   const kat = curHash() === "#katalog";
   const akun = curHash() === "#masuk";
   const punya = userNow();
-  if ((curHash() === "#profil" || curHash() === "#referral" || curHash() === "#wallet" || curHash() === "#codes") && SIAP && !punya) { goto("masuk", true); return; }
+  const halamanPrivat = ["#profil", "#referral", "#wallet", "#codes", "#admin"].includes(curHash());
+  // Jangan tampilkan konten akun sebelum sesi Supabase selesai dipastikan.
+  // Ini mencegah profil lama/default berkedip saat login Google atau pemulihan sesi.
+  if (halamanPrivat && !SIAP) {
+    $("profil").hidden = true;
+    $("referral").hidden = true;
+    $("wallet").hidden = true;
+    $("codes").hidden = true;
+    $("admin").hidden = true;
+    $("akun").hidden = true;
+    $("home").hidden = true;
+    $("katalog").hidden = true;
+    $("detail").hidden = true;
+    return;
+  }
+  if (halamanPrivat && SIAP && !punya) { goto("masuk", true); return; }
   const refp = curHash() === "#referral";
   const wal = curHash() === "#wallet";
   const adm = curHash() === "#admin";
