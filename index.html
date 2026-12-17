@@ -1512,7 +1512,7 @@ addEventListener("DOMContentLoaded", async () => {
     if (!r.ok) throw new Error(data.error || "Gagal mengambil katalog harga Drip.");
     const products = data.products || [];
     if (!products.length) { box.innerHTML = '<p style="color:var(--mute)">Katalog Drip kosong.</p>'; return; }
-    box.innerHTML = '<p style="font-size:12px;color:var(--mute)">Kurs modal: Rp' + Number(data.rate || 20000).toLocaleString("id-ID") + ' per USD · Pembulatan Rp200</p>' +
+    box.innerHTML = '<p style="font-size:12px;color:var(--mute)">Kurs modal: Rp' + 20000 .toLocaleString("id-ID") + ' per USD · Pembulatan Rp200</p>' +
       products.map(p => '<details class="ak2" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">' + esc(p.title) + ' <small style="color:var(--mute);font-weight:400">(' + (p.items || []).length + ' paket)</small></summary>' +
         (p.items || []).map(i => '<div class="a-row" style="align-items:flex-start"><span style="flex:1">' + esc(i.label) +
           '<small>Modal Drip: <b style="color:#2ee59d">Rp' + Number(i.cost || 0).toLocaleString("id-ID") + '</b></small>' +
