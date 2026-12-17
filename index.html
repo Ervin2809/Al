@@ -66,7 +66,7 @@ body.buka{overflow:hidden}body.buka #tirai{opacity:1;visibility:visible}body.buk
   <div class="kartu-user">
     <a class="masuk-dulu" id="m-tamu" href="#masuk">Masuk / Daftar</a>
     <div id="m-user" hidden>
-      <div class="profil"><span class="avatar" id="avatar"></span><div><b id="m-nama"></b><small>Member</small></div></div>    </div>
+      <div class="profil"><span class="avatar" id="avatar"></span><div><b id="m-nama"></b><small id="m-role">Member</small></div></div>    </div>
   </div>
   <button class="mi" data-soon="Riwayat Broadcast belum tersedia."><svg viewBox="0 0 24 24"><path d="M3 10v4h4l10 5V5L7 10zM20 9v6"/></svg>Riwayat Broadcast</button><button class="mi" data-soon="Pasang Aplikasi belum tersedia."><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Pasang Aplikasi</button><button class="mi" data-go="leaderboard"><svg viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 2 5 4 5M16 6h4c0 3-2 5-4 5M12 14v5M8 20h8"/></svg>Leaderboard</button>
 </aside>
@@ -387,7 +387,7 @@ dialog::backdrop{background:#000b}dialog p{margin:8px 0 16px;color:var(--mute);f
 body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{display:none}
 </style>
 <main class="wrap" id="profil" hidden>
-  <div class="pk p-head" style="margin-top:0"><div class="p-av" id="p-av"></div><div><b id="p-nama"></b><small>UID <span id="p-uid"></span> <button id="p-uidcopy" aria-label="Salin UID" style="color:#4d86ff;font-size:11px;font-weight:700;margin-left:4px">SALIN</button></small><span class="p-ok">Member</span></div></div>
+  <div class="pk p-head" style="margin-top:0"><div class="p-av" id="p-av"></div><div><b id="p-nama"></b><small>UID <span id="p-uid"></span> <button id="p-uidcopy" aria-label="Salin UID" style="color:#4d86ff;font-size:11px;font-weight:700;margin-left:4px">SALIN</button></small><span class="p-ok" id="p-role">Member</span></div></div>
   <div class="p-saldo"><small>Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="wallet">Riwayat</button></div></div>
   <div class="pk p-stat"><div><small>Pesanan</small><b id="p-pesanan">0</b></div><div><small>Total belanja</small><b id="p-belanja">Rp0</b></div><div><small>Komisi referral</small><b id="p-komisi">Rp0</b></div><div><small>Member sejak</small><b id="p-sejak"></b></div></div>
   <div class="pk p-link">
@@ -1216,6 +1216,9 @@ let user = "";
 const info = t => $("info-akun").textContent = t;
 function sesi(){
   user = userNow();
+  const labelRole = SESI?.admin ? "Admin" : "Member";
+  $("m-role").textContent = labelRole;
+  $("p-role").textContent = labelRole;
   if (typeof katalog === "function") { $("list").innerHTML = PRODUK.slice(0,4).map(kartu).join(""); katalog(); }
   $("m-tamu").hidden = !!user;
   $("m-user").hidden = !user;
