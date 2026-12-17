@@ -749,6 +749,9 @@ body:has(#bantuan:not([hidden])) .wa,body:has(#bantuan:not([hidden])) .info{disp
 .c-item{margin-top:10px;background:#210e30;border:1px solid #492366;border-radius:14px;padding:14px}
 .c-top{display:flex;align-items:center;gap:10px}.c-top b{flex:1;min-width:0;font-size:14px}.c-top em{font:normal 700 10px Inter;border-radius:99px;padding:3px 10px}
 .c-aktif{color:#2ee59d;background:#0d2a22}.c-pakai{color:#bc9ad6;background:#3c1a55}
+.c-menunggu{color:#ffc66d;background:#3b2a13}.c-gagal{color:#ff8b96;background:#3b1823}
+.c-order-detail{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:10px;font-size:12px;color:var(--mute)}
+.c-order-detail b{color:#e7c9ff;margin-left:auto}
 .c-key{display:flex;gap:8px;margin-top:10px}.c-key code{flex:1;min-width:0;padding:10px;border-radius:10px;background:#190a24;border:1px solid #3a1d50;font:12px 'JetBrains Mono',monospace;color:#e7c9ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c-key button{padding:0 12px;border-radius:10px;border:1px solid #492366;font-size:11px;font-weight:700;color:#cd8eff}
 .c-item small{display:block;margin-top:8px;font-size:11px;color:var(--mute)}
@@ -910,6 +913,10 @@ const DB = {
   cekPesanan: (id, token) => fn("cek", { id, token }),
   // --- halaman member ---
   kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))
+    .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
+  riwayatPesananSaya: async () => cek(await klien().from("orders")
+    .select("id,produk,paket,jumlah,total,cara,status,created_at,paid_at,expires_at")
+    .order("created_at", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
   tukarKode: kode => rpc("tukar_kode", { p_kode: kode }),
   leaderboard: periode => rpc("leaderboard", { p_periode: periode }),
@@ -1699,13 +1706,32 @@ addEventListener("DOMContentLoaded", async () => {
   let f = "aktif";
   const samar = k => k.length <= 8 ? "••••••••" : k.slice(0, 4) + "••••••••" + k.slice(-4);
   async function gambar(){
+    if (f === "terpakai") {
+      $("c-list").innerHTML = '<div class="r-empty">Memuat riwayat pembelian...</div>';
+      if (!userNow()) { $("c-list").innerHTML = '<div class="r-empty"><b>Masuk dulu</b>Masuk ke akunmu untuk melihat riwayat pembelian.</div>'; return; }
+      try {
+        const semua = await DB.riwayatPesananSaya();
+        const label = { lunas:"SUKSES", menunggu:"MENUNGGU", gagal:"GAGAL", batal:"DIBATALKAN", kedaluwarsa:"KEDALUWARSA", expired:"KEDALUWARSA" };
+        const kelas = { lunas:"c-aktif", menunggu:"c-menunggu", gagal:"c-gagal", batal:"c-gagal", kedaluwarsa:"c-gagal", expired:"c-gagal" };
+        $("c-list").innerHTML = semua.length ? semua.map(x =>
+          '<div class="c-item"><div class="c-top"><b>' + esc(x.produk || "Produk") + '</b><em class="' + (kelas[x.status] || "c-pakai") + '">' + esc(label[x.status] || String(x.status || "DIPROSES").toUpperCase()) + '</em></div>' +
+          '<div class="c-order-detail">' + (x.paket ? '<span>Paket: ' + esc(x.paket) + '</span>' : '') +
+          '<span>Jumlah: ' + esc(x.jumlah ?? 1) + '</span><b>' + rp(Number(x.total) || 0) + '</b></div>' +
+          '<small>ID: ' + esc(x.id) + '</small><small>' + esc(x.tanggal || "") + (x.cara ? ' · ' + esc(x.cara.toUpperCase()) : '') + '</small></div>'
+        ).join("") : '<div class="r-empty"><b>Belum ada riwayat pembelian</b>Semua transaksi produk akan muncul di sini.</div>';
+      } catch(e) {
+        console.error(e);
+        $("c-list").innerHTML = '<div class="r-empty"><b>Riwayat gagal dimuat</b>' + esc(e.message || "Coba muat ulang halaman.") + '</div>';
+      }
+      return;
+    }
     let semua = [];
     if (userNow()) try { semua = await DB.kodeSaya(); } catch (e) { console.error(e); }
     const d = semua.filter(x => x.status === f);
     $("c-list").innerHTML = d.length ? d.map((x, i) =>
       '<div class="c-item"><div class="c-top"><b>' + esc(x.produk) + '</b><em class="' + (x.status === "aktif" ? "c-aktif" : "c-pakai") + '">' + (x.status === "aktif" ? "AKTIF" : "TERPAKAI") + '</em></div>' +
       '<div class="c-key"><code data-k="' + esc(x.kode) + '" data-s="1">' + esc(samar(x.kode)) + '</code><button data-lihat>LIHAT</button><button data-salin="' + esc(x.kode) + '">SALIN</button></div><small>' + esc(x.tanggal || "") + '</small></div>').join("")
-      : (f === "aktif" ? '<div class="r-empty"><b>Belum ada key</b>Key dari pembelianmu akan muncul di sini.</div>' : '<div class="r-empty"><b>Belum ada riwayat</b>Key yang sudah terpakai akan muncul di sini.</div>');
+      : '<div class="r-empty"><b>Belum ada key</b>Key dari pembelianmu yang berhasil akan muncul di sini.</div>';
   }
   window.gambarCodes = gambar;
   function tabC(n){ f = n; document.querySelectorAll("#codes [data-c]").forEach(x => x.classList.toggle("on", x.dataset.c === n)); gambar(); }
