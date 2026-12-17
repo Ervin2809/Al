@@ -528,7 +528,7 @@ body:has(#wallet:not([hidden])) .wa,body:has(#wallet:not([hidden])) .info{displa
     <div id="w-err"></div>
     <button class="p-save" id="w-go">Lanjut Bayar</button>
   </div>
-  <div class="wk"><h2>Riwayat Isi Saldo</h2><div class="r-empty"><b>Belum ada riwayat</b>Isi saldo pertamamu akan muncul di sini.</div></div>
+  <div class="wk"><h2>Riwayat Isi Saldo</h2><div id="w-riwayat"><div class="r-empty"><b>Belum ada riwayat</b>Isi saldo pertamamu akan muncul di sini.</div></div></div>
 </main>
 <style>
 #leaderboard{max-width:460px;padding-top:16px;padding-bottom:20px}
@@ -842,7 +842,7 @@ const WA = "";   // nomor WhatsApp, format 628xxxx
 // Isi dengan gambar QRIS toko: nama file (mis. "qris.jpg" di folder yang sama) atau data:image/...
 const QRIS_GAMBAR = "";
 const BINANCE_ID = ""; // ID Binance (Pay ID) toko
-const SALDO_AKTIF = false; // aktifkan hanya setelah saldo disimpan dan dicek di server
+const SALDO_AKTIF = true; // isi saldo QRIS: dicatat di tabel topups dan saldo ditambah oleh server setelah lunas
 // ===== DATABASE (Supabase) =====
 // Kunci "publishable" memang aman ada di browser; yang melindungi data adalah RLS dan function di Supabase.
 const SB_URL = "https://ajtlmaltpzxduqzgfvum.supabase.co", SB_KUNCI = "sb_publishable_VCtPBt4n_NOgVYmhe-4bYw_E-TOQhu3";
@@ -911,6 +911,12 @@ const DB = {
   cekPromo: kode => rpc("cek_promo", { p_kode: kode }),
   buatPesanan: ({ produk, paket, jumlah, promo }) => fn("buat", { produk, paket, jumlah, promo }),
   cekPesanan: (id, token) => fn("cek", { id, token }),
+  buatIsiSaldo: nominal => fn("isi", { nominal }),
+  riwayatIsiSaldo: async () => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    if (!id) return [];
+    return cek(await klien().from("topups").select("id,nominal,status,created_at").eq("user_id", id).order("created_at", { ascending: false }).limit(20));
+  },
   // --- halaman member ---
   kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
@@ -1154,7 +1160,7 @@ const bacaTrx = () => { try { return JSON.parse(localStorage.getItem(SIMPAN) || 
 // Buat transaksi di server (QRIS Mutasiku), lalu pantau sampai lunas dan key terkirim.
 async function bukaQris(item, rinci){
   trxAkhir = [item, rinci];
-  tampilQris(item, await DB.buatPesanan(rinci));
+  tampilQris(item, rinci.nominal ? await DB.buatIsiSaldo(rinci.nominal) : await DB.buatPesanan(rinci));
 }
 function tampilQris(item, r){
   const batas = r.expires_at ? Date.parse(r.expires_at) : Date.now() + 10 * 60 * 1000;
@@ -1201,21 +1207,23 @@ async function pantau(trx){
   }
 }
 function tampilHasil(trx, s){
-  const lunas = s.status === "lunas", tinjau = s.status === "tinjau";
+  const lunas = s.status === "lunas", tinjau = s.status === "tinjau", isiSaldo = !!s.isi_saldo;
   hasilAkhir = lunas || tinjau;
   $("h-ikon").textContent = lunas ? "✓" : "…";
   $("h-ikon").classList.toggle("ok", lunas);
-  $("h-judul").textContent = lunas ? "Pembayaran berhasil" : "Pembayaran diterima";
-  $("h-teks").textContent = lunas ? "Terima kasih. Salin key di bawah dan simpan baik-baik."
+  $("h-judul").textContent = isiSaldo && lunas ? "Saldo berhasil ditambah" : lunas ? "Pembayaran berhasil" : "Pembayaran diterima";
+  $("h-teks").textContent = isiSaldo ? (lunas ? "Terima kasih. Saldo kamu sudah bertambah." : "Pembayaran sudah masuk, tetapi isi saldo perlu dicek admin. Simpan ID TRX di bawah dan hubungi admin.")
+    : lunas ? "Terima kasih. Salin key di bawah dan simpan baik-baik."
     : tinjau ? "Pembayaran sudah masuk, tetapi pesanan perlu dicek admin. Simpan ID TRX di bawah dan hubungi admin."
     : "Key sedang disiapkan, jangan tutup halaman ini." + (s.status === "gagal" ? " Penyedia sedang sibuk, sistem mencoba lagi otomatis." : "");
   $("h-item").textContent = trx.item;
   $("h-total").textContent = rp(trx.total);
   $("h-id").textContent = trx.id;
-  $("h-baris-key").hidden = tinjau;
+  $("h-baris-key").hidden = tinjau || isiSaldo;
   $("h-baris-key").classList.toggle("tunggu", !lunas);
   $("h-key").textContent = lunas ? (s.keys || []).join("\n") : "Key anda sedang disiapkan, mohon sabar";
-  $("h-salin").hidden = !lunas;
+  $("h-salin").hidden = !lunas || isiSaldo;
+  if (isiSaldo && lunas) { DB.sesi().then(x => { SESI = x; segarSaldo(); }).catch(() => {}); dispatchEvent(new Event("isi-saldo")); }
   if (!$("hasil").open) { $("h-salin").textContent = "Salin"; $("h-salin").classList.remove("ok"); }
   if ($("bayar-qris").open) $("bayar-qris").close();
   if (!$("hasil").open) $("hasil").showModal();
@@ -1514,11 +1522,31 @@ addEventListener("DOMContentLoaded", async () => {
   $("bn-salin-trx").onclick = () => salin($("bn-salin-trx"), "bn-trx");
   $("bn-tutup").onclick = () => $("binance").close();
   addEventListener("hashchange", () => $("binance").close());
+  const STATUS_ISI = { menunggu: ["Menunggu pembayaran", "#f0b90b"], lunas: ["Berhasil", "#2ee59d"], batal: ["Dibatalkan", "#8e6da8"], tinjau: ["Dicek admin", "#ff8a8a"] };
+  async function riwayatIsi(){
+    const el = $("w-riwayat");
+    if (curHash() !== "#wallet" || !userNow()) return;
+    try {
+      const d = await DB.riwayatIsiSaldo();
+      if (!d.length) { el.innerHTML = '<div class="r-empty"><b>Belum ada riwayat</b>Isi saldo pertamamu akan muncul di sini.</div>'; return; }
+      el.innerHTML = d.map(x => { const [t, w] = STATUS_ISI[x.status] || [x.status, "#8e6da8"];
+        return `<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #492366;font-size:13px"><div><b>${rp(x.nominal)}</b><div style="font-size:11px;color:#8e6da8">${esc(tanggal(x.created_at))} &middot; ${esc(x.id)}</div></div><span style="color:${w};font-weight:600;text-align:right">${esc(t)}</span></div>`; }).join("");
+    } catch (e) { console.error(e); }
+  }
+  addEventListener("hashchange", riwayatIsi);
+  addEventListener("isi-saldo", riwayatIsi);
   $("w-go").onclick = () => {
     const n = nilai();
     if (n < aturan.min) { $("w-err").textContent = "Minimal isi saldo " + aturan.tulis(aturan.min) + "."; return; }
     if (n > aturan.max) { $("w-err").textContent = "Maksimal isi saldo " + aturan.tulis(aturan.max) + "."; return; }
     if (!SALDO_AKTIF) { dialog("Belum tersedia", "Isi saldo belum dibuka. Silakan bayar pesanan langsung lewat QRIS."); return; }
+    if (metode === "QRIS") {
+      if (!userNow()) { dialog("Masuk dulu", "Masuk ke akunmu untuk isi saldo."); return; }
+      const tombol = $("w-go"); tombol.disabled = true;
+      bukaQris("Isi saldo", { nominal: n }).catch(e => dialog("Gagal", e.message)).finally(() => { tombol.disabled = false; });
+      return;
+    }
+    if (metode === "Binance" && !(BINANCE_ID && WA)) { dialog("Belum tersedia", "Isi saldo lewat Binance belum tersedia. Silakan pakai QRIS."); return; }
     if (metode === "Binance") {
       const trx = idTrx();
       bnNominal = n;
