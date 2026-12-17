@@ -394,7 +394,7 @@ body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{displa
 </style>
 <main class="wrap" id="profil" hidden>
   <div class="pk p-head" style="margin-top:0"><div class="p-av" id="p-av"></div><div><b id="p-nama"></b><small>UID <span id="p-uid"></span> <button id="p-uidcopy" aria-label="Salin UID" style="color:#bd71ff;font-size:11px;font-weight:700;margin-left:4px">SALIN</button></small><span class="p-ok" id="p-role">Member</span></div></div>
-  <div class="p-saldo"><small>Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="wallet">Riwayat</button></div></div>
+  <div class="p-saldo"><small id="p-saldo-judul">Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="wallet">Riwayat</button></div></div>
   <div class="pk p-stat"><div><small>Pesanan</small><b id="p-pesanan">0</b></div><div><small>Total belanja</small><b id="p-belanja">Rp0</b></div><div><small>Komisi referral</small><b id="p-komisi">Rp0</b></div><div><small>Member sejak</small><b id="p-sejak"></b></div></div>
   <div class="pk p-link">
     <button data-go="codes"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>Kode Saya</button>
@@ -509,7 +509,7 @@ body:has(#wallet:not([hidden])) .wa,body:has(#wallet:not([hidden])) .info{displa
 </style>
 <main class="wrap" id="wallet" hidden>
   <a class="btn" href="#profil" style="padding:9px 16px;font-size:13px;border-radius:99px">&larr; Kembali</a>
-  <div class="p-saldo"><small>Saldo tersedia</small><b id="w-saldo">Rp0</b><div style="font-size:12px;color:#ecd6ff">Isi saldo untuk bayar pesanan lebih cepat</div></div>
+  <div class="p-saldo"><small id="w-saldo-judul">Saldo tersedia</small><b id="w-saldo">Rp0</b><div id="w-saldo-ket" style="font-size:12px;color:#ecd6ff">Isi saldo untuk bayar pesanan lebih cepat</div></div>
   <div class="wk">
     <h2>Isi Saldo</h2>
     <div class="w-nom"><span id="w-mata">Rp</span><input id="w-in" inputmode="numeric" placeholder="0" autocomplete="off"></div>
@@ -956,7 +956,32 @@ const daftarHarga = (n, h) => (NOMINAL[n] || [["Paket standar", h]]).map(([l, v,
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 const saldoNow = () => +SESI?.saldo || 0;
-function segarSaldo(){ const t = rp(saldoNow()); ["p-saldo","w-saldo","saldo-bayar"].forEach(i => { const e = document.getElementById(i); if (e) e.textContent = t; }); }
+// Akun admin menampilkan saldo wallet Drip (diambil dari worker drip), bukan saldo web.
+let DRIP = { uid: "", waktu: 0, usd: null, gagal: "" };
+const KET_SALDO = "Isi saldo untuk bayar pesanan lebih cepat";
+function tulisSaldo(){
+  const a = isAdmin(), ada = a && DRIP.uid === SESI.uid && DRIP.usd !== null;
+  const t = !a ? rp(saldoNow()) : ada ? rp(Math.floor(DRIP.usd * 20000)) : DRIP.gagal ? "-" : "Memuat...";
+  const ket = !a ? KET_SALDO : DRIP.gagal || (ada ? "$" + DRIP.usd.toFixed(2) + " di wallet Drip" : "Mengambil dari Drip...");
+  const isi = { "p-saldo": t, "w-saldo": t, "saldo-bayar": rp(saldoNow()), "p-saldo-judul": a ? "Saldo Drip" : "Saldo tersedia", "w-saldo-judul": a ? "Saldo Drip" : "Saldo tersedia", "w-saldo-ket": ket };
+  for (const i in isi) { const e = document.getElementById(i); if (e) e.textContent = isi[i]; }
+}
+async function muatSaldoDrip(){
+  if (!isAdmin() || (DRIP.uid === SESI.uid && Date.now() - DRIP.waktu < 15000)) return;
+  const uid = SESI.uid;
+  if (DRIP.uid !== uid) DRIP = { uid, waktu: 0, usd: null, gagal: "" };
+  DRIP.waktu = Date.now();
+  try {
+    const session = (await sb.auth.getSession()).data.session;
+    const r = await fetch("https://dripervin.al-store.biz.id/admin/balance", { method: "POST", headers: { "Authorization": "Bearer " + session.access_token, "Content-Type": "application/json" }, body: "{}" });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !Number.isFinite(+data.usd)) throw new Error(data.error || "Gagal mengambil saldo Drip.");
+    Object.assign(DRIP, { usd: +data.usd, gagal: "" });
+  } catch (e) { Object.assign(DRIP, { usd: null, gagal: e.message === "Failed to fetch" ? "Worker Drip tidak bisa dihubungi." : e.message }); }
+  tulisSaldo();
+}
+function segarSaldo(){ tulisSaldo(); muatSaldoDrip(); }
+setInterval(() => { if (!document.hidden) muatSaldoDrip(); }, 30000);
 
 // ===== ROUTER: semua halaman memakai satu alamat yang sama. Halaman aktif disimpan di HAL dan history.state. =====
 const slug = t => t.toLowerCase().replace(/&/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
