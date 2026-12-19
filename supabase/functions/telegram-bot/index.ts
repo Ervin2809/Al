@@ -25,6 +25,7 @@ async function hapus(chat: number, messageId?: number) {
 const menu = { inline_keyboard: [
   [{ text: "🛍️ Produk", callback_data: "products" }, { text: "👤 Akun", callback_data: "account" }],
   [{ text: "💳 Saldo", callback_data: "balance" }, { text: "📦 Pesanan", callback_data: "orders" }],
+  [{ text: "🛠️ Panel admin", callback_data: "admin" }],
   [{ text: "🔐 Login akun lama", callback_data: "login" }, { text: "✨ Buat akun", callback_data: "register" }],
 ] };
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
