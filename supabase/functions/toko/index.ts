@@ -267,7 +267,7 @@ async function isi(req: Request) {
     .eq("user_id", uid).eq("status", "menunggu").gt("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
   if ((count ?? 0) >= 5) throw new Gagal(429, "Masih ada isi saldo yang menunggu pembayaran. Tunggu beberapa menit lalu coba lagi.");
 
-  const id = idBaru("TP");
+  const id = idBaru(); // sama seperti pesanan: awalan AL
   const { data: t, error: e2 } = await db.from("topups").insert({ id, user_id: uid, nominal, status: "menunggu" }).select("token").single();
   if (e2) throw new Gagal(500, "Isi saldo gagal dicatat.");
 
@@ -299,7 +299,9 @@ async function cek(req: Request) {
   const b = await req.json().catch(() => ({}));
   const id = String(b.id ?? ""), token = String(b.token ?? "");
   if (!id || !/^[0-9a-f-]{36}$/i.test(token)) throw new Gagal(400, "Data tidak valid.");
-  if (id.startsWith("TP")) return await cekIsi(id, token);
+  // ID isi saldo (AL... atau TP... lama) dikenali dari tabel topups, bukan dari awalan.
+  const { data: tp } = await db.from("topups").select("id").eq("id", id).eq("token", token).maybeSingle();
+  if (tp) return await cekIsi(id, token);
   let { data: o } = await db.from("orders").select("*").eq("id", id).eq("token", token).maybeSingle();
   if (!o) throw new Gagal(404, "Pesanan tidak ditemukan.");
   try {
