@@ -55,7 +55,9 @@ async function cariWalletGopay() {
 async function buatQris(jumlah: number, orderId: string, deskripsi: string) {
   // Gunakan UUID wallet GoPay Merchant dari Mutasiku secara otomatis.
   // MUTASIKU_WALLET_ID boleh dipakai sebagai override jika memang sudah diketahui.
-  const wallet = env("MUTASIKU_WALLET_ID").trim() || await cariWalletGopay();
+  const override = env("MUTASIKU_WALLET_ID").trim();
+  const wallet = override || await cariWalletGopay();
+  console.log("wallet mutasiku:", override ? "override-secret" : "auto", wallet.slice(0, 6) + "…" + wallet.slice(-4), "panjang", wallet.length);
   if (wallet.toUpperCase() === "GATEWAY") {
     throw new Error("Akses Payment Gateway Mutasiku belum disetujui. Gunakan UUID akun GoPay Merchant.");
   }
