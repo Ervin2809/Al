@@ -1128,7 +1128,9 @@ function halaman(){
   const halamanPrivat = ["#profil", "#referral", "#wallet", "#codes", "#pesanan", "#transaksi", "#admin"].includes(curHash());
   // Jangan tampilkan konten akun sebelum sesi Supabase selesai dipastikan.
   // Ini mencegah profil lama/default berkedip saat login Google atau pemulihan sesi.
-  if (halamanPrivat && !SIAP) {
+  // Ada sesi tersimpan di browser tapi data akun belum selesai dimuat: jangan tampilkan halaman #masuk dulu (nanti dialihkan ke profil).
+  const tungguSesi = akun && !SIAP && (() => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } })();
+  if ((halamanPrivat || tungguSesi) && !SIAP) {
     $("profil").hidden = true;
     $("referral").hidden = true;
     $("wallet").hidden = true;
@@ -1425,11 +1427,12 @@ sesi();
 // Muat data awal dari database setelah semua skrip halaman siap.
 addEventListener("DOMContentLoaded", async () => {
   try {
-    SESI = await DB.sesi();
-    const produk = await DB.produk();
+    // Dimuat bersamaan supaya halaman siap lebih cepat.
+    const [sesiAwal, produk, hargaAwal] = await Promise.all([DB.sesi(), DB.produk(), DB.hargaMember()]);
+    SESI = sesiAwal;
     PRODUK.splice(0, PRODUK.length, ...produk.map(p => [p.kategori, p.nama, p.harga, p.warna, p.image]));
     produk.forEach(p => { if (p.nominal?.length) NOMINAL[p.nama] = p.nominal; });
-    HARGA_MEMBER = await DB.hargaMember();
+    HARGA_MEMBER = hargaAwal;
   } catch (e) { dialog("Gagal memuat data", e.message); }
   SIAP = true; sesi(); dispatchEvent(new Event("hashchange"));
   lanjutTrx();
