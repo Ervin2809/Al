@@ -272,7 +272,6 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 #bn-err{color:#ff8a8a;font-size:12px;margin:6px 0;min-height:16px}#bn-cek{width:100%;padding:14px;border-radius:13px;margin-bottom:8px}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.prod.off .thumb img{filter:grayscale(1) brightness(.55)}.label-off{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;padding:4px 6px;border-radius:8px;background:#7a1530;color:#fff;font:700 10px Inter,sans-serif;font-style:normal;text-align:center}#h-key{overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}#h-baris-key[hidden]{display:none}
 #q-wa{display:block;padding:14px;border-radius:13px}
-#opsi-saldo{display:none!important}
 </style>
 <main class="wrap" id="detail" hidden>
   <a class="btn" href="#katalog" style="padding:7px 14px;font-size:12px">← Kembali</a>
@@ -515,6 +514,7 @@ body:has(#wallet:not([hidden])) .wa,body:has(#wallet:not([hidden])) .info{displa
     <div class="w-nom"><span id="w-mata">Rp</span><input id="w-in" inputmode="numeric" placeholder="0" autocomplete="off"></div>
     <div class="w-pre" id="w-pre"><button data-n="1000">1.000</button><button data-n="10000">10.000</button><button data-n="20000">20.000</button><button data-n="50000">50.000</button><button data-n="100000">100.000</button><button data-n="200000">200.000</button><button data-n="500000">500.000</button></div>
     <p id="w-batas" style="font-size:11px;color:#8e6da8;margin-top:8px">Minimal Rp1.000, maksimal Rp5.000.000 per isi saldo.</p>
+    <p style="font-size:11px;color:#8e6da8;margin-top:4px">Saldo tidak bisa ditarik dan pembelian tidak bisa di-refund.</p>
   </div>
   <div class="wk">
     <h2>Metode Pembayaran</h2>
@@ -909,7 +909,7 @@ const DB = {
   },
   hargaMember: async () => Object.fromEntries(cek(await klien().from("member_prices").select("kunci,harga")).map(x => [x.kunci, x.harga])),
   cekPromo: kode => rpc("cek_promo", { p_kode: kode }),
-  buatPesanan: ({ produk, paket, jumlah, promo }) => fn("buat", { produk, paket, jumlah, promo }),
+  buatPesanan: ({ produk, paket, jumlah, promo, cara }) => fn("buat", { produk, paket, jumlah, promo, cara }),
   cekPesanan: (id, token) => fn("cek", { id, token }),
   buatIsiSaldo: nominal => fn("isi", { nominal }),
   riwayatIsiSaldo: async () => {
@@ -1094,7 +1094,15 @@ $("pesan").onclick = async () => {
   if (!ada(st)) { $("salah").textContent = "Stok paket ini sedang habis."; return; }
   $("salah").textContent = "";
   $("pesan").disabled = true;
-  try { await bukaQris(`${n} - ${l} x${qty}`, { produk: n, paket: l, jumlah: qty, promo: promoAktif }); }
+  const cara = document.querySelector("input[name=bayar]:checked")?.value === "Saldo" && userNow() ? "Saldo" : "QRIS";
+  const sub = daftarHarga(n, h)[pilih][1] * qty, bayar = sub - diskon(sub);
+  const item = `${n} - ${l} x${qty}`, rinci = { produk: n, paket: l, jumlah: qty, promo: promoAktif };
+  try {
+    if (cara === "Saldo") {
+      if (saldoNow() < bayar) throw new Error("Saldo tidak cukup. Isi saldo dulu atau pilih QRIS.");
+      await bayarSaldo(item, rinci);
+    } else await bukaQris(item, rinci);
+  }
   catch (e) { $("salah").textContent = e.message; }
   finally { $("pesan").disabled = !ada(daftarHarga(n, h)[pilih][2]); }
 };
@@ -1162,6 +1170,15 @@ async function bukaQris(item, rinci){
   trxAkhir = [item, rinci];
   tampilQris(item, rinci.nominal ? await DB.buatIsiSaldo(rinci.nominal) : await DB.buatPesanan(rinci));
 }
+// Bayar pakai saldo: server memotong saldo lalu membeli key; layar hasil memantau sampai key keluar.
+async function bayarSaldo(item, rinci){
+  const r = await DB.buatPesanan({ ...rinci, cara: "Saldo" });
+  const trx = { id: r.id, token: r.token, item, total: r.bayar_total, img: null, exp: Date.now() + 10 * 60 * 1000 };
+  simpanTrx(trx);
+  DB.sesi().then(x => { SESI = x; segarSaldo(); }).catch(() => {});
+  tampilHasil(trx, { status: "diproses" });
+  pantau(trx);
+}
 function tampilQris(item, r){
   const batas = r.expires_at ? Date.parse(r.expires_at) : Date.now() + 10 * 60 * 1000;
   const trx = { id: r.id, token: r.token, item, total: r.bayar_total, img: r.qris_image, exp: batas };
@@ -1223,7 +1240,7 @@ function tampilHasil(trx, s){
   $("h-baris-key").classList.toggle("tunggu", !lunas);
   $("h-key").textContent = lunas ? (s.keys || []).join("\n") : "Key anda sedang disiapkan, mohon sabar";
   $("h-salin").hidden = !lunas || isiSaldo;
-  if (isiSaldo && lunas) { DB.sesi().then(x => { SESI = x; segarSaldo(); }).catch(() => {}); dispatchEvent(new Event("isi-saldo")); }
+  if (lunas) { DB.sesi().then(x => { SESI = x; segarSaldo(); }).catch(() => {}); if (isiSaldo) dispatchEvent(new Event("isi-saldo")); }
   if (!$("hasil").open) { $("h-salin").textContent = "Salin"; $("h-salin").classList.remove("ok"); }
   if ($("bayar-qris").open) $("bayar-qris").close();
   if (!$("hasil").open) $("hasil").showModal();

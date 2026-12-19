@@ -1,5 +1,5 @@
 // AL-STORE: satu fungsi server untuk katalog, QRIS Mutasiku, isi saldo, dan pembelian key Drip.
-// Rute: POST /buat, POST /isi (isi saldo QRIS), POST /cek, POST /webhook (Mutasiku), POST /sinkron (cron).
+// Rute: POST /buat (bayar QRIS atau saldo), POST /isi (isi saldo QRIS), POST /cek, POST /webhook (Mutasiku), POST /sinkron (cron).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -103,6 +103,19 @@ async function uidDariToken(req: Request): Promise<string | null> {
   return data?.user?.id ?? null;
 }
 
+// Tolak pesanan baru kalau saldo wallet Drip tidak cukup, supaya pembeli tidak sudah bayar tetapi key gagal keluar.
+// Memakai harga jual sebagai batas atas modal. Kalau saldo tidak bisa dibaca (mis. API key tanpa scope balance:read),
+// pesanan tetap diterima dan alasannya dicatat di log fungsi.
+async function saldoDripCukup(total: number) {
+  try {
+    const d = await drip("/api/v1/balance");
+    const usd = Number(d?.balance) / 1e8;
+    if (!Number.isFinite(usd)) { console.error("saldo drip: format tidak dikenal"); return true; }
+    const kurs = Number(env("DRIP_KURS")) || 17000;
+    return usd * kurs >= total;
+  } catch (e) { console.error("saldo drip tidak terbaca:", (e as Error).message); return true; }
+}
+
 /* ---------- alur pesanan ---------- */
 async function tandaiDibayar(id: string, totalBayar: number | null) {
   const { data: o } = await db.from("orders").select("status,bayar_total").eq("id", id).maybeSingle();
@@ -186,9 +199,11 @@ async function buat(req: Request) {
   const b = await req.json().catch(() => ({}));
   const produk = String(b.produk ?? ""), paket = String(b.paket ?? ""), promo = String(b.promo ?? "").toUpperCase();
   const jumlah = Number(b.jumlah);
+  const cara = String(b.cara ?? "QRIS") === "Saldo" ? "Saldo" : "QRIS";
   if (!produk || !paket || !Number.isInteger(jumlah) || jumlah < 1 || jumlah > 10) throw new Gagal(400, "Data pesanan tidak valid.");
 
   const uid = await uidDariToken(req);
+  if (cara === "Saldo" && !uid) throw new Gagal(401, "Masuk dulu untuk bayar pakai saldo.");
 
   const { count } = await db.from("orders").select("id", { count: "exact", head: true })
     .eq("status", "menunggu").gt("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
@@ -204,12 +219,29 @@ async function buat(req: Request) {
     const s = await drip("/api/v1/stock?sku=" + encodeURIComponent(pk.sku));
     if (!(s.inStock && !s.is_maintenance && !s.busy && s.stock >= jumlah)) throw new Gagal(409, "Stok paket ini sedang habis.");
   } catch (e) { if (e instanceof Gagal) throw e; throw new Gagal(502, "Stok belum bisa dicek, coba lagi sebentar."); }
+  if (!(await saldoDripCukup(Number(total)))) throw new Gagal(503, "Pesanan ini sementara belum bisa diproses. Coba lagi nanti atau hubungi admin.");
 
   const id = idBaru();
   const { data: o, error: e2 } = await db.from("orders").insert({
-    id, user_id: uid, produk, paket, jumlah, total: Number(total), promo: promo || null, cara: "QRIS", status: "menunggu", sku: pk.sku,
+    id, user_id: uid, produk, paket, jumlah, total: Number(total), promo: promo || null, cara, status: "menunggu", sku: pk.sku,
   }).select("token").single();
   if (e2) throw new Gagal(500, "Pesanan gagal dicatat.");
+
+  if (cara === "Saldo") {
+    // Potong saldo dan tandai dibayar sekaligus di database; lalu beli key ke Drip.
+    const { data: ok, error: eb } = await db.rpc("bayar_pesanan_saldo", { p_id: id });
+    if (eb) {
+      console.error("bayar saldo", id, eb.message);
+      await db.from("orders").update({ status: "batal", catatan: "Saldo gagal dipotong" }).eq("id", id).eq("status", "menunggu");
+      throw new Gagal(500, "Saldo gagal dipotong, coba lagi sebentar.");
+    }
+    if (!ok) {
+      await db.from("orders").update({ status: "batal", catatan: "Saldo tidak cukup" }).eq("id", id).eq("status", "menunggu");
+      throw new Gagal(402, "Saldo tidak cukup. Isi saldo dulu atau bayar lewat QRIS.");
+    }
+    try { await proses(id); } catch (e) { console.error("proses saldo", id, (e as Error).message); }
+    return out({ id, token: o.token, total: Number(total), bayar_total: Number(total), cara: "Saldo" });
+  }
 
   try {
     const p = await buatQris(Number(total), id, produk + " - " + paket + " x" + jumlah);
