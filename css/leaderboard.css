@@ -1,0 +1,20 @@
+#leaderboard{max-width:460px;padding-top:16px;padding-bottom:20px}
+#leaderboard h1{font:700 24px 'Space Grotesk',Inter;margin:14px 0 2px;text-align:center}
+.l-sub{text-align:center;font-size:13px;color:var(--mute)}
+.l-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding:5px;border-radius:14px;background:#210e30;border:1px solid #492366}
+.l-tabs button{padding:10px 2px;border-radius:10px;font-size:12px;font-weight:600;color:#bc9ad6}.l-tabs .on{background:#b353ff;color:#fff}
+#l-hadiah:not(:empty){margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid #6b5a1c;background:#1d1a0e;font-size:12px;line-height:1.7;color:#ffe29a}#l-hadiah b{color:#ffc247}
+.l-pod{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:end;margin-top:22px}
+.l-pod div{background:#210e30;border:1px solid #492366;border-radius:16px;padding:14px 6px 12px;text-align:center;min-width:0}
+.l-pod .p1{padding-block:20px 16px;border-color:#c9a227;background:linear-gradient(#2a2310,#210e30 70%);box-shadow:0 0 24px #c9a22733}
+.l-pod .p2{border-color:#a48ab8}.l-pod .p3{border-color:#a86a3a}
+.l-pod .md{font-size:24px;line-height:1}.l-pod b{display:block;font-size:12px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l-pod small{display:block;font-size:11px;color:#cd8eff;margin-top:2px}.l-pod .kosong b,.l-pod .kosong small{color:#6a4b82}
+.l-list{margin-top:14px;border:1px solid #492366;border-radius:16px;background:#210e30;overflow:hidden}
+.l-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #3a1d50}.l-row:last-child{border:0}
+.l-row .no{flex:none;width:26px;height:26px;border-radius:8px;background:#391754;display:grid;place-items:center;font:700 12px 'Space Grotesk';color:#cd8eff}
+.l-row b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l-row span.t{font:700 13px 'Space Grotesk';color:#2ee59d}.l-row small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.l-me{margin-top:12px;padding:14px;border-radius:14px;border:1px solid #c073ff;background:#2a103f;display:flex;align-items:center;gap:12px;font-size:13px}
+.l-me b{display:block}.l-me small{color:var(--mute)}
+.l-empty{padding:30px 14px;text-align:center;color:var(--mute);font-size:13px}.l-empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+body:has(#leaderboard:not([hidden])) .wa,body:has(#leaderboard:not([hidden])) .info{display:none}

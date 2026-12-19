@@ -1,0 +1,5 @@
+#katalog{padding-top:22px;min-height:80vh}#katalog h1{margin:14px 0 6px;font-size:28px}
+#cari{width:100%;margin:18px 0 12px;padding:13px 16px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:16px}
+#filter{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px}
+#filter button{flex:none;padding:6px 16px;border-radius:99px;border:1px solid var(--line);font-size:12px;font-weight:600}
+#filter button[aria-pressed=true]{background:var(--grad);border:0;color:#fff}

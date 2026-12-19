@@ -1,0 +1,26 @@
+#akun{--a:#b353ff;padding-top:16px;padding-bottom:40px;min-height:80vh;max-width:460px}
+.ak{position:relative;background:radial-gradient(ellipse at 50% 0,#b353ff40,transparent 45%),#210e30;border:1px solid #492366;border-radius:22px;padding:24px 18px 20px}
+.tutup{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;border:1px solid #492366;display:grid;place-items:center;color:#af8fc8}
+.bulat{width:112px;height:112px;object-fit:cover;margin:0 auto 12px;border-radius:50%;border:2px solid #b76bff;background:#160820;display:grid;place-items:center;font:700 20px 'Space Grotesk';box-shadow:0 0 22px #b353ff88}
+#akun h1{font-size:19px;margin:0;text-align:center}#akun h1 span{color:#b361ff}
+#sub{text-align:center;color:#af8fc8;font-size:12px;margin-top:4px}
+.tab{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid #492366;border-radius:14px;padding:4px;margin:20px 0 16px}
+.tab::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:var(--a);box-shadow:0 4px 18px #b353ff66;transition:transform .25s}
+.tab.daftar::before{transform:translateX(100%)}
+.tab button{position:relative;padding:9px;font-weight:700;font-size:12px;letter-spacing:.05em;color:#af8fc8}.tab button[aria-pressed=true]{color:#fff}
+#google{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;padding:13px;border-radius:13px;background:#fff;color:#1f1f1f;font-weight:600;font-size:14px}
+#google-gsi{display:flex;justify-content:center;color-scheme:light}
+.atau{display:flex;align-items:center;gap:10px;color:#8e6da8;font-size:11px;margin:16px 0 2px}.atau::before,.atau::after{content:"";flex:1;height:1px;background:#492366}
+.lbl{display:flex;justify-content:space-between;margin:14px 0 6px;font-size:11px;font-weight:600;color:#af8fc8}.lbl button{color:#bd71ff;font-size:11px;font-weight:600}
+.isian{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #492366;border-radius:13px;background:#1a0a26}
+.isian:focus-within{border-color:var(--a)}
+.isian svg{flex:none;width:17px;height:17px;fill:none;stroke:#8e6da8;stroke-width:2}
+.isian input{flex:1;min-width:0;padding:13px 0;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:16px}
+#kuat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}#kuat i{height:3px;border-radius:9px;background:#3a1d50}
+#kirim{width:100%;margin-top:18px;padding:13px;border-radius:13px;background:var(--a);font-weight:700;font-size:13px;letter-spacing:.05em;box-shadow:0 8px 24px #b353ff55}
+#info-akun{font-size:12px;margin-top:10px;text-align:center;color:#ffd27a}#info-akun:empty{display:none}
+.ket{text-align:center;font-size:12px;color:#8e6da8;margin-top:12px}.ket a,.ket button{color:#bd71ff;font-weight:600;font-size:12px}
+.fitur{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;border-top:1px solid #492366;margin-top:16px;padding-top:14px}
+.fitur span{border:1px solid #492366;border-radius:99px;padding:3px 12px;font-size:11px;color:#af8fc8}
+[hidden]{display:none!important}
+body:has(#akun:not([hidden])) .wa,body:has(#akun:not([hidden])) footer,body:has(#akun:not([hidden])) .info{display:none}

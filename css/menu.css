@@ -1,0 +1,17 @@
+#tirai{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;visibility:hidden;transition:.25s}
+#menu{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);z-index:41;background:#190a24;border-left:1px solid #3a1d50;padding:16px 16px 30px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:.25s}
+body.buka{overflow:hidden}body.buka #tirai{opacity:1;visibility:visible}body.buka #menu{transform:none;visibility:visible}
+.mjudul{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #3a1d50;color:#b861ff;font:700 15px 'Space Grotesk'}
+#tutup-menu{width:32px;height:32px;border-radius:10px;border:1px solid #3a1d50;color:#fff;font-size:18px}
+.kartu-user{margin:14px 0;padding:14px;border-radius:16px;border:1px solid #492366;background:radial-gradient(circle at 90% 0,#b353ff40,transparent 55%),#210e30}
+.profil{display:flex;align-items:center;gap:12px;line-height:1.35}
+.avatar{width:42px;height:42px;border-radius:50%;background:#b353ff;display:grid;place-items:center;font-weight:700}
+.profil b{display:block;font-size:14px;overflow-wrap:anywhere}.profil small{background:#3b1757;color:#be6cff;border-radius:99px;padding:1px 9px;font-size:10px;font-weight:700}
+.dompet{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:13px;border:1px solid #3a2f1c;background:#21142a;line-height:1.3}
+.dompet small{display:block;font-size:9px;color:#b9965a;letter-spacing:.05em}.dompet b{color:#ffc247;font-size:16px}
+.isi-saldo{background:#ff9f1c;color:#1a1204;font-weight:700;font-size:12px;border-radius:9px;padding:9px 12px;width:100%}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dua button{padding:10px;border-radius:12px;border:1px solid #492366;background:#2a123d;color:#cd8eff;font-size:12px;font-weight:600}
+.dua #logout{color:#ff6b6b;border-color:#4a2130;background:#1f1024}
+.masuk-dulu{display:block;text-align:center;padding:11px;border-radius:12px;background:#b353ff;font-weight:700;font-size:13px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:8px;padding:11px 14px;border-radius:12px;border:1px solid #3a1d50;background:#210e30;font-size:13px;font-weight:500}
+.mi:active{background:#391754}.mi svg{flex:none;width:17px;height:17px;fill:none;stroke:#bf71ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

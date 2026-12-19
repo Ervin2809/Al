@@ -1,0 +1,20 @@
+:root{--bg:#0b050f;--card:#1b1022;--line:#31223c;--text:#f8eeff;--mute:#a994b8;--cy:#9546ff;--bl:#c073ff;--grad:linear-gradient(100deg,#8733ff,#c073ff 75%,#b76bff)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.25}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}.mono{font-family:'JetBrains Mono',monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:30;width:0}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(100deg,#2a0d52f2,#43177ff2 55%,#2a0d52f2);backdrop-filter:blur(12px);border-bottom:1px solid #8733ff;box-shadow:0 6px 24px #8733ff33}
+header .wrap{display:flex;align-items:center;gap:8px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin-right:auto}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font:700 13px 'Space Grotesk';color:#0b050f}
+.chip{height:40px;padding:0 14px;border-radius:12px;font-weight:600;font-size:13px;display:grid;place-items:center;border:1px solid var(--line)}
+.brand{white-space:nowrap}.live{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;margin-top:14px;text-align:center;font-size:11px;font-weight:700;color:#2ee59d}.live i{width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 8px #2ee59d;animation:kedip 1.2s ease-in-out infinite}@keyframes kedip{0%,100%{opacity:1}50%{opacity:.15;box-shadow:none}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}.brand-img{display:block;height:42px;width:auto;max-width:100%;min-width:0;object-fit:contain}.brand-logo{width:40px;height:40px;flex:none;border-radius:11px}
+.chip.saldo{align-content:center;line-height:1.25;color:var(--cy);border-color:#35145f;background:#190b26;white-space:nowrap}.chip.saldo small{font-size:9px;color:var(--mute)}.chip[hidden]{display:none}
+.chip.u{color:#3ee6a4;background:#0b211f;border-color:#1c4a3d}
+.info{background:linear-gradient(90deg,#1f0c33,#190b26);border-bottom:1px solid #2a1245;font-size:13px}
+.info .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
+.tag{background:var(--grad);color:#fff;font-weight:700;font-size:11px;padding:2px 10px;border-radius:7px}

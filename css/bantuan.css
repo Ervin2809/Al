@@ -1,0 +1,17 @@
+#bantuan{max-width:640px;padding-top:16px;padding-bottom:28px}
+#bantuan h1{font:700 24px 'Space Grotesk',Inter;margin:16px 0 4px}
+#bantuan .b-sub{font-size:13px;color:var(--mute);line-height:1.6}
+#bantuan .b-wa{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;padding:14px;border-radius:14px;background:#210e30;border:1px solid #492366}
+#bantuan .b-wa b{display:block;font-size:14px}#bantuan .b-wa small{font-size:12px;color:var(--mute)}
+#bantuan .b-wa i{font-style:normal;width:38px;height:38px;border-radius:11px;background:#0d2a22;display:grid;place-items:center;font-size:18px;flex:none}
+.b-tabs{display:flex;gap:6px;margin-top:16px;padding:5px;border-radius:14px;background:#210e30;border:1px solid #492366;overflow-x:auto;scrollbar-width:none}.b-tabs::-webkit-scrollbar{display:none}
+.b-tabs button{flex:1 0 auto;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:600;color:#bc9ad6;white-space:nowrap}.b-tabs .on{background:#b353ff;color:#fff}
+#bantuan h2{font:700 20px 'Space Grotesk',Inter;margin:22px 0 6px;text-align:left}
+#bantuan h3{font:700 14px 'Space Grotesk',Inter;margin:20px 0 10px;color:#cd8eff;text-align:left;text-transform:none;letter-spacing:0}
+#bantuan h4{font:700 14px Inter;margin:18px 0 6px;color:var(--text)}
+#bantuan .b-p,#bantuan li{font-size:13px;line-height:1.7;color:var(--mute)}
+#bantuan ul,#bantuan ol{margin:6px 0 0;padding-left:20px}#bantuan li{margin-top:4px}
+#bantuan details p{padding:0 14px 6px}#bantuan details ul,#bantuan details ol{padding:0 14px 14px 34px}
+#bantuan .b-ring{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0d2a22;border:1px solid #14503f;font-size:13px;line-height:1.6;color:#bff5df}
+#bantuan a:not(.btn),#bantuan .b-lk{color:#bd6fff;text-decoration:underline;font:inherit}
+body:has(#bantuan:not([hidden])) .wa,body:has(#bantuan:not([hidden])) .info{display:none}
