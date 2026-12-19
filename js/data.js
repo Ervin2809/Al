@@ -21,7 +21,7 @@ function tulisSaldo(){
   const a = isAdmin(), ada = a && DRIP.uid === SESI.uid && DRIP.usd !== null;
   const t = !a ? rp(saldoNow()) : ada ? rp(Math.floor(DRIP.usd * 20000)) : DRIP.gagal ? "-" : "Memuat...";
   const ket = !a ? KET_SALDO : DRIP.gagal || (ada ? "$" + DRIP.usd.toFixed(2) + " di wallet Drip" : "Mengambil dari Drip...");
-  const isi = { "p-saldo": t, "w-saldo": t, "saldo-bayar": rp(saldoNow()), "p-saldo-judul": a ? "Saldo Drip" : "Saldo tersedia", "w-saldo-judul": a ? "Saldo Drip" : "Saldo tersedia", "w-saldo-ket": ket };
+  const isi = { "p-saldo": t, "w-saldo": t, "saldo-bayar": rp(saldoNow()), "p-saldo-judul": a ? "Saldo Drip" : "Saldo tersedia", "w-saldo-judul": a ? "Saldo Drip" : "Saldo tersedia", "w-saldo-ket": ket, "p-saldo-ket": a ? ket : "" };
   for (const i in isi) { const e = document.getElementById(i); if (e) e.textContent = isi[i]; }
 }
 async function muatSaldoDrip(){
