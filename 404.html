@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>AL-STORE</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Hosting statis tidak punya file untuk alamat seperti /profil: simpan alamatnya, lalu buka web utama yang akan menampilkan halaman yang benar.
+try { sessionStorage.setItem("al_path", location.pathname + location.search); } catch (e) {}
+location.replace("/");
+</script></head><body style="background:#0b050f"></body></html>
