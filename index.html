@@ -1143,6 +1143,8 @@ function halaman(){
     return;
   }
   if (halamanPrivat && SIAP && !punya) { goto("masuk", true); return; }
+  // Sudah masuk tapi terbuka halaman #masuk (mis. tombol Profile ditekan sebelum sesi selesai dipulihkan): langsung ke profil.
+  if (akun && SIAP && punya) { goto("profil", true); return; }
   const refp = curHash() === "#referral";
   const wal = curHash() === "#wallet";
   const adm = curHash() === "#admin";
