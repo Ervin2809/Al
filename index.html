@@ -178,18 +178,12 @@
 <link rel="stylesheet" href="/css/profil.css">
 <main class="wrap" id="profil" hidden>
   <div class="pk p-head" style="margin-top:0"><div class="p-av" id="p-av"></div><div><b id="p-nama"></b><small>ID AL-STORE <span id="p-uid"></span> <button id="p-uidcopy" aria-label="Salin ID" style="color:#bd71ff;font-size:11px;font-weight:700;margin-left:4px">SALIN</button></small><span class="p-ok" id="p-role">Member</span></div></div>
-  <div class="p-saldo"><small id="p-saldo-judul">Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="wallet">Riwayat</button></div></div>
-  <div class="pk" id="profile-transfer">
-    <div class="p-h">Transfer Saldo Antar Toko</div>
-    <p class="p-n">Kirim saldo dari wallet AL-STORE ke akun ALXITTER. Masukkan ID publik akun tujuan.</p>
-    <label class="p-f">ID penerima<input id="tf-id" maxlength="9" autocomplete="off" placeholder="ALX123456"></label>
-    <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10"></label>
-    <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
-    <p id="tf-err" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p>
-    <div style="margin-top:12px"><b style="font-size:13px">Riwayat Transfer</b><div id="tf-riwayat"><div class="r-empty">Belum ada transfer.</div></div></div>
-  </div>
+  <div class="p-saldo"><small id="p-saldo-judul">Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="transaksi">Riwayat</button></div></div>
+
   <div class="pk p-stat"><div><small>Pesanan</small><b id="p-pesanan">0</b></div><div><small>Total belanja</small><b id="p-belanja">Rp0</b></div><div><small>Komisi referral</small><b id="p-komisi">Rp0</b></div><div><small>Member sejak</small><b id="p-sejak"></b></div></div>
   <div class="pk p-link">
+    <button data-go="transfer"><svg viewBox="0 0 24 24"><path d="M4 7h15l-3-3M20 17H5l3 3M19 7l-4 4M5 17l4-4"/></svg>Transfer Saldo</button>
+    
     <button data-go="codes"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>Kode Saya</button>
     <button data-go="pesanan"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>Pesanan</button>
     <button data-go="transaksi"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Transaksi</button>
@@ -262,6 +256,20 @@
   <div class="rk"><div class="p-h" style="font:700 15px 'Space Grotesk'">Referral Kamu <span style="font-size:11px;background:#3c1a55;border-radius:99px;padding:1px 9px;margin-left:6px">0</span></div>
     <div class="r-tabs"><button class="on">Semua</button><button>Berkualifikasi</button><button>Menunggu</button></div>
     <div class="r-empty"><b>Belum ada referral</b>Bagikan link kamu untuk mulai mengundang teman.</div>
+  </div>
+</main>
+<main class="wrap" id="transfer" hidden>
+  <button class="r-btn" data-go="profil" style="margin:0 0 4px;width:auto;padding:6px 12px">&larr; Profil</button>
+  <h1>Transfer <span class="g">Saldo</span></h1>
+  <p class="r-sub">Kirim saldo antar toko dengan ID publik akun tujuan.</p>
+  <div class="pk" id="transfer-form">
+    <div class="p-h">Transfer Saldo Antar Toko</div>
+    <p class="p-n">Kirim saldo dari wallet AL-STORE ke akun ALXITTER. Masukkan ID publik akun tujuan.</p>
+    <label class="p-f">ID penerima<input id="tf-id" maxlength="9" autocomplete="off" placeholder="ALX123456"></label>
+    <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10"></label>
+    <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
+    <p id="tf-err" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p>
+    <div style="margin-top:12px"><b style="font-size:13px">Riwayat Transfer</b><div id="tf-riwayat"><div class="r-empty">Belum ada transfer.</div></div></div>
   </div>
 </main>
 <link rel="stylesheet" href="/css/wallet.css">
@@ -508,7 +516,7 @@
 <script src="/js/mulai.js?v=20261220-3"></script>
 <script src="/js/profil.js?v=20261220-wallet4"></script>
 <script src="/js/referral.js"></script>
-<script src="/js/wallet.js?v=20261220-wallet4"></script>
+<script src="/js/wallet.js?v=20261220-transfer-page1"></script>
 <script src="/js/leaderboard.js"></script>
 <script src="/js/admin.js"></script>
 <script src="/js/tautan.js"></script>
