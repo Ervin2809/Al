@@ -266,7 +266,11 @@
   <div class="pk" id="transfer-form">
     <div class="p-h">Transfer Saldo Antar Toko</div>
     <p class="p-n">Kirim saldo dari wallet AL-STORE ke akun ALXITTER. Masukkan ID publik akun tujuan.</p>
-    <label class="p-f">ID penerima<input id="tf-id" maxlength="9" autocomplete="off" placeholder="ALX123456"></label>
+    <label class="p-f" for="tf-id">ID penerima</label>
+    <div style="display:flex;gap:8px;align-items:stretch">
+      <input id="tf-id" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ALX123456" style="flex:1;min-width:0">
+      <button class="p-save" id="tf-tempel" type="button" style="white-space:nowrap;padding:0 16px">Tempel</button>
+    </div>
     <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10"></label>
     <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
     <p id="tf-err" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p>
@@ -517,7 +521,7 @@
 <script src="/js/mulai.js?v=20261220-3"></script>
 <script src="/js/profil.js?v=20261220-profile-headerfix2"></script>
 <script src="/js/referral.js"></script>
-<script src="/js/wallet.js?v=20261220-transfer-page1"></script>
+<script src="/js/wallet.js?v=20261220-transfer-paste1"></script>
 <script src="/js/leaderboard.js"></script>
 <script src="/js/admin.js"></script>
 <script src="/js/tautan.js"></script>
