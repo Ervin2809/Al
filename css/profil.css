@@ -31,3 +31,9 @@
 .p-save{width:100%;margin-top:16px;padding:13px;border-radius:12px;background:#b353ff;font-weight:700;font-size:14px;box-shadow:0 8px 24px #b353ff55}
 .p-lang label{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px;border:1px solid #492366;border-radius:12px;font-size:14px}
 body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{display:none}
+
+.p-consent{display:flex;align-items:flex-start;gap:9px;margin-top:13px;color:#cdb4df;font-size:12px;line-height:1.5}
+.p-consent input{flex:none;margin-top:2px;accent-color:#b353ff}
+.p-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:11px;border:1px solid #492366;border-radius:10px;font-size:12px}
+.p-contact span{color:var(--mute);flex:1;min-width:110px}
+.p-contact a{padding:7px 10px;border-radius:8px;background:#16865c;color:#fff;font-weight:700;text-decoration:none}
