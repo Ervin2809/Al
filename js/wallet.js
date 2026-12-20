@@ -39,7 +39,7 @@
     const txid = $("bn-txid").value.trim();
     if (!/^[A-Za-z0-9_-]{8,80}$/.test(txid)) { $("bn-err").textContent = "ID transaksi belum benar. Salin ulang dari riwayat Binance."; return; }
     if (!WA) { $("bn-err").textContent = "Kontak admin belum tersedia."; return; }
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo ALXITTER, cek pembayaran Binance saya. Nominal: ${usd(bnNominal)}. Username: ${userNow()}. ID TRX: ${$("bn-trx").textContent}. ID transaksi Binance: ${txid}`), "_blank", "noopener");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo AL-STORE, cek pembayaran Binance saya. Nominal: ${usd(bnNominal)}. Username: ${userNow()}. ID TRX: ${$("bn-trx").textContent}. ID transaksi Binance: ${txid}`), "_blank", "noopener");
     trxAkhir = ["Isi saldo via Binance", bnNominal];
     $("q-id").textContent = $("bn-trx").textContent;
     $("binance").close();
@@ -84,7 +84,7 @@
       $("bn-salin").hidden = !BINANCE_ID;
       ["bn-salin", "bn-salin-trx"].forEach(i => { $(i).textContent = "Salin"; $(i).classList.remove("ok"); });
       $("bn-wa").style.display = WA && BINANCE_ID ? "" : "none";
-      if (WA) $("bn-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo ALXITTER, saya sudah isi saldo ${usd(n)} via Binance. Username: ${userNow()}. ID TRX: ${trx}. Ini buktinya:`);
+      if (WA) $("bn-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo AL-STORE, saya sudah isi saldo ${usd(n)} via Binance. Username: ${userNow()}. ID TRX: ${trx}. Ini buktinya:`);
       $("binance").showModal();
       return;
     }
@@ -115,7 +115,7 @@
     if (!confirm("Kirim Rp" + amount.toLocaleString("id-ID") + " ke " + id + "? Transfer tidak dapat dibatalkan.")) return;
     btn.disabled = true; btn.textContent = "Memproses...";
     try {
-      await DB.transferirSaldo({ recipient_public_id: id, amount, target_app: "ALXITTER" });
+      await DB.transferirSaldo({ recipient_public_id: id, amount, target_app: "AL-STORE" });
       $("tf-id").value = $("tf-nominal").value = "";
       SESI = await DB.sesi(); sesi();
       $("w-saldo").textContent = rp(SESI?.saldo || 0);
