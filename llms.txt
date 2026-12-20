@@ -1,20 +1,20 @@
 # ALXITTER
 
-> ALXITTER adalah toko online produk digital. Website resmi: https://al-store.biz.id/
+> ALXITTER (sebelumnya AL-STORE) adalah toko online produk digital. Website resmi: https://alxitter.web.id/
 
 ## Sumber informasi resmi
-- Beranda dan informasi toko: https://al-store.biz.id/
-- Katalog produk HTML yang dapat dibaca crawler: https://al-store.biz.id/katalog-ai.html
-- Data produk terstruktur JSON: https://al-store.biz.id/produk.json
-- Sitemap: https://al-store.biz.id/sitemap.xml
-- Panduan ini: https://al-store.biz.id/llms.txt
+- Beranda dan informasi toko: https://alxitter.web.id/
+- Katalog produk HTML yang dapat dibaca crawler: https://alxitter.web.id/katalog-ai.html
+- Data produk terstruktur JSON: https://alxitter.web.id/produk.json
+- Sitemap: https://alxitter.web.id/sitemap.xml
+- Panduan ini: https://alxitter.web.id/llms.txt
 
 ## Informasi toko
 - Nama: ALXITTER
 - Jenis: toko online produk digital
 - Bahasa utama: Indonesia
 - Mata uang katalog: Rupiah (IDR)
-- Website: https://al-store.biz.id/
+- Website: https://alxitter.web.id/
 - Telegram: https://t.me/AlSTORE28
 - Email dukungan: support@al-store.biz.id
 

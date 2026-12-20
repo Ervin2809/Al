@@ -94,7 +94,7 @@ async function pasangGoogle(){
     $("google").hidden = true;
   }).observe(wadah);
 }
-if (sb && location.origin === "https://al-store.biz.id") {
+if (sb && location.origin === "https://alxitter.web.id") {
   const skrip = document.createElement("script");
   skrip.src = "https://accounts.google.com/gsi/client";
   skrip.onload = () => pasangGoogle().catch(e => console.error(e));

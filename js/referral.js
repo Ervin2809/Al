@@ -4,7 +4,7 @@
   function isi(){
     const u = userNow();
     if (!u) return;
-    const url = "https://al-store.biz.id/?ref=" + encodeURIComponent(u), tx = "Yuk belanja top up game & voucher digital di ALXITTER: ";
+    const url = "https://alxitter.web.id/?ref=" + encodeURIComponent(u), tx = "Yuk belanja top up game & voucher digital di ALXITTER: ";
     $("r-url").textContent = url; $("r-kode").textContent = u.toUpperCase().slice(0, 8);
     const q = encodeURIComponent;
     $("s-wa").href = "https://wa.me/?text=" + q(tx + url);

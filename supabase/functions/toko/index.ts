@@ -64,7 +64,7 @@ async function buatQris(jumlah: number, orderId: string, deskripsi: string) {
     body: JSON.stringify({
       amount: jumlah,
       walletAccountId: wallet,
-      redirectUrl: "https://al-store.biz.id/",
+      redirectUrl: "https://alxitter.web.id/",
       orderId,
       type: "QRIS-DYNAMIC",
       description: deskripsi.slice(0, 120),

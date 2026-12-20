@@ -11,7 +11,7 @@
     $("p-admin").hidden = !isAdmin();
     const d = SESI.sejak ? new Date(SESI.sejak) : null;
     $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
-    $("p-ref").textContent = "https://al-store.biz.id/?ref=" + encodeURIComponent(u);
+    $("p-ref").textContent = "https://alxitter.web.id/?ref=" + encodeURIComponent(u);
     $("p-hp").value = SESI.hp || ""; $("p-promosi").checked = !!SESI.promosi_whatsapp;
     $("p-pesanan").textContent = SESI.pesanan || 0;
     $("p-belanja").textContent = rp(SESI.belanja);
