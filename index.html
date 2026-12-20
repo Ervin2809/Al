@@ -135,6 +135,27 @@
     <div id="kuat" hidden><i></i><i></i><i></i><i></i></div>
     <button id="kirim">MASUK →</button>
   </form>
+  <section id="pemulihan" hidden aria-live="polite">
+    <h2 id="pemulihan-judul" style="font-size:17px;margin:18px 0 6px;text-align:center">Lupa Password?</h2>
+    <p id="pemulihan-ket" class="ket">Masukkan email akun AL-STORE kamu.</p>
+    <label class="lbl" for="otp-email">Email akun</label>
+    <div class="isian" id="otp-email-wrap"><input id="otp-email" type="email" autocomplete="email" placeholder="email@contoh.com" required></div>
+    <div id="otp-kode-wrap" hidden>
+      <label class="lbl" for="otp-kode">Kode OTP dari email</label>
+      <div class="isian"><input id="otp-kode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Masukkan kode OTP"></div>
+    </div>
+    <div id="otp-sandi-wrap" hidden>
+      <label class="lbl" for="otp-sandi">Password baru</label>
+      <div class="isian"><input id="otp-sandi" type="password" autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter"></div>
+      <label class="lbl" for="otp-konfirmasi">Konfirmasi password baru</label>
+      <div class="isian"><input id="otp-konfirmasi" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password baru"></div>
+    </div>
+    <button id="otp-kirim" type="button" style="width:100%;margin-top:16px;padding:13px;border-radius:13px;background:var(--a);font-weight:700">KIRIM KODE OTP</button>
+    <button id="otp-verifikasi" type="button" hidden style="width:100%;margin-top:16px;padding:13px;border-radius:13px;background:var(--a);font-weight:700">VERIFIKASI KODE</button>
+    <button id="otp-simpan" type="button" hidden style="width:100%;margin-top:16px;padding:13px;border-radius:13px;background:var(--a);font-weight:700">SIMPAN PASSWORD BARU</button>
+    <p id="otp-info" role="status" style="font-size:12px;text-align:center;color:#ffd27a;margin-top:10px"></p>
+    <p class="ket"><button type="button" id="otp-kembali">Kembali ke Masuk</button></p>
+  </section>
   <p id="info-akun" role="status"></p>
   <p class="ket" id="setuju" hidden>Dengan mendaftar, kamu menyetujui <a href="#syarat">Syarat &amp; Ketentuan</a> dan <a href="#privasi">Kebijakan Privasi</a> kami.</p>
   <p class="ket"><span id="tanya">Belum punya akun?</span> <button type="button" id="ganti">Daftar gratis</button></p>
