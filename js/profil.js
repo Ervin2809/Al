@@ -9,8 +9,12 @@
     $("p-email").textContent = SESI.email || "";
     $("p-role").textContent = isAdmin() ? "Admin" : "Member";
     $ ("p-nama").textContent = "@" + u; $("p-user").value = u;
-    $("p-uid-alstore").textContent = SESI.alstorePublicId ? SESI.alstorePublicId.slice(0, 3) + "****" : "-";
-    $("p-uid-alxitter").textContent = SESI.alxitterPublicId ? SESI.alxitterPublicId.slice(0, 3) + "****" : "-";
+    const idAlstore = SESI.alstorePublicId || "";
+    const idAlxitter = SESI.alxitterPublicId || "";
+    $("p-uid-alstore").textContent = idAlstore ? idAlstore.slice(0, 3) + "****" : "Belum tersinkron";
+    $("p-uid-alxitter").textContent = idAlxitter ? idAlxitter.slice(0, 3) + "****" : "Belum tersinkron";
+    $("p-uidcopy-alstore").hidden = !idAlstore;
+    $("p-uidcopy-alxitter").hidden = !idAlxitter;
     $("p-admin").hidden = !isAdmin();
     const d = SESI.sejak ? new Date(SESI.sejak) : null;
     $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
