@@ -1,11 +1,12 @@
 // ===== DATABASE (Supabase) =====
 // Kunci "publishable" memang aman ada di browser; yang melindungi data adalah RLS dan function di Supabase.
 const SB_URL = "https://ajtlmaltpzxduqzgfvum.supabase.co", SB_KUNCI = "sb_publishable_VCtPBt4n_NOgVYmhe-4bYw_E-TOQhu3";
+const APP = "ALSTORE", FN_TOKO = "toko-alstore";
 const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KUNCI, { auth: { flowType: "pkce" } }) : null;
 // Fungsi server toko: buat QRIS (Mutasiku) dan cek pesanan. Key Drip & Mutasiku hanya ada di server.
 const fn = async (rute, body) => {
   const ss = sb ? (await sb.auth.getSession()).data.session : null;
-  const r = await fetch(SB_URL + "/functions/v1/toko/" + rute, { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KUNCI, ...(ss ? { Authorization: "Bearer " + ss.access_token } : {}) }, body: JSON.stringify(body) });
+  const r = await fetch(SB_URL + "/functions/v1/" + FN_TOKO + "/" + rute, { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KUNCI, ...(ss ? { Authorization: "Bearer " + ss.access_token } : {}) }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || "Terjadi gangguan, coba lagi.");
   return j;
@@ -25,7 +26,7 @@ window.DB = {
     if (!s) return null;
     const p = cek(await sb.from("profiles").select("*").eq("id", s.user.id).single());
     const o = cek(await sb.from("orders").select("total").eq("user_id", s.user.id).eq("status", "lunas"));
-    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo, admin: p.is_admin,
+    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo_alstore, publicId: p.alstore_user_id, admin: p.is_admin,
       pesanan: o.length, belanja: o.reduce((a, x) => a + x.total, 0), komisi: 0 };
   },
   masuk: async ({ login, password }) => {
@@ -86,14 +87,14 @@ window.DB = {
   riwayatIsiSaldo: async () => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
     if (!id) return [];
-    return cek(await klien().from("topups").select("id,nominal,status,created_at,expires_at,token,qris_image,bayar_total").eq("user_id", id).order("created_at", { ascending: false }).limit(20));
+    return cek(await klien().from("topups").select("id,nominal,status,created_at,expires_at,token,qris_image,bayar_total").eq("app", APP).eq("user_id", id).order("created_at", { ascending: false }).limit(20));
   },
   // --- halaman member ---
   kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
   riwayatPesananSaya: async () => cek(await klien().from("orders")
     .select("id,produk,paket,jumlah,total,cara,status,created_at,paid_at,expires_at,token,qris_image,bayar_total")
-    .order("created_at", { ascending: false }))
+    .eq("app", APP).order("created_at", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
   tukarKode: kode => rpc("tukar_kode", { p_kode: kode }),
   leaderboard: periode => rpc("leaderboard", { p_periode: periode }),
