@@ -7,6 +7,9 @@ addEventListener("DOMContentLoaded", async () => {
     PRODUK.splice(0, PRODUK.length, ...produk.map(p => [p.kategori, p.nama, p.harga, p.warna, p.image]));
     produk.forEach(p => { if (p.nominal?.length) NOMINAL[p.nama] = p.nominal; });
     HARGA_MEMBER = hargaAwal;
+    // Render ulang setelah data Supabase selesai dimuat.
+    tampilPopuler();
+    katalog();
   } catch (e) { dialog("Gagal memuat data", e.message); }
   SIAP = true; sesi(); dispatchEvent(new Event("hashchange"));
   lanjutTrx();
