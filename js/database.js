@@ -59,7 +59,6 @@ const DB = {
     cek(await klien().auth.signInWithPassword({ email: await emailSaya(), password: lama }));
     cek(await klien().auth.updateUser({ password: baru }));
   },
-   s impanProfil: async () => {},
   simpanProfil: async ({ username, hp, promosi_whatsapp }) => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
     if (!id) throw new Error("Sesi login habis. Silakan masuk lagi.");
