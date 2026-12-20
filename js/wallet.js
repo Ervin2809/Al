@@ -90,4 +90,40 @@
     }
     dialog("Belum tersedia", "Metode ini belum tersedia untuk isi saldo.");
   };
+  async function muatRiwayatTransfer(){
+    const el = $("tf-riwayat");
+    if (curHash() !== "#wallet" || !userNow() || !el) return;
+    try {
+      const rows = await DB.riwayatTransfer();
+      if (!rows.length) { el.innerHTML = '<div class="r-empty">Belum ada transfer.</div>'; return; }
+      el.innerHTML = rows.map(x => {
+        const keluar = x.source_app === "ALSTORE";
+        const label = keluar ? "Keluar ke " + x.target_app : "Masuk dari " + x.source_app;
+        return '<div style="padding:10px 0;border-top:1px solid #492366;font-size:13px"><b>' + (keluar ? "−" : "+") + rp(x.amount) + '</b><div style="font-size:11px;color:#8e6da8">' + esc(label) + ' · ' + esc(tanggal(x.created_at)) + '</div></div>';
+      }).join("");
+    } catch(e) { console.error(e); }
+  }
+  addEventListener("hashchange", muatRiwayatTransfer);
+  $("tf-go").onclick = async () => {
+    const id = $("tf-id").value.trim().toUpperCase();
+    const amount = parseInt($("tf-nominal").value.replace(/\D/g, ""), 10) || 0;
+    const err = $("tf-err"), btn = $("tf-go");
+    err.textContent = "";
+    if (!userNow()) { err.textContent = "Masuk dulu untuk transfer."; return; }
+    if (!/^ALX\d{6}$/.test(id)) { err.textContent = "Format ID penerima tidak sesuai toko tujuan."; return; }
+    if (amount < 1000) { err.textContent = "Minimal transfer Rp1.000."; return; }
+    if (!confirm("Kirim Rp" + amount.toLocaleString("id-ID") + " ke " + id + "? Transfer tidak dapat dibatalkan.")) return;
+    btn.disabled = true; btn.textContent = "Memproses...";
+    try {
+      await DB.transferirSaldo({ recipient_public_id: id, amount, target_app: "ALXITTER" });
+      $("tf-id").value = $("tf-nominal").value = "";
+      SESI = await DB.sesi(); sesi();
+      $("w-saldo").textContent = rp(SESI?.saldo || 0);
+      $("saldo-bayar").textContent = rp(SESI?.saldo || 0);
+      dialog("Transfer berhasil", "Saldo berhasil dikirim ke " + id + ".");
+      await muatRiwayatTransfer();
+    } catch(e) { err.textContent = e.message || "Transfer gagal."; }
+    finally { btn.disabled = false; btn.textContent = "Kirim Saldo"; }
+  };
+
 })();
