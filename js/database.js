@@ -68,7 +68,7 @@ const DB = {
     if (username.toLowerCase() !== saatIni.toLowerCase() && !await rpc("username_tersedia", { p_nama: username })) {
       throw new Error("Nama profil sudah dipakai.");
     }
-    const nomor = String(hp || "").replace(/[\\s()-]/g, "");
+    const nomor = String(hp || "").replace(/[\s()-]/g, "");
     if (nomor && !/^\\+?[0-9]{8,15}$/.test(nomor)) throw new Error("Nomor WhatsApp tidak valid. Gunakan kode negara, contoh +628123456789.");
     cek(await klien().from("profiles").update({ username, hp: nomor || null, promosi_whatsapp: !!promosi_whatsapp }).eq("id", id).select("id").single());
   },
