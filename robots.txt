@@ -3,4 +3,4 @@ Allow: /
 Disallow: /#masuk
 Disallow: /#profil
 
-Sitemap: https://alxitter.web.id/sitemap.xml
+Sitemap: https://al-store.biz.id/sitemap.xml
