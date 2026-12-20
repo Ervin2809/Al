@@ -121,12 +121,12 @@ async function callback(q: any) {
       const { data: packs } = await db.from("product_packages").select("label,harga,stok").eq("product_id", p.id).order("urutan").limit(12);
       return "<b>" + esc(p.nama) + "</b> (" + esc(p.kategori) + ")\n" + (packs ?? []).map((x: any) => "• " + esc(x.label) + " — Rp" + Number(x.harga).toLocaleString("id-ID") + " | stok " + x.stok).join("\n");
     }));
-    await say(chat, lines.join("\n\n") + "\n\nUntuk checkout dan pembayaran QRIS/saldo, lanjutkan di website ALXITTER.", { inline_keyboard: [[{ text: "Buka ALXITTER", url: "https://al-store.biz.id/" }]] }); return;
+    await say(chat, lines.join("\n\n") + "\n\nUntuk checkout dan pembayaran QRIS/saldo, lanjutkan di website ALXITTER.", { inline_keyboard: [[{ text: "Buka ALXITTER", url: "https://alxitter.web.id/" }]] }); return;
   }
   if (!uid) { await say(chat, "Hubungkan akun dulu lewat Login akun lama atau Buat akun.", menu); return; }
   const p = await profile(uid);
   if (data === "account") { await say(chat, "👤 <b>" + esc(p?.username ?? "Member") + "</b>\nSaldo: Rp" + Number(p?.saldo ?? 0).toLocaleString("id-ID") + "\nRole: " + (p?.is_admin ? "Admin" : "Member")); return; }
-  if (data === "balance") { await say(chat, "💳 Saldo ALXITTER: <b>Rp" + Number(p?.saldo ?? 0).toLocaleString("id-ID") + "</b>\nIsi saldo melalui website ALXITTER.", { inline_keyboard: [[{ text: "Isi saldo QRIS", url: "https://al-store.biz.id/" }]] }); return; }
+  if (data === "balance") { await say(chat, "💳 Saldo ALXITTER: <b>Rp" + Number(p?.saldo ?? 0).toLocaleString("id-ID") + "</b>\nIsi saldo melalui website ALXITTER.", { inline_keyboard: [[{ text: "Isi saldo QRIS", url: "https://alxitter.web.id/" }]] }); return; }
   if (data === "orders") {
     const { data: os, error } = await db.from("orders").select("id,produk,paket,jumlah,total,cara,status,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(10);
     if (error) throw error;
@@ -151,7 +151,7 @@ Deno.serve(async (req) => {
     return Response.json({ ok: true, result });
   }
   if (req.method !== "POST") return new Response("OK");
-  if (webhookSecret && req.headers.get("x-telegram-bot-api-secret-token") !== webhookSecret) return new Response("Forbidden", { status: 403 });
+  if (!webhookSecret || req.headers.get("x-telegram-bot-api-secret-token") !== webhookSecret) return new Response("Forbidden", { status: 403 });
   const update = await req.json().catch(() => ({}));
   try {
     if (update.message) await handleMessage(update.message);
