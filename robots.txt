@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /#masuk
+Disallow: /#profil
+
+Sitemap: https://al-store.biz.id/sitemap.xml
