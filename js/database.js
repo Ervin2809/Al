@@ -17,7 +17,7 @@ const rpc = async (nama, arg) => cek(await klien().rpc(nama, arg));
 const emailSaya = async () => (await klien().auth.getSession()).data.session?.user.email;
 const balik = () => location.origin + location.pathname;
 const tanggal = t => t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
-const DB = {
+window.DB = {
   // --- akun ---
   sesi: async () => {
     if (!sb) return null;
