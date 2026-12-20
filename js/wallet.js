@@ -105,13 +105,27 @@
   }
   addEventListener("hashchange", muatRiwayatTransfer);
   muatRiwayatTransfer();
+  $("tf-tempel").onclick = async () => {
+    const field = $("tf-id"), err = $("tf-err");
+    err.textContent = "";
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error("Fitur tempel tidak didukung browser ini. Tekan dan tahan kolom ID, lalu pilih Tempel.");
+      const pasted = (await navigator.clipboard.readText()).trim().toUpperCase();
+      if (!pasted) throw new Error("Clipboard kosong. Salin ID penerima terlebih dahulu.");
+      field.value = pasted.replace(/\s+/g, "");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      field.focus();
+    } catch(e) {
+      err.textContent = e.message || "Tidak bisa membaca clipboard. Tekan dan tahan kolom ID, lalu pilih Tempel.";
+    }
+  };
   $("tf-go").onclick = async () => {
     const id = $("tf-id").value.trim().toUpperCase();
     const amount = parseInt($("tf-nominal").value.replace(/\D/g, ""), 10) || 0;
     const err = $("tf-err"), btn = $("tf-go");
     err.textContent = "";
     if (!userNow()) { err.textContent = "Masuk dulu untuk transfer."; return; }
-    if (!/^ALX\d{6}$/.test(id)) { err.textContent = "Format ID penerima tidak sesuai toko tujuan."; return; }
+    if (!/^ALX\d{6}$/.test(id)) { err.textContent = "ID tujuan ALXITTER harus diawali ALX dan diikuti 6 angka (contoh: ALX123456)."; $("tf-id").focus(); return; }
     if (amount < 1) { err.textContent = "Minimal transfer Rp1."; return; }
     if (!confirm("Kirim Rp" + amount.toLocaleString("id-ID") + " ke " + id + "? Transfer tidak dapat dibatalkan.")) return;
     btn.disabled = true; btn.textContent = "Memproses...";
