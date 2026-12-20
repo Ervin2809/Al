@@ -7,11 +7,11 @@
     $("p-kontak-admin").hidden = !isAdmin();
     $("p-av").textContent = u.charAt(0).toUpperCase();
     $ ("p-nama").textContent = "@" + u; $("p-user").value = u;
-    $("p-uid").textContent = SESI.uid || "-";
+    $("p-uid").textContent = SESI.publicId || "-";
     $("p-admin").hidden = !isAdmin();
     const d = SESI.sejak ? new Date(SESI.sejak) : null;
     $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
-    $("p-ref").textContent = "https://alxitter.web.id/?ref=" + encodeURIComponent(u);
+    $("p-ref").textContent = "https://al-store.biz.id/?ref=" + encodeURIComponent(u);
     $("p-hp").value = SESI.hp || ""; $("p-promosi").checked = !!SESI.promosi_whatsapp;
     $("p-pesanan").textContent = SESI.pesanan || 0;
     $("p-belanja").textContent = rp(SESI.belanja);
@@ -48,7 +48,7 @@
     const t = $("p-ref").textContent;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "Link referral sudah disalin."), () => dialog("Link referral", t));
   };
-  $("p-uidcopy").onclick = () => { const t = $("p-uid").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "UID " + t + " sudah disalin."), () => dialog("UID kamu", t)); };
+  $("p-uidcopy").onclick = () => { const t = $("p-uid").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "ID " + t + " sudah disalin."), () => dialog("ID akun kamu", t)); };
   document.querySelectorAll("input[name=bhs]").forEach(r => r.onchange = () => { try { localStorage.setItem("bhs", r.value); } catch {} });
   $("p-logout").onclick = async () => { await keluar(); goto("top"); };
   document.addEventListener("click", e => {
