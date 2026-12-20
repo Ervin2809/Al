@@ -96,7 +96,7 @@ window.DB = {
     .select("id,produk,paket,jumlah,total,cara,status,created_at,paid_at,expires_at,token,qris_image,bayar_total")
     .eq("app", APP).order("created_at", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
-  tukarKode: kode => rpc("tukar_kode", { p_kode: kode }),
+  tukarKode: kode => rpc("tukar_kode", { p_kode: kode, p_app: APP }),
   leaderboard: periode => rpc("leaderboard", { p_periode: periode }),
   hadiah: async () => cek(await klien().from("prizes").select("*")).reduce((o, x) => { (o[x.periode] = o[x.periode] || {})[x.juara] = x.hadiah; return o; }, {}),
   // --- admin (dibatasi oleh RLS di server) ---
@@ -104,10 +104,10 @@ window.DB = {
   daftarPromo: async () => cek(await klien().from("promos").select("*").order("created_at", { ascending: false })),
   buatPromo: async p => cek(await klien().from("promos").insert({ ...p, sampai: p.sampai || null })),
   hapusPromo: async kode => cek(await klien().from("promos").delete().eq("kode", kode)),
-  daftarTukar: async () => cek(await klien().from("redeem_codes").select("*,profiles(username)").order("created_at"))
+  daftarTukar: async () => cek(await klien().from("redeem_codes").select("*,profiles(username)").eq("app", APP).order("created_at"))
     .map(x => ({ ...x, dipakai: x.profiles?.username || (x.waktu ? "akun terhapus" : ""), waktu: tanggal(x.waktu) })),
-  buatTukar: async o => cek(await klien().from("redeem_codes").insert({ ...o, sampai: o.sampai || null })),
-  hapusTukar: async kode => cek(await klien().from("redeem_codes").delete().eq("kode", kode)),
+  buatTukar: async o => cek(await klien().from("redeem_codes").insert({ ...o, app: APP, sampai: o.sampai || null })),
+  hapusTukar: async kode => cek(await klien().from("redeem_codes").delete().eq("app", APP).eq("kode", kode)),
   simpanHadiah: hadiah => rpc("simpan_hadiah", { p_hadiah: hadiah })
 };
 // Pemulihan password memakai OTP yang diverifikasi melalui verifyOtp({ type: "recovery" }).
