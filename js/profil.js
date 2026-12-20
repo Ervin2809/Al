@@ -7,7 +7,7 @@
     $("p-kontak-admin").hidden = !isAdmin();
     $("p-av").textContent = u.charAt(0).toUpperCase();
     $ ("p-nama").textContent = "@" + u; $("p-user").value = u;
-    $("p-uid").textContent = SESI.publicId || "-";
+    $("p-uid").textContent = SESI.publicId ? SESI.publicId.slice(0, 3) + "****" : "-";
     $("p-admin").hidden = !isAdmin();
     const d = SESI.sejak ? new Date(SESI.sejak) : null;
     $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
@@ -48,7 +48,7 @@
     const t = $("p-ref").textContent;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "Link referral sudah disalin."), () => dialog("Link referral", t));
   };
-  $("p-uidcopy").onclick = () => { const t = $("p-uid").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "ID " + t + " sudah disalin."), () => dialog("ID akun kamu", t)); };
+  $("p-uidcopy").onclick = () => { const t = SESI?.publicId || ""; if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "ID lengkap berhasil disalin."), () => dialog("ID akun kamu", t)); };
   document.querySelectorAll("input[name=bhs]").forEach(r => r.onchange = () => { try { localStorage.setItem("bhs", r.value); } catch {} });
   $("p-logout").onclick = async () => { await keluar(); goto("top"); };
   document.addEventListener("click", e => {
