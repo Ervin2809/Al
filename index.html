@@ -278,6 +278,15 @@
     <div id="w-err"></div>
     <button class="p-save" id="w-go">Lanjut Bayar</button>
   </div>
+  <div class="wk">
+    <h2>Transfer Saldo Antar Toko</h2>
+    <p style="font-size:12px;color:#8e6da8;margin:0 0 10px">Kirim saldo dari wallet AL-STORE ke akun ALXITTER menggunakan ID penerima.</p>
+    <label class="p-f">ID penerima<input id="tf-id" maxlength="12" autocomplete="off" placeholder="ALX000000"></label>
+    <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10000"></label>
+    <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
+    <p id="tf-err" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p>
+  </div>
+  <div class="wk"><h2>Riwayat Transfer</h2><div id="tf-riwayat"><div class="r-empty">Belum ada transfer.</div></div></div>
   <div class="wk"><h2>Riwayat Isi Saldo</h2><div id="w-riwayat"><div class="r-empty"><b>Belum ada riwayat</b>Isi saldo pertamamu akan muncul di sini.</div></div></div>
 </main>
 <link rel="stylesheet" href="/css/leaderboard.css">
