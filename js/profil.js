@@ -6,6 +6,8 @@
     const u = userNow(); if (!u) return;
     $("p-kontak-admin").hidden = !isAdmin();
     $("p-av").textContent = u.charAt(0).toUpperCase();
+    $("p-email").textContent = SESI.email || "";
+    $("p-role").textContent = isAdmin() ? "Admin" : "Member";
     $ ("p-nama").textContent = "@" + u; $("p-user").value = u;
     $("p-uid-alstore").textContent = SESI.alstorePublicId ? SESI.alstorePublicId.slice(0, 3) + "****" : "-";
     $("p-uid-alxitter").textContent = SESI.alxitterPublicId ? SESI.alxitterPublicId.slice(0, 3) + "****" : "-";
