@@ -267,9 +267,9 @@
     <div class="p-h">Transfer Saldo Antar Toko</div>
     <p class="p-n">Kirim saldo dari wallet AL-STORE ke akun ALXITTER. Masukkan ID publik akun tujuan.</p>
     <label class="p-f" for="tf-id">ID penerima</label>
-    <div style="display:flex;gap:8px;align-items:stretch">
-      <input id="tf-id" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ALX123456" style="flex:1;min-width:0">
-      <button class="p-save" id="tf-tempel" type="button" style="white-space:nowrap;padding:0 16px">Tempel</button>
+    <div class="tf-id-row" style="display:flex;gap:8px;align-items:stretch;width:100%">
+      <input id="tf-id" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ALX123456" style="display:block;flex:1 1 0;min-width:0;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #492366;background:#190a24;color:var(--text);font:inherit;font-size:14px;outline:0">
+      <button class="p-save" id="tf-tempel" type="button" style="flex:0 0 auto;width:auto;min-width:76px;margin:6px 0 0;padding:0 14px;white-space:nowrap;box-shadow:none;border-radius:10px">Tempel</button>
     </div>
     <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10"></label>
     <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
