@@ -10,6 +10,9 @@ function halaman(){
   // Ada sesi tersimpan di browser tapi data akun belum selesai dimuat: jangan tampilkan halaman #masuk dulu (nanti dialihkan ke profil).
   const tungguSesi = akun && !SIAP && (() => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } })();
   if ((halamanPrivat || tungguSesi) && !SIAP) {
+    // Footer hanya boleh terlihat di beranda, katalog, dan detail produk.
+    const footer = document.querySelector("footer");
+    if (footer) footer.hidden = true;
     $("profil").hidden = true;
     $("referral").hidden = true;
     $("wallet").hidden = true;
