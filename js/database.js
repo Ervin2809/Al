@@ -25,7 +25,7 @@ const DB = {
     if (!s) return null;
     const p = cek(await sb.from("profiles").select("*").eq("id", s.user.id).single());
     const o = cek(await sb.from("orders").select("total").eq("user_id", s.user.id).eq("status", "lunas"));
-    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, sejak: p.created_at, saldo: p.saldo, admin: p.is_admin,
+    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo, admin: p.is_admin,
       pesanan: o.length, belanja: o.reduce((a, x) => a + x.total, 0), komisi: 0 };
   },
   masuk: async ({ login, password }) => {
@@ -59,10 +59,20 @@ const DB = {
     cek(await klien().auth.signInWithPassword({ email: await emailSaya(), password: lama }));
     cek(await klien().auth.updateUser({ password: baru }));
   },
-  simpanProfil: async ({ hp }) => {
+   s impanProfil: async () => {},
+  simpanProfil: async ({ username, hp, promosi_whatsapp }) => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
-    cek(await klien().from("profiles").update({ hp }).eq("id", id));
+    if (!id) throw new Error("Sesi login habis. Silakan masuk lagi.");
+    if (!/^[A-Za-z0-9_]{3,18}$/.test(username)) throw new Error("Nama profil 3–18 karakter: huruf, angka, atau _.");
+    const saatIni = SESI?.username || "";
+    if (username.toLowerCase() !== saatIni.toLowerCase() && !await rpc("username_tersedia", { p_nama: username })) {
+      throw new Error("Nama profil sudah dipakai.");
+    }
+    const nomor = String(hp || "").replace(/[\\s()-]/g, "");
+    if (nomor && !/^\\+?[0-9]{8,15}$/.test(nomor)) throw new Error("Nomor WhatsApp tidak valid. Gunakan kode negara, contoh +628123456789.");
+    cek(await klien().from("profiles").update({ username, hp: nomor || null, promosi_whatsapp: !!promosi_whatsapp }).eq("id", id).select("id").single());
   },
+  kontakPromosi: async () => cek(await klien().from("profiles").select("username,hp").eq("promosi_whatsapp", true).not("hp", "is", null).order("username")),
   // --- produk & pesanan ---
   produk: async () => {
     if (!sb) klien();
