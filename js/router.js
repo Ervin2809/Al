@@ -6,16 +6,16 @@ function slugProduk(p){ return slug(p?.[1]); }
 function indexProdukBySlug(s){ return (typeof PRODUK!=="undefined" ? PRODUK.findIndex(p=>slugProduk(p)===s) : -1); }
 function dariAlamat(){
   if(location.hash.length>1) return location.hash.slice(1);
-  const p=location.pathname.replace(/\\/+$/,"");
+  const p=location.pathname.replace(/\/+$/,"");
   for(const k in RUTE) if(RUTE[k]===p) return k;
-  const m=p.match(/^\\/produk\\/([a-f0-9]{24})\\/([^/]+)$/i);
+  const m=p.match(/^\/produk\/([a-f0-9]{24})\/([^/]+)$/i);
   if(m) return PRODUCT_IDS[slug(m[2])]===m[1] ? "item-slug-"+slug(m[2]) : "not-found-product";
-  const old=p.match(/^\\/produk\\.(\\d+)(\\/|$)/);
+  const old=p.match(/^\/produk\.(\d+)(\/|$)/);
   return old ? "item-"+(+old[1]-1) : "";
 }
 function alamatHal(t){
   if(RUTE[t]) return RUTE[t];
-  const m=/^item-(\\d+)$/.exec(t);
+  const m=/^item-(\d+)$/.exec(t);
   if(m && typeof PRODUK!=="undefined" && PRODUK[+m[1]]){
     const s=slugProduk(PRODUK[+m[1]]), id=PRODUCT_IDS[s];
     if(id) return "/produk/"+id+"/"+s.replace(/-/g,"_")+"/";
