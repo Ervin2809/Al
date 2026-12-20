@@ -1,7 +1,7 @@
 #akun{--a:#b353ff;padding-top:16px;padding-bottom:40px;min-height:80vh;max-width:460px}
 .ak{position:relative;background:radial-gradient(ellipse at 50% 0,#b353ff40,transparent 45%),#210e30;border:1px solid #492366;border-radius:22px;padding:24px 18px 20px}
 .tutup{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;border:1px solid #492366;display:grid;place-items:center;color:#af8fc8}
-.bulat{width:112px;height:112px;object-fit:cover;margin:0 auto 12px;border-radius:50%;border:2px solid #b76bff;background:#160820;display:grid;place-items:center;font:700 20px 'Space Grotesk';box-shadow:0 0 22px #b353ff88}
+.bulat{width:112px;height:112px;object-fit:contain;margin:0 auto 12px;display:block;filter:drop-shadow(0 0 14px #b353ff88)}
 #akun h1{font-size:19px;margin:0;text-align:center}#akun h1 span{color:#b361ff}
 #sub{text-align:center;color:#af8fc8;font-size:12px;margin-top:4px}
 .tab{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid #492366;border-radius:14px;padding:4px;margin:20px 0 16px}
