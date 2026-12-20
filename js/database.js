@@ -84,6 +84,12 @@ window.DB = {
   buatPesanan: ({ produk, paket, jumlah, promo, cara }) => fn("buat", { produk, paket, jumlah, promo, cara }),
   cekPesanan: (id, token) => fn("cek", { id, token }),
   buatIsiSaldo: nominal => fn("isi", { nominal }),
+  transferirSaldo: ({ recipient_public_id, amount, target_app }) => rpc("transfer_wallet_by_public_id", { p_recipient_public_id: recipient_public_id, p_amount: amount, p_source_app: APP, p_target_app: target_app }),
+  riwayatTransfer: async () => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    if (!id) return [];
+    return cek(await klien().from("wallet_transfers").select("id,sender_id,recipient_id,source_app,target_app,amount,created_at").or("sender_id.eq." + id + ",recipient_id.eq." + id).order("created_at", { ascending: false }).limit(10));
+  },
   riwayatIsiSaldo: async () => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
     if (!id) return [];
