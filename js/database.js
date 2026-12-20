@@ -43,9 +43,16 @@ const DB = {
   },
   masukGoogle: async () => { cek(await klien().auth.signInWithOAuth({ provider: "google", options: { redirectTo: balik() } })); },
   keluar: async () => { if (sb) cek(await sb.auth.signOut()); },
-  lupaSandi: async login => {
-    if (!login.includes("@")) throw new Error("Isi email kamu di kolom atas dulu.");
-    cek(await klien().auth.resetPasswordForEmail(login, { redirectTo: balik() }));
+  lupaSandi: async email => {
+    if (!email.includes("@")) throw new Error("Masukkan email yang valid.");
+    cek(await klien().auth.resetPasswordForEmail(email, { redirectTo: balik() }));
+  },
+  verifikasiPemulihan: async ({ email, token }) => {
+    cek(await klien().auth.verifyOtp({ email, token, type: "recovery" }));
+  },
+  simpanSandiPemulihan: async password => {
+    if (password.length < 6) throw new Error("Password baru minimal 6 karakter.");
+    cek(await klien().auth.updateUser({ password }));
   },
   gantiSandi: async ({ lama, baru }) => {
     if (baru.length < 6) throw new Error("Password baru minimal 6 karakter.");
@@ -93,16 +100,7 @@ const DB = {
   hapusTukar: async kode => cek(await klien().from("redeem_codes").delete().eq("kode", kode)),
   simpanHadiah: hadiah => rpc("simpan_hadiah", { p_hadiah: hadiah })
 };
-// Link "lupa password" kembali ke sini
-if (sb) sb.auth.onAuthStateChange(ev => {
-  if (ev !== "PASSWORD_RECOVERY") return;
-  setTimeout(async () => {
-    const baru = prompt("Masukkan password baru (minimal 6 karakter):");
-    if (!baru) return;
-    const { error } = await sb.auth.updateUser({ password: baru });
-    alert(error ? error.message : "Password sudah diganti.");
-  }, 0);
-});
+// Pemulihan password memakai OTP yang diverifikasi melalui verifyOtp({ type: "recovery" }).
 
 const KATEGORI = ["SEMUA","NON ROOT","PROXY","IOS","ROOT","PC"];
 // Diisi dari DB.produk(): ["KATEGORI", "Nama produk", harga_mulai, warna_0_360]
