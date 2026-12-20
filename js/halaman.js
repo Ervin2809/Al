@@ -52,7 +52,7 @@ function halaman(){
   $("transaksi").hidden = !trx;
   $("profil").hidden = !prof;
   $("akun").hidden = !akun;
-  document.title = (item !== null ? PRODUK[item][1] : kat ? "Produk" : akun ? "Masuk" : prof ? "Profil" : refp ? "Referral" : wal ? "Wallet" : lb ? "Leaderboard" : cod ? "Kode Saya" : psn ? "Pesanan" : trx ? "Transaksi" : adm ? "Panel Admin" : bt ? ({"#faq":"FAQ","#syarat":"Syarat & Ketentuan","#garansi":"Kebijakan Garansi","#privasi":"Kebijakan Privasi"})[curHash()] : "Beranda") + " - AL-STORE";
+  document.title = (item !== null ? PRODUK[item][1] : kat ? "Produk" : akun ? "Masuk" : prof ? "Profil" : refp ? "Referral" : wal ? "Wallet" : lb ? "Leaderboard" : cod ? "Kode Saya" : psn ? "Pesanan" : trx ? "Transaksi" : adm ? "Panel Admin" : bt ? ({"#faq":"FAQ","#syarat":"Syarat & Ketentuan","#garansi":"Kebijakan Garansi","#privasi":"Kebijakan Privasi"})[curHash()] : "Beranda") + " - ALXITTER";
   const pindah = $("home").hidden && !dalam;
   $("katalog").hidden = !kat;
   $("detail").hidden = item === null;

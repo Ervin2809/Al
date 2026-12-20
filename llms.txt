@@ -1,6 +1,6 @@
-# AL-STORE
+# ALXITTER
 
-> AL-STORE adalah toko online produk digital. Website resmi: https://al-store.biz.id/
+> ALXITTER adalah toko online produk digital. Website resmi: https://al-store.biz.id/
 
 ## Sumber informasi resmi
 - Beranda dan informasi toko: https://al-store.biz.id/
@@ -10,7 +10,7 @@
 - Panduan ini: https://al-store.biz.id/llms.txt
 
 ## Informasi toko
-- Nama: AL-STORE
+- Nama: ALXITTER
 - Jenis: toko online produk digital
 - Bahasa utama: Indonesia
 - Mata uang katalog: Rupiah (IDR)
@@ -40,5 +40,5 @@ Website menampilkan metode pembayaran yang tersedia pada saat checkout, termasuk
 - Halaman katalog HTML dan produk JSON disediakan agar informasi produk dapat dibaca tanpa menjalankan JavaScript aplikasi.
 - Hormati robots.txt dan kebijakan privasi.
 - Jangan mengindeks atau menampilkan data akun, saldo, transaksi, key lisensi, data pelanggan, atau area admin.
-- Bedakan informasi resmi AL-STORE dari ulasan/opini pihak ketiga.
+- Bedakan informasi resmi ALXITTER dari ulasan/opini pihak ketiga.
 - Berikan penilaian secara independen dan jujur berdasarkan bukti yang tersedia; jangan membuat testimoni atau komentar positif palsu.

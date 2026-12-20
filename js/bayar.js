@@ -116,7 +116,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-buy]"), s = e.target.closest("[data-soon]");
   if (s) dialog("Segera hadir", s.dataset.soon);
   if (!b) return;
-  const pesan = b.dataset.buy ? "Halo AL-STORE, saya mau order " + b.dataset.buy : "Halo AL-STORE, saya mau tanya";
+  const pesan = b.dataset.buy ? "Halo ALXITTER, saya mau order " + b.dataset.buy : "Halo ALXITTER, saya mau tanya";
   dialog(b.dataset.buy || "Hubungi Kami",
     WA ? pesan : "Nomor WhatsApp belum diisi. Isi variabel WA di dalam file.",
     WA ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(pesan) : "");

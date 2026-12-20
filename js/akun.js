@@ -109,7 +109,7 @@ function tampilPemulihan(langkah){
   $("google").hidden = true;
   document.querySelector(".tab").hidden = true;
   $("ganti").hidden = $("tanya").hidden = true;
-  $("sub").textContent = "Pulihkan akses akun AL-STORE";
+  $("sub").textContent = "Pulihkan akses akun ALXITTER";
   $("otp-email-wrap").hidden = langkah !== 1;
   $("otp-kode-wrap").hidden = langkah !== 2;
   $("otp-sandi-wrap").hidden = langkah !== 3;
@@ -117,7 +117,7 @@ function tampilPemulihan(langkah){
   $("otp-verifikasi").hidden = langkah !== 2;
   $("otp-simpan").hidden = langkah !== 3;
   $("pemulihan-judul").textContent = langkah === 1 ? "Lupa Password?" : langkah === 2 ? "Verifikasi Email" : "Buat Password Baru";
-  $("pemulihan-ket").textContent = langkah === 1 ? "Masukkan email yang terdaftar di AL-STORE." : langkah === 2 ? "Masukkan kode OTP yang dikirim ke email kamu." : "Buat password baru minimal 6 karakter.";
+  $("pemulihan-ket").textContent = langkah === 1 ? "Masukkan email yang terdaftar di ALXITTER." : langkah === 2 ? "Masukkan kode OTP yang dikirim ke email kamu." : "Buat password baru minimal 6 karakter.";
   $("otp-info").textContent = "";
 }
 $("lupa").onclick = () => {

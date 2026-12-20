@@ -5,7 +5,7 @@
   function tampil(h){
     h = h || curHash().slice(1); if (!T.includes(h)) return;
     sekarang = h;
-    document.title = JUDUL[h] + " - AL-STORE";
+    document.title = JUDUL[h] + " - ALXITTER";
     T.forEach(t => document.getElementById("b-" + t).hidden = t !== h);
     document.querySelectorAll("#bantuan [data-b]").forEach(x => x.classList.toggle("on", x.dataset.b === h));
     const on = document.querySelector("#bantuan [data-b].on"); if (on && on.scrollIntoView) on.scrollIntoView({inline:"center", block:"nearest"});

@@ -69,13 +69,13 @@ async function handleMessage(m: any) {
   const text = String(m.text ?? "").trim();
   if (text === "/start" || text.startsWith("/start ")) {
     await hapus(chat, msgId);
-    await say(chat, "Selamat datang di <b>AL-STORE</b>!\nPilih menu di bawah.", menu); return;
+    await say(chat, "Selamat datang di <b>ALXITTER</b>!\nPilih menu di bawah.", menu); return;
   }
   const st = await state(tgId);
   if (st?.state === "await_email") {
     await hapus(chat, msgId);
     const email = text.toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { await say(chat, "Format email belum benar. Kirim email yang terdaftar di AL-STORE."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { await say(chat, "Format email belum benar. Kirim email yang terdaftar di ALXITTER."); return; }
     const anon = createClient(url, env("SUPABASE_ANON_KEY"), { auth: { persistSession: false } });
     const { error } = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
     if (error) { await say(chat, "Gagal mengirim kode verifikasi. Pastikan email sudah terdaftar, lalu coba lagi."); return; }
@@ -91,11 +91,11 @@ async function handleMessage(m: any) {
     if (error || !data.user) { await say(chat, "Kode salah atau kedaluwarsa. Mulai lagi lewat Login akun lama."); await db.from("telegram_states").delete().eq("telegram_user_id", tgId); return; }
     const { error: le } = await db.from("telegram_links").upsert({ telegram_user_id: tgId, chat_id: chat, user_id: data.user.id, updated_at: new Date().toISOString() });
     await db.from("telegram_states").delete().eq("telegram_user_id", tgId);
-    await say(chat, le ? "Login terverifikasi, tetapi pengaitan akun gagal. Hubungi admin." : "✅ Akun AL-STORE berhasil dihubungkan ke Telegram.", menu); return;
+    await say(chat, le ? "Login terverifikasi, tetapi pengaitan akun gagal. Hubungi admin." : "✅ Akun ALXITTER berhasil dihubungkan ke Telegram.", menu); return;
   }
   if (text.startsWith("/")) {
     await hapus(chat, msgId);
-    await say(chat, "Gunakan tombol menu AL-STORE di bawah.", menu);
+    await say(chat, "Gunakan tombol menu ALXITTER di bawah.", menu);
   }
 }
 async function callback(q: any) {
@@ -104,13 +104,13 @@ async function callback(q: any) {
   await tg("answerCallbackQuery", { callback_query_id: q.id });
   if (data === "login") {
     await setState(tgId, chat, { state: "await_email", email: null });
-    await say(chat, "Kirim email yang terdaftar di AL-STORE. Jangan kirim password website."); return;
+    await say(chat, "Kirim email yang terdaftar di ALXITTER. Jangan kirim password website."); return;
   }
   if (data === "register") {
     const exists = await linked(tgId);
-    if (exists) { await say(chat, "Telegram ini sudah terhubung ke akun AL-STORE.", menu); return; }
+    if (exists) { await say(chat, "Telegram ini sudah terhubung ke akun ALXITTER.", menu); return; }
     const a = await createAccount(tgId, chat);
-    await say(chat, "✅ <b>Akun AL-STORE dibuat.</b>\nEmail internal: <code>" + esc(a.email) + "</code>\nPassword: <code>" + esc(a.password) + "</code>\n\nSimpan kredensial ini. Email internal tidak bisa menerima email/pemulihan. Tambahkan email asli dari halaman akun website untuk pemulihan.\n\nAkun sudah terhubung ke Telegram.", menu); return;
+    await say(chat, "✅ <b>Akun ALXITTER dibuat.</b>\nEmail internal: <code>" + esc(a.email) + "</code>\nPassword: <code>" + esc(a.password) + "</code>\n\nSimpan kredensial ini. Email internal tidak bisa menerima email/pemulihan. Tambahkan email asli dari halaman akun website untuk pemulihan.\n\nAkun sudah terhubung ke Telegram.", menu); return;
   }
   const uid = await linked(tgId);
   if (data === "products") {
@@ -121,12 +121,12 @@ async function callback(q: any) {
       const { data: packs } = await db.from("product_packages").select("label,harga,stok").eq("product_id", p.id).order("urutan").limit(12);
       return "<b>" + esc(p.nama) + "</b> (" + esc(p.kategori) + ")\n" + (packs ?? []).map((x: any) => "• " + esc(x.label) + " — Rp" + Number(x.harga).toLocaleString("id-ID") + " | stok " + x.stok).join("\n");
     }));
-    await say(chat, lines.join("\n\n") + "\n\nUntuk checkout dan pembayaran QRIS/saldo, lanjutkan di website AL-STORE.", { inline_keyboard: [[{ text: "Buka AL-STORE", url: "https://al-store.biz.id/" }]] }); return;
+    await say(chat, lines.join("\n\n") + "\n\nUntuk checkout dan pembayaran QRIS/saldo, lanjutkan di website ALXITTER.", { inline_keyboard: [[{ text: "Buka ALXITTER", url: "https://al-store.biz.id/" }]] }); return;
   }
   if (!uid) { await say(chat, "Hubungkan akun dulu lewat Login akun lama atau Buat akun.", menu); return; }
   const p = await profile(uid);
   if (data === "account") { await say(chat, "👤 <b>" + esc(p?.username ?? "Member") + "</b>\nSaldo: Rp" + Number(p?.saldo ?? 0).toLocaleString("id-ID") + "\nRole: " + (p?.is_admin ? "Admin" : "Member")); return; }
-  if (data === "balance") { await say(chat, "💳 Saldo AL-STORE: <b>Rp" + Number(p?.saldo ?? 0).toLocaleString("id-ID") + "</b>\nIsi saldo melalui website AL-STORE.", { inline_keyboard: [[{ text: "Isi saldo QRIS", url: "https://al-store.biz.id/" }]] }); return; }
+  if (data === "balance") { await say(chat, "💳 Saldo ALXITTER: <b>Rp" + Number(p?.saldo ?? 0).toLocaleString("id-ID") + "</b>\nIsi saldo melalui website ALXITTER.", { inline_keyboard: [[{ text: "Isi saldo QRIS", url: "https://al-store.biz.id/" }]] }); return; }
   if (data === "orders") {
     const { data: os, error } = await db.from("orders").select("id,produk,paket,jumlah,total,cara,status,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(10);
     if (error) throw error;
@@ -140,7 +140,7 @@ async function callback(q: any) {
       db.from("orders").select("id", { count: "exact", head: true }).eq("status", "tinjau"),
       db.from("topups").select("id", { count: "exact", head: true }).eq("status", "menunggu"),
     ]);
-    await say(chat, "🛠️ <b>Admin AL-STORE</b>\nPesanan menunggu: " + (waiting ?? 0) + "\nPerlu ditinjau: " + (review ?? 0) + "\nIsi saldo menunggu: " + (topup ?? 0)); return;
+    await say(chat, "🛠️ <b>Admin ALXITTER</b>\nPesanan menunggu: " + (waiting ?? 0) + "\nPerlu ditinjau: " + (review ?? 0) + "\nIsi saldo menunggu: " + (topup ?? 0)); return;
   }
 }
 Deno.serve(async (req) => {

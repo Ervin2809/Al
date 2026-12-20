@@ -1,4 +1,4 @@
-// AL-STORE: satu fungsi server untuk katalog, QRIS Mutasiku, isi saldo, dan pembelian key Drip.
+// ALXITTER: satu fungsi server untuk katalog, QRIS Mutasiku, isi saldo, dan pembelian key Drip.
 // Rute: POST /buat (bayar QRIS atau saldo), POST /isi (isi saldo QRIS), POST /cek, POST /webhook (Mutasiku), POST /sinkron (cron).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -272,7 +272,7 @@ async function isi(req: Request) {
   if (e2) throw new Gagal(500, "Isi saldo gagal dicatat.");
 
   try {
-    const p = await buatQris(nominal, id, "Isi saldo AL-STORE");
+    const p = await buatQris(nominal, id, "Isi saldo ALXITTER");
     const bayar = Number(p.totalAmount ?? nominal + Number(p.uniqueCode ?? 0));
     await db.from("topups").update({ mutasiku_id: p.id, qris_image: p.qrisImage ?? null, bayar_total: bayar, expires_at: p.expiresAt ?? null }).eq("id", id);
     return out({ id, token: t.token, total: nominal, bayar_total: bayar, qris_image: p.qrisImage ?? null, expires_at: p.expiresAt ?? null });
