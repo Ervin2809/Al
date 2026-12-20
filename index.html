@@ -179,6 +179,15 @@
 <main class="wrap" id="profil" hidden>
   <div class="pk p-head" style="margin-top:0"><div class="p-av" id="p-av"></div><div><b id="p-nama"></b><small>ID AL-STORE <span id="p-uid"></span> <button id="p-uidcopy" aria-label="Salin ID" style="color:#bd71ff;font-size:11px;font-weight:700;margin-left:4px">SALIN</button></small><span class="p-ok" id="p-role">Member</span></div></div>
   <div class="p-saldo"><small id="p-saldo-judul">Saldo tersedia</small><b id="p-saldo">Rp0</b><div class="dua2"><button class="b1" data-go="wallet">+ Isi Saldo</button><button class="b2" data-go="wallet">Riwayat</button></div></div>
+  <div class="pk" id="profile-transfer">
+    <div class="p-h">Transfer Saldo Antar Toko</div>
+    <p class="p-n">Kirim saldo dari wallet AL-STORE ke akun ALXITTER. Masukkan ID publik akun tujuan.</p>
+    <label class="p-f">ID penerima<input id="tf-id" maxlength="9" autocomplete="off" placeholder="ALX123456"></label>
+    <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10"></label>
+    <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
+    <p id="tf-err" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p>
+    <div style="margin-top:12px"><b style="font-size:13px">Riwayat Transfer</b><div id="tf-riwayat"><div class="r-empty">Belum ada transfer.</div></div></div>
+  </div>
   <div class="pk p-stat"><div><small>Pesanan</small><b id="p-pesanan">0</b></div><div><small>Total belanja</small><b id="p-belanja">Rp0</b></div><div><small>Komisi referral</small><b id="p-komisi">Rp0</b></div><div><small>Member sejak</small><b id="p-sejak"></b></div></div>
   <div class="pk p-link">
     <button data-go="codes"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>Kode Saya</button>
@@ -278,15 +287,6 @@
     <div id="w-err"></div>
     <button class="p-save" id="w-go">Lanjut Bayar</button>
   </div>
-  <div class="wk">
-    <h2>Transfer Saldo Antar Toko</h2>
-    <p style="font-size:12px;color:#8e6da8;margin:0 0 10px">Kirim saldo dari wallet AL-STORE ke akun ALXITTER menggunakan ID penerima.</p>
-    <label class="p-f">ID penerima<input id="tf-id" maxlength="12" autocomplete="off" placeholder="ALX000000"></label>
-    <label class="p-f">Nominal transfer (Rp)<input id="tf-nominal" inputmode="numeric" maxlength="12" placeholder="10000"></label>
-    <button class="p-save" id="tf-go" type="button">Kirim Saldo</button>
-    <p id="tf-err" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p>
-  </div>
-  <div class="wk"><h2>Riwayat Transfer</h2><div id="tf-riwayat"><div class="r-empty">Belum ada transfer.</div></div></div>
   <div class="wk"><h2>Riwayat Isi Saldo</h2><div id="w-riwayat"><div class="r-empty"><b>Belum ada riwayat</b>Isi saldo pertamamu akan muncul di sini.</div></div></div>
 </main>
 <link rel="stylesheet" href="/css/leaderboard.css">
