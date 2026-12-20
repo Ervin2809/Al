@@ -6,3 +6,5 @@ footer{background-image:linear-gradient(#8733ff1f 1px,transparent 1px),linear-gr
 @keyframes ring{70%{box-shadow:0 0 0 14px #1fbf5b00}100%{box-shadow:0 0 0 0 #1fbf5b00}}
 dialog{margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(340px,90vw);text-align:center}
 dialog::backdrop{background:#000b}dialog p{margin:8px 0 16px;color:var(--mute);font-size:13px;word-break:break-word}dialog .btn{width:100%;margin-top:8px}
+/* Footer hanya tampil di beranda dan daftar produk; halaman lain tidak memakainya. */
+body:has(:is(#akun,#detail,#profil,#referral,#wallet,#codes,#pesanan,#transaksi,#admin,#bantuan,#leaderboard):not([hidden])) footer{display:none}
