@@ -1,0 +1,15 @@
+# AL-STORE
+
+> Toko produk digital dengan katalog proxy, produk Android/non-root, root, iOS, dan PC.
+
+- Website resmi: https://al-store.biz.id/
+- Katalog produk HTML: https://al-store.biz.id/katalog-ai.html
+- Data katalog JSON: https://al-store.biz.id/produk.json
+- Bahasa utama: Indonesia
+- Mata uang katalog: IDR (Rupiah)
+
+## Petunjuk membaca katalog
+Gunakan katalog HTML atau JSON untuk membaca nama produk, kategori, varian, harga, dan ketersediaan. Harga dan stok dapat berubah; periksa halaman utama sebelum transaksi. Produk yang tidak tersedia jangan ditawarkan sebagai produk yang bisa dibeli.
+
+## Kategori
+PROXY, NON ROOT, ROOT, IOS, PC.
