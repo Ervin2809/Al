@@ -103,8 +103,12 @@ if (sb && location.origin === "https://al-store.biz.id") {
 let langkahPemulihan = 1;
 function tampilPemulihan(langkah){
   langkahPemulihan = langkah;
-  $("belum").hidden = true;
+  $("belum").hidden = false;
   $("pemulihan").hidden = false;
+  $("form-akun").hidden = true;
+  $("google").hidden = true;
+  document.querySelector(".tab").hidden = true;
+  $("ganti").hidden = $("tanya").hidden = true;
   $("sub").textContent = "Pulihkan akses akun AL-STORE";
   $("otp-email-wrap").hidden = langkah !== 1;
   $("otp-kode-wrap").hidden = langkah !== 2;
@@ -123,6 +127,10 @@ $("lupa").onclick = () => {
 };
 $("otp-kembali").onclick = () => {
   $("pemulihan").hidden = true; $("belum").hidden = false;
+  $("form-akun").hidden = false;
+  $("google").hidden = false;
+  document.querySelector(".tab").hidden = false;
+  $("ganti").hidden = $("tanya").hidden = false;
   $("sub").textContent = "Masuk untuk lanjut belanja";
   $("otp-info").textContent = ""; info("");
 };
@@ -140,7 +148,7 @@ $("otp-kirim").onclick = async () => {
 };
 $("otp-verifikasi").onclick = async () => {
   const email = $("otp-email").value.trim(), token = $("otp-kode").value.trim();
-  if (!/^\\d{6,8}$/.test(token)) { $("otp-info").textContent = "Masukkan kode OTP angka 6–8 digit."; return; }
+  if (!/^\d{6,8}$/.test(token)) { $("otp-info").textContent = "Masukkan kode OTP angka 6–8 digit."; return; }
   $("otp-verifikasi").disabled = true; $("otp-info").textContent = "Memverifikasi kode...";
   try {
     await DB.verifikasiPemulihan({ email, token });
