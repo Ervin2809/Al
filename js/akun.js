@@ -100,7 +100,70 @@ if (sb && location.origin === "https://al-store.biz.id") {
   skrip.onload = () => pasangGoogle().catch(e => console.error(e));
   document.head.appendChild(skrip);
 }
-$("lupa").onclick = async () => { try { await DB.lupaSandi($("nama").value.trim()); info("Cek email kamu untuk atur ulang password."); } catch (e) { info(e.message); } };
+let langkahPemulihan = 1;
+function tampilPemulihan(langkah){
+  langkahPemulihan = langkah;
+  $("belum").hidden = true;
+  $("pemulihan").hidden = false;
+  $("sub").textContent = "Pulihkan akses akun AL-STORE";
+  $("otp-email-wrap").hidden = langkah !== 1;
+  $("otp-kode-wrap").hidden = langkah !== 2;
+  $("otp-sandi-wrap").hidden = langkah !== 3;
+  $("otp-kirim").hidden = langkah !== 1;
+  $("otp-verifikasi").hidden = langkah !== 2;
+  $("otp-simpan").hidden = langkah !== 3;
+  $("pemulihan-judul").textContent = langkah === 1 ? "Lupa Password?" : langkah === 2 ? "Verifikasi Email" : "Buat Password Baru";
+  $("pemulihan-ket").textContent = langkah === 1 ? "Masukkan email yang terdaftar di AL-STORE." : langkah === 2 ? "Masukkan kode OTP yang dikirim ke email kamu." : "Buat password baru minimal 6 karakter.";
+  $("otp-info").textContent = "";
+}
+$("lupa").onclick = () => {
+  const email = $("nama").value.trim();
+  if (email.includes("@")) $("otp-email").value = email;
+  tampilPemulihan(1);
+};
+$("otp-kembali").onclick = () => {
+  $("pemulihan").hidden = true; $("belum").hidden = false;
+  $("sub").textContent = "Masuk untuk lanjut belanja";
+  $("otp-info").textContent = ""; info("");
+};
+$("otp-kirim").onclick = async () => {
+  const email = $("otp-email").value.trim();
+  if (!email.includes("@")) { $("otp-info").textContent = "Masukkan alamat email yang valid."; return; }
+  $("otp-kirim").disabled = true; $("otp-info").textContent = "Mengirim kode OTP...";
+  try {
+    await DB.lupaSandi(email);
+    $("otp-email").value = email;
+    tampilPemulihan(2);
+    $("otp-info").textContent = "Jika email terdaftar, kode pemulihan akan dikirim. Periksa Inbox dan Spam.";
+  } catch (e) { $("otp-info").textContent = e.message; }
+  finally { $("otp-kirim").disabled = false; }
+};
+$("otp-verifikasi").onclick = async () => {
+  const email = $("otp-email").value.trim(), token = $("otp-kode").value.trim();
+  if (!/^\\d{6,8}$/.test(token)) { $("otp-info").textContent = "Masukkan kode OTP angka 6–8 digit."; return; }
+  $("otp-verifikasi").disabled = true; $("otp-info").textContent = "Memverifikasi kode...";
+  try {
+    await DB.verifikasiPemulihan({ email, token });
+    tampilPemulihan(3);
+    $("otp-info").textContent = "Email berhasil diverifikasi. Silakan buat password baru.";
+  } catch (e) { $("otp-info").textContent = e.message; }
+  finally { $("otp-verifikasi").disabled = false; }
+};
+$("otp-simpan").onclick = async () => {
+  const baru = $("otp-sandi").value, ulang = $("otp-konfirmasi").value;
+  if (baru.length < 6) { $("otp-info").textContent = "Password minimal 6 karakter."; return; }
+  if (baru !== ulang) { $("otp-info").textContent = "Konfirmasi password tidak sama."; return; }
+  $("otp-simpan").disabled = true; $("otp-info").textContent = "Menyimpan password baru...";
+  try {
+    await DB.simpanSandiPemulihan(baru);
+    $("otp-sandi").value = $("otp-konfirmasi").value = $("otp-kode").value = "";
+    $("pemulihan").hidden = true; $("belum").hidden = false;
+    $("sub").textContent = "Password berhasil diubah. Silakan masuk.";
+    info("Password berhasil diubah. Silakan masuk dengan password baru.");
+    setMode("masuk");
+  } catch (e) { $("otp-info").textContent = e.message; }
+  finally { $("otp-simpan").disabled = false; }
+};
 $("keluar").onclick = keluar;
 const menu = buka => { document.body.classList.toggle("buka", buka); $("burger").setAttribute("aria-expanded", buka); };
 $("burger").onclick = () => menu(true);
