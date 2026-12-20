@@ -92,7 +92,7 @@
   };
   async function muatRiwayatTransfer(){
     const el = $("tf-riwayat");
-    if (curHash() !== "#wallet" || !userNow() || !el) return;
+    if (!["#wallet", "#profil"].includes(curHash()) || !userNow() || !el) return;
     try {
       const rows = await DB.riwayatTransfer();
       if (!rows.length) { el.innerHTML = '<div class="r-empty">Belum ada transfer.</div>'; return; }
@@ -111,11 +111,11 @@
     err.textContent = "";
     if (!userNow()) { err.textContent = "Masuk dulu untuk transfer."; return; }
     if (!/^ALX\d{6}$/.test(id)) { err.textContent = "Format ID penerima tidak sesuai toko tujuan."; return; }
-    if (amount < 1000) { err.textContent = "Minimal transfer Rp1.000."; return; }
+    if (amount < 1) { err.textContent = "Minimal transfer Rp1."; return; }
     if (!confirm("Kirim Rp" + amount.toLocaleString("id-ID") + " ke " + id + "? Transfer tidak dapat dibatalkan.")) return;
     btn.disabled = true; btn.textContent = "Memproses...";
     try {
-      await DB.transferirSaldo({ recipient_public_id: id, amount, target_app: "AL-STORE" });
+      await DB.transferirSaldo({ recipient_public_id: id, amount, target_app: "ALXITTER" });
       $("tf-id").value = $("tf-nominal").value = "";
       SESI = await DB.sesi(); sesi();
       $("w-saldo").textContent = rp(SESI?.saldo || 0);
