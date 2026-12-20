@@ -92,7 +92,7 @@
   };
   async function muatRiwayatTransfer(){
     const el = $("tf-riwayat");
-    if (!["#wallet", "#profil"].includes(curHash()) || !userNow() || !el) return;
+    if (curHash() !== "#transfer" || !userNow() || !el) return;
     try {
       const rows = await DB.riwayatTransfer();
       if (!rows.length) { el.innerHTML = '<div class="r-empty">Belum ada transfer.</div>'; return; }
@@ -104,6 +104,7 @@
     } catch(e) { console.error(e); }
   }
   addEventListener("hashchange", muatRiwayatTransfer);
+  muatRiwayatTransfer();
   $("tf-go").onclick = async () => {
     const id = $("tf-id").value.trim().toUpperCase();
     const amount = parseInt($("tf-nominal").value.replace(/\D/g, ""), 10) || 0;
