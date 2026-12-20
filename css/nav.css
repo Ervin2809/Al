@@ -6,5 +6,5 @@
 .wa{bottom:96px!important}
 body:has(#detail:not([hidden])) #nav{display:none}
 footer{padding-bottom:130px!important}
-/* Beri ruang scroll agar navigasi bawah tidak menutupi konten halaman. */
-#wallet,#profil,#codes,#akun,#pesanan,#transaksi{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;}
+/* Ruang aman untuk seluruh halaman agar navigasi bawah tidak menutupi konten terakhir. */
+main.wrap:not([hidden]){padding-bottom:calc(190px + env(safe-area-inset-bottom))!important;}
