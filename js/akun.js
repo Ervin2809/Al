@@ -158,9 +158,9 @@ $("otp-simpan").onclick = async () => {
     await DB.simpanSandiPemulihan(baru);
     $("otp-sandi").value = $("otp-konfirmasi").value = $("otp-kode").value = "";
     $("pemulihan").hidden = true; $("belum").hidden = false;
+    setMode("masuk");
     $("sub").textContent = "Password berhasil diubah. Silakan masuk.";
     info("Password berhasil diubah. Silakan masuk dengan password baru.");
-    setMode("masuk");
   } catch (e) { $("otp-info").textContent = e.message; }
   finally { $("otp-simpan").disabled = false; }
 };
