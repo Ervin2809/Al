@@ -185,9 +185,16 @@
   <div class="p-tabs"><button class="on" data-tab="info">Info Pribadi</button><button data-tab="sec">Keamanan</button><button data-tab="bhs">Bahasa</button></div>
   <div class="pk" id="tab-info">
     <div class="p-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg>Informasi Pribadi</div>
-    <label class="p-f">Username<input id="p-user" disabled></label><div class="p-n">Username tidak bisa diubah.</div>
-    <label class="p-f">Nomor HP<input id="p-hp" type="tel" inputmode="tel" placeholder="+62 ..."></label>
+    <label class="p-f">Nama profil<input id="p-user" maxlength="18" autocomplete="nickname" placeholder="Nama 3–18 karakter"></label><div class="p-n">Nama yang tampil di profil dan referral. Huruf, angka, dan _.</div>
+    <label class="p-f">Nomor WhatsApp<input id="p-hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 ..."></label>
+    <label class="p-consent"><input id="p-promosi" type="checkbox"> Saya bersedia menerima informasi dan promosi AL-STORE melalui WhatsApp. Persetujuan ini bisa dicabut kapan saja.</label>
     <button class="p-save" id="p-simpan">Perbarui Profil</button>
+  </div>
+  <div class="pk" id="p-kontak-admin" hidden>
+    <div class="p-h">Kontak Promosi (Admin)</div>
+    <p class="p-n">Hanya pelanggan yang menyetujui promosi WhatsApp.</p>
+    <button class="p-save" id="p-kontak-muat">Muat Kontak</button>
+    <div id="p-kontak-list"></div>
   </div>
   <div class="pk" id="tab-sec" hidden>
     <div class="p-h"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Keamanan</div>
