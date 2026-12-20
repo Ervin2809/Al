@@ -37,6 +37,8 @@ function halaman(){
   const trx = curHash() === "#transaksi";
   const bt = ["#faq","#syarat","#garansi","#privasi"].includes(curHash());
   const dalam = kat || akun || prof || refp || wal || lb || adm || cod || psn || trx || bt || item !== null;
+  const footer = document.querySelector("footer");
+  if (footer) footer.hidden = !(curHash() === "#top" || kat || item !== null);
   $("bantuan").hidden = !bt;
   $("referral").hidden = !refp;
   $("wallet").hidden = !wal;
