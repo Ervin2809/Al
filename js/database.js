@@ -26,7 +26,7 @@ window.DB = {
     if (!s) return null;
     const p = cek(await sb.from("profiles").select("*").eq("id", s.user.id).single());
     const o = cek(await sb.from("orders").select("total").eq("user_id", s.user.id).eq("status", "lunas"));
-    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo_alstore, publicId: p.alstore_user_id, admin: p.is_admin,
+    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo_alstore, publicId: p.alstore_user_id, alstorePublicId: p.alstore_user_id, alxitterPublicId: p.alxitter_user_id, admin: p.is_admin,
       pesanan: o.length, belanja: o.reduce((a, x) => a + x.total, 0), komisi: 0 };
   },
   masuk: async ({ login, password }) => {
