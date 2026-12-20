@@ -7,7 +7,8 @@
     $("p-kontak-admin").hidden = !isAdmin();
     $("p-av").textContent = u.charAt(0).toUpperCase();
     $ ("p-nama").textContent = "@" + u; $("p-user").value = u;
-    $("p-uid").textContent = SESI.publicId ? SESI.publicId.slice(0, 3) + "****" : "-";
+    $("p-uid-alstore").textContent = SESI.alstorePublicId ? SESI.alstorePublicId.slice(0, 3) + "****" : "-";
+    $("p-uid-alxitter").textContent = SESI.alxitterPublicId ? SESI.alxitterPublicId.slice(0, 3) + "****" : "-";
     $("p-admin").hidden = !isAdmin();
     const d = SESI.sejak ? new Date(SESI.sejak) : null;
     $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
@@ -48,7 +49,24 @@
     const t = $("p-ref").textContent;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "Link referral sudah disalin."), () => dialog("Link referral", t));
   };
-  $("p-uidcopy").onclick = () => { const t = SESI?.publicId || ""; if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => dialog("Tersalin", "ID lengkap berhasil disalin."), () => dialog("ID akun kamu", t)); };
+  async function salinID(id, nama) {
+    const t = SESI?.[id] || "";
+    if (!t) { dialog("Belum tersedia", "ID " + nama + " belum tersedia."); return; }
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(t);
+      else throw new Error("Clipboard tidak tersedia");
+      dialog("Tersalin", "ID " + nama + " berhasil disalin.");
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = t; area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      const ok = document.execCommand("copy"); area.remove();
+      if (ok) dialog("Tersalin", "ID " + nama + " berhasil disalin.");
+      else dialog("ID " + nama, t);
+    }
+  }
+  $("p-uidcopy-alstore").onclick = () => salinID("alstorePublicId", "AL-STORE");
+  $("p-uidcopy-alxitter").onclick = () => salinID("alxitterPublicId", "ALXITTER");
   document.querySelectorAll("input[name=bhs]").forEach(r => r.onchange = () => { try { localStorage.setItem("bhs", r.value); } catch {} });
   $("p-logout").onclick = async () => { await keluar(); goto("top"); };
   document.addEventListener("click", e => {
