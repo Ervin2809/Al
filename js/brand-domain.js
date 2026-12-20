@@ -6,7 +6,7 @@
   const replace = value => String(value).replace(/ALXITTER|AL-STORE/gi, brand).replace(new RegExp(oldHost.replace(/\./g, '\\.'), 'gi'), host);
   const scan = root => {
     if (root.nodeType === Node.TEXT_NODE) {
-      if (!['SCRIPT','STYLE'].includes(root.parentElement?.tagName)) root.nodeValue = replace(root.nodeValue);
+      if (!['SCRIPT','STYLE'].includes(root.parentElement?.tagName)) { const next = replace(root.nodeValue); if (next !== root.nodeValue) root.nodeValue = next; }
       return;
     }
     if (root.nodeType !== Node.ELEMENT_NODE && root !== document) return;
