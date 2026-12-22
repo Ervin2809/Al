@@ -15,7 +15,6 @@
     $("p-uid-alxitter").textContent = idAlxitter ? idAlxitter.slice(0, 3) + "****" : "Belum tersinkron";
     $("p-uidcopy-alstore").hidden = !idAlstore;
     $("p-uidcopy-alxitter").hidden = !idAlxitter;
-    $("p-admin").hidden = !isAdmin();
     const d = SESI.sejak ? new Date(SESI.sejak) : null;
     $("p-sejak").textContent = d ? String(d.getDate()).padStart(2,"0") + " " + bulan[d.getMonth()] + " " + d.getFullYear() : "-";
     $("p-ref").textContent = "https://al-store.biz.id/?ref=" + encodeURIComponent(u);

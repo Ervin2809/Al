@@ -190,7 +190,6 @@
     <button data-go="transaksi"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Transaksi</button>
     <button data-go="referral"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M18 8v6M15 11h6"/></svg>Referral</button>
   </div>
-  <div class="pk" id="p-admin" hidden><div class="p-h">Panel Admin</div><p style="font-size:12px;color:var(--mute);margin-top:6px">Atur harga member, kode promo, tukar kode, dan hadiah leaderboard.</p><button class="r-btn p" data-go="admin">Buka Panel Admin</button></div>
   <div class="pk">
     <div class="p-h"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M18 8v6M15 11h6"/></svg>Program Referral<span class="t">Bonus tanpa batas</span></div>
     <p style="font-size:13px;color:var(--mute);margin-top:10px">Bagikan link kamu ke teman dan dapatkan bonus saat mereka mendaftar.</p>
@@ -311,53 +310,6 @@
   <div class="l-pod" id="l-pod"></div>
   <div class="l-list" id="l-list"></div>
   <div class="l-me" id="l-me"></div>
-</main>
-<link rel="stylesheet" href="/css/admin.css">
-<main class="wrap" id="admin" hidden>
-  <a class="btn" href="#profil" style="padding:9px 16px;font-size:13px;border-radius:99px">&larr; Kembali</a>
-  <h1>Panel Admin</h1>
-  <div id="adm-tabs"><button class="on" data-a="harga">Harga Member</button><button data-a="modal">Modal Drip</button><button data-a="promo">Kode Promo</button><button data-a="tukar">Tukar Kode</button><button data-a="hadiah">Hadiah</button></div>
-  <div id="a-harga">
-    <div id="a-harga-list"></div>
-    <button class="p-save" id="a-harga-simpan">Simpan Harga Member</button>
-    <button class="p-out" id="a-harga-reset">Hapus Semua Harga Member</button>
-  </div>
-  <div id="a-modal" hidden><div class="ak2"><b>Harga modal resmi Drip</b><p style="font-size:12px;color:var(--mute);margin:6px 0">Konversi 1 USD = Rp20.000. Modal dibulatkan ke atas per Rp200 agar sesuai pecahan harga Drip.</p><button class="p-save" id="a-modal-muat">Muat Harga Modal Drip</button><div id="a-modal-list" style="margin-top:12px"></div></div></div>
-  <div id="a-promo" hidden>
-    <div class="ak2">
-      <h2 style="font:700 16px 'Space Grotesk';text-align:left">Buat Kode Promo</h2>
-      <label class="a-f">Kode<input id="pr-kode" placeholder="CONTOH: HEMAT10" maxlength="20" style="text-transform:uppercase"></label>
-      <div class="a-2"><label class="a-f">Jenis<select id="pr-jenis"><option value="persen">Persen (%)</option><option value="nominal">Potongan (Rp)</option></select></label>
-      <label class="a-f">Nilai<input id="pr-nilai" inputmode="numeric" placeholder="10"></label></div>
-      <div class="a-2"><label class="a-f">Kuota (0 = tanpa batas)<input id="pr-kuota" inputmode="numeric" value="0"></label>
-      <label class="a-f">Berlaku sampai<input id="pr-sampai" type="date"></label></div>
-      <p id="pr-err" style="font-size:12px;color:#ff8a8a;margin-top:10px"></p>
-      <button class="p-save" id="pr-buat" style="margin-top:10px">Buat Kode</button>
-    </div>
-    <div class="ak2"><h2 style="font:700 16px 'Space Grotesk';text-align:left">Daftar Kode</h2><div id="pr-list"></div></div>
-  </div>
-  <div id="a-tukar" hidden>
-    <div class="ak2">
-      <h2 style="font:700 16px 'Space Grotesk';text-align:left">Buat Kode Tukar</h2>
-      <p style="font-size:12px;color:var(--mute);margin-top:4px">Member menukar kode ini di halaman Kode Saya. Hasilnya jadi saldo atau key produk. Tiap kode hanya bisa dipakai sekali.</p>
-      <label class="a-f">Kode<div style="display:flex;gap:8px;margin-top:6px"><input id="tk-kode" placeholder="CONTOH: TKR-AB12-CD34" maxlength="24" style="margin:0;text-transform:uppercase"><button type="button" id="tk-acak" style="flex:none;padding:0 14px;border-radius:10px;border:1px solid #492366;font-size:12px;font-weight:700;color:#cd8eff">Acak</button></div></label>
-      <label class="a-f">Jadi apa?<select id="tk-jenis"><option value="saldo">Saldo</option><option value="key">Key Produk</option></select></label>
-      <div id="tk-saldo-box"><label class="a-f">Nominal saldo (Rp)<input id="tk-nilai" inputmode="numeric" placeholder="50000"></label></div>
-      <div id="tk-key-box" class="a-hide">
-        <label class="a-f">Produk<select id="tk-produk"></select></label>
-        <label class="a-f">Paket / nominal (opsional)<input id="tk-paket" placeholder="Contoh: 86 Diamond" maxlength="60"></label>
-        <label class="a-f">Isi key<input id="tk-key" placeholder="Key lisensi atau kode voucher" maxlength="200" autocomplete="off"></label>
-      </div>
-      <label class="a-f">Berlaku sampai (opsional)<input id="tk-sampai" type="date"></label>
-      <p id="tk-err" style="font-size:12px;color:#ff8a8a;margin-top:10px"></p>
-      <button class="p-save" id="tk-buat" style="margin-top:10px">Buat Kode Tukar</button>
-    </div>
-    <div class="ak2"><h2 style="font:700 16px 'Space Grotesk';text-align:left">Daftar Kode Tukar</h2><div id="tk-list"></div></div>
-  </div>
-  <div id="a-hadiah" hidden>
-    <div class="ak2" id="hd-box"></div>
-    <button class="p-save" id="hd-simpan">Simpan Hadiah</button>
-  </div>
 </main>
 <link rel="stylesheet" href="/css/bantuan.css">
 <main class="wrap" id="bantuan" hidden>
@@ -512,18 +464,17 @@
 <script src="/js/konfigurasi.js"></script>
 <script src="/js/database.js?v=20261222-res"></script>
 <script src="/js/data.js?v=20261222-res"></script>
-<script src="/js/router.js"></script>
+<script src="/js/router.js?v=20261222-noadmin"></script>
 <script src="/js/produk.js?v=20261222-spin"></script>
-<script src="/js/halaman.js?v=20261220-profile-headerfix2"></script>
+<script src="/js/halaman.js?v=20261222-noadmin"></script>
 <script src="/js/bayar.js?v=20261222-qris"></script>
 <script src="/js/umum.js"></script>
 <script src="/js/akun.js?v=20261222-res"></script>
 <script src="/js/mulai.js?v=20261222-res"></script>
-<script src="/js/profil.js?v=20261221-id-sync1"></script>
+<script src="/js/profil.js?v=20261222-noadmin"></script>
 <script src="/js/referral.js"></script>
 <script src="/js/wallet.js?v=20261222-spin"></script>
 <script src="/js/leaderboard.js"></script>
-<script src="/js/admin.js"></script>
 <script src="/js/tautan.js"></script>
 <script src="/js/kode-saya.js"></script>
 <script src="/js/pesanan-transaksi.js"></script>

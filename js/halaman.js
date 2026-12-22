@@ -4,7 +4,7 @@ function halaman(){
   const kat = curHash() === "#katalog";
   const akun = curHash() === "#masuk";
   const punya = userNow();
-  const halamanPrivat = ["#profil", "#referral", "#wallet", "#codes", "#pesanan", "#transaksi", "#transfer", "#admin"].includes(curHash());
+  const halamanPrivat = ["#profil", "#referral", "#wallet", "#codes", "#pesanan", "#transaksi", "#transfer"].includes(curHash());
   // Jangan tampilkan konten akun sebelum sesi Supabase selesai dipastikan.
   // Ini mencegah profil lama/default berkedip saat login Google atau pemulihan sesi.
   // Ada sesi tersimpan di browser tapi data akun belum selesai dimuat: jangan tampilkan halaman #masuk dulu (nanti dialihkan ke profil).
@@ -20,7 +20,6 @@ function halaman(){
     $("pesanan").hidden = true;
     $("transaksi").hidden = true;
     $("transfer").hidden = true;
-    $("admin").hidden = true;
     $("akun").hidden = true;
     $("home").hidden = true;
     $("katalog").hidden = true;
@@ -32,8 +31,6 @@ function halaman(){
   if (akun && SIAP && punya) { goto("profil", true); return; }
   const refp = curHash() === "#referral";
   const wal = curHash() === "#wallet";
-  const adm = curHash() === "#admin";
-  if (adm && SIAP && !isAdmin()) { goto("profil", true); return; }
   const lb = curHash() === "#leaderboard";
   const cod = curHash() === "#codes";
   const prof = curHash() === "#profil";
@@ -41,27 +38,26 @@ function halaman(){
   const trx = curHash() === "#transaksi";
   const tf = curHash() === "#transfer";
   const bt = ["#faq","#syarat","#garansi","#privasi"].includes(curHash());
-  const dalam = kat || akun || prof || refp || wal || lb || adm || cod || psn || trx || tf || bt || item !== null;
+  const dalam = kat || akun || prof || refp || wal || lb || cod || psn || trx || tf || bt || item !== null;
   const footer = document.querySelector("footer");
   if (footer) footer.hidden = !(curHash() === "#top" || kat || item !== null);
   $("bantuan").hidden = !bt;
   $("referral").hidden = !refp;
   $("wallet").hidden = !wal;
   $("leaderboard").hidden = !lb;
-  $("admin").hidden = !adm;
   $("codes").hidden = !cod;
   $("pesanan").hidden = !psn;
   $("transaksi").hidden = !trx;
   $("transfer").hidden = !tf;
   $("profil").hidden = !prof;
   $("akun").hidden = !akun;
-  document.title = (item !== null ? PRODUK[item][1] : kat ? "Produk" : akun ? "Masuk" : prof ? "Profil" : refp ? "Referral" : wal ? "Wallet" : lb ? "Leaderboard" : cod ? "Kode Saya" : psn ? "Pesanan" : trx ? "Transaksi" : tf ? "Transfer Saldo" : adm ? "Panel Admin" : bt ? ({"#faq":"FAQ","#syarat":"Syarat & Ketentuan","#garansi":"Kebijakan Garansi","#privasi":"Kebijakan Privasi"})[curHash()] : "Beranda") + " - ALXITTER";
+  document.title = (item !== null ? PRODUK[item][1] : kat ? "Produk" : akun ? "Masuk" : prof ? "Profil" : refp ? "Referral" : wal ? "Wallet" : lb ? "Leaderboard" : cod ? "Kode Saya" : psn ? "Pesanan" : trx ? "Transaksi" : tf ? "Transfer Saldo" :  bt ? ({"#faq":"FAQ","#syarat":"Syarat & Ketentuan","#garansi":"Kebijakan Garansi","#privasi":"Kebijakan Privasi"})[curHash()] : "Beranda") + " - ALXITTER";
   const pindah = $("home").hidden && !dalam;
   $("katalog").hidden = !kat;
   $("detail").hidden = item === null;
   $("home").hidden = dalam;
   if (item !== null) detail(item);
-  const tab = cod ? "codes" : (lb || bt) ? "" : wal ? "wallet" : (akun || prof || refp || adm || psn || trx || tf) ? "profile" : (kat || item !== null) ? "produk" : "home";
+  const tab = cod ? "codes" : (lb || bt) ? "" : wal ? "wallet" : (akun || prof || refp || psn || trx || tf) ? "profile" : (kat || item !== null) ? "produk" : "home";
   document.querySelectorAll("#nav [data-nav]").forEach(x => x.classList.toggle("on", x.dataset.nav === tab));
   if (dalam) scrollTo({top:0, behavior:"instant"});
   else if (pindah && curHash()) document.getElementById(curHash().slice(1))?.scrollIntoView({behavior:"instant"});
