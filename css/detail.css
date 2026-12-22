@@ -69,3 +69,11 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 
 .label-res{display:inline-block;margin:2px 0;padding:2px 8px;border-radius:999px;background:#0f5c3a;color:#2ee59d;font:700 11px Inter,sans-serif;font-style:normal}
 .memuat{position:relative;color:transparent!important;pointer-events:none}.memuat::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:putar .7s linear infinite}@keyframes putar{to{transform:rotate(360deg)}}
+
+@keyframes masukHalaman{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kilau{to{background-position:-200% 0}}
+main.masuk{animation:masukHalaman .32s ease-out}
+main.skel #d-thumb,main.skel #d-nama,main.skel #d-kat,main.skel .box,main.skel #beli .isi>div{border-color:transparent!important;background:linear-gradient(90deg,var(--card) 25%,var(--line) 50%,var(--card) 75%)!important;background-size:200% 100%;animation:kilau 1s linear infinite;border-radius:14px}
+main.skel #d-thumb>*,main.skel #d-nama>*,main.skel .box>*,main.skel #beli .isi>div>*{visibility:hidden}
+main.skel #d-nama,main.skel #d-kat{color:transparent!important;min-height:20px}
+@media(prefers-reduced-motion:reduce){main.masuk,main.skel *{animation:none!important}}

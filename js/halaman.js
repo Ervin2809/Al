@@ -62,6 +62,13 @@ function halaman(){
   if (dalam) scrollTo({top:0, behavior:"instant"});
   else if (pindah && curHash()) document.getElementById(curHash().slice(1))?.scrollIntoView({behavior:"instant"});
 }
-addEventListener("hashchange", halaman);
+// Efek masuk halaman: isi memudar naik, dan halaman produk menampilkan kerangka loading sebentar.
+function efekMasuk(){
+  const h = [...document.querySelectorAll("main.wrap:not([hidden])")].pop(); if (!h) return;
+  h.classList.remove("masuk", "skel"); void h.offsetWidth; h.classList.add("masuk");
+  if (h.id === "detail") { h.classList.add("skel"); setTimeout(() => h.classList.remove("skel"), 450); }
+  setTimeout(() => h.classList.remove("masuk"), 400);
+}
+addEventListener("hashchange", () => { halaman(); efekMasuk(); });
 document.querySelector('#nav [data-nav="home"]').addEventListener("click", () => { if (curHash() === "#top") scrollTo({top:0, behavior:"smooth"}); });
 halaman();
