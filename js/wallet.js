@@ -70,7 +70,7 @@
     if (metode === "QRIS") {
       if (!userNow()) { dialog("Masuk dulu", "Masuk ke akunmu untuk isi saldo."); return; }
       const tombol = $("w-go"); tombol.disabled = true; tombol.classList.add("memuat");
-      bukaQris("Isi saldo", { nominal: n }).catch(e => dialog("Gagal", e.message)).finally(() => { tombol.disabled = false; tombol.classList.remove("memuat"); });
+      new Promise(r => setTimeout(r, 700)).then(() => bukaQris("Isi saldo", { nominal: n })).catch(e => dialog("Gagal", e.message)).finally(() => { tombol.disabled = false; tombol.classList.remove("memuat"); });
       return;
     }
     if (metode === "Binance" && !(BINANCE_ID && WA)) { dialog("Belum tersedia", "Isi saldo lewat Binance belum tersedia. Silakan pakai QRIS."); return; }

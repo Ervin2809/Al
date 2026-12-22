@@ -65,7 +65,7 @@ $("pesan").onclick = async () => {
   const [,n,h] = PRODUK[aktif], [l,,st] = daftarHarga(n, h)[pilih];
   if (!ada(st)) { $("salah").textContent = "Stok paket ini sedang habis."; return; }
   $("salah").textContent = "";
-  $("pesan").disabled = true; $("pesan").classList.add("memuat");
+  $("pesan").disabled = true; $("pesan").classList.add("memuat"); await new Promise(r => setTimeout(r, 700));
   const cara = document.querySelector("input[name=bayar]:checked")?.value === "Saldo" && userNow() ? "Saldo" : "QRIS";
   const sub = potong(daftarHarga(n, h)[pilih][3] * qty), bayar = sub - diskon(sub);
   const item = `${n} - ${l} x${qty}`, rinci = { produk: n, paket: l, jumlah: qty, promo: promoAktif };

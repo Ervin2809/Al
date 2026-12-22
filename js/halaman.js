@@ -66,7 +66,7 @@ function halaman(){
 function efekMasuk(){
   const h = [...document.querySelectorAll("main.wrap:not([hidden])")].pop(); if (!h) return;
   h.classList.remove("masuk", "skel"); void h.offsetWidth; h.classList.add("masuk");
-  if (h.id === "detail") { h.classList.add("skel"); setTimeout(() => h.classList.remove("skel"), 450); }
+  if (h.id === "detail") { h.classList.add("skel"); setTimeout(() => h.classList.remove("skel"), 800); }
   setTimeout(() => h.classList.remove("masuk"), 400);
 }
 addEventListener("hashchange", () => { halaman(); efekMasuk(); });
