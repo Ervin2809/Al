@@ -65,7 +65,7 @@ $("pesan").onclick = async () => {
   const [,n,h] = PRODUK[aktif], [l,,st] = daftarHarga(n, h)[pilih];
   if (!ada(st)) { $("salah").textContent = "Stok paket ini sedang habis."; return; }
   $("salah").textContent = "";
-  $("pesan").disabled = true;
+  $("pesan").disabled = true; $("pesan").classList.add("memuat");
   const cara = document.querySelector("input[name=bayar]:checked")?.value === "Saldo" && userNow() ? "Saldo" : "QRIS";
   const sub = potong(daftarHarga(n, h)[pilih][3] * qty), bayar = sub - diskon(sub);
   const item = `${n} - ${l} x${qty}`, rinci = { produk: n, paket: l, jumlah: qty, promo: promoAktif };
@@ -76,6 +76,6 @@ $("pesan").onclick = async () => {
     } else await bukaQris(item, rinci);
   }
   catch (e) { $("salah").textContent = e.message; }
-  finally { $("pesan").disabled = !ada(daftarHarga(n, h)[pilih][2]); }
+  finally { $("pesan").classList.remove("memuat"); $("pesan").disabled = !ada(daftarHarga(n, h)[pilih][2]); }
 };
 document.addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) goto("item-" + c.dataset.open); });

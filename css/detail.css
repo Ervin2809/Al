@@ -68,3 +68,4 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 #q-wa{display:block;padding:14px;border-radius:13px}
 
 .label-res{display:inline-block;margin:2px 0;padding:2px 8px;border-radius:999px;background:#0f5c3a;color:#2ee59d;font:700 11px Inter,sans-serif;font-style:normal}
+.memuat{position:relative;color:transparent!important;pointer-events:none}.memuat::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:putar .7s linear infinite}@keyframes putar{to{transform:rotate(360deg)}}
