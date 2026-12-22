@@ -89,8 +89,8 @@ async function lanjutTrx(){
   try {
     const s = await DB.cekPesanan(t.id, t.token);
     if (s.status === "menunggu") {
-      if (t.exp > Date.now()) { trxAkhir = null; tampilQris(t.item, { id: t.id, token: t.token, bayar_total: t.total, qris_image: t.img, expires_at: new Date(t.exp).toISOString() }); }
-      else simpanTrx(null);
+      // QRIS yang masih menunggu tidak dibuka otomatis; buka lewat halaman Pesanan/Transaksi.
+      if (t.exp <= Date.now()) simpanTrx(null);
     } else if (s.status === "batal") simpanTrx(null);
     else { tampilHasil(t, s); if (s.status !== "lunas" && s.status !== "tinjau") pantau(t); }
   } catch (e) { if (/tidak ditemukan/i.test(e.message)) simpanTrx(null); }
