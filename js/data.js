@@ -2,7 +2,8 @@
 // Nominal per produk: "Nama produk": [["label", harga], ...]
 const NOMINAL = {
 };
-let SESI = null, SIAP = false, HARGA_MEMBER = {}, PROMO = null;
+let SESI = null, SIAP = false, HARGA_MEMBER = {}, PROMO = null, DISKON_RES = 0;
+const potong = v => v - Math.floor(v * DISKON_RES / 100);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const userNow = () => SESI?.username || "";
 const isAdmin = () => !!SESI?.admin;
@@ -10,7 +11,7 @@ const isAdmin = () => !!SESI?.admin;
 const hargaM = (n, l, v) => { const o = +HARGA_MEMBER[n + "|" + l]; return o > 0 ? o : v; };
 const ada = st => st === undefined || st > 0;
 const gambar = u => u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-const daftarHarga = (n, h) => (NOMINAL[n] || [["Paket standar", h]]).map(([l, v, st]) => [l, hargaM(n, l, v), st]);
+const daftarHarga = (n, h) => (NOMINAL[n] || [["Paket standar", h]]).map(([l, v, st]) => { const a = hargaM(n, l, v); return [l, potong(a), st, a]; });
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 const saldoNow = () => +SESI?.saldo || 0;

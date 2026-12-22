@@ -80,6 +80,7 @@ window.DB = {
     return d.map(p => ({ ...p, nominal: p.product_packages.sort((a, b) => a.urutan - b.urutan || a.harga - b.harga).map(x => [x.label, x.harga, x.stok]) }));
   },
   hargaMember: async () => Object.fromEntries(cek(await klien().from("member_prices").select("kunci,harga")).map(x => [x.kunci, x.harga])),
+  diskonReseller: async () => +(await rpc("reseller_saya")) || 0,
   cekPromo: kode => rpc("cek_promo", { p_kode: kode }),
   buatPesanan: ({ produk, paket, jumlah, promo, cara }) => fn("buat", { produk, paket, jumlah, promo, cara }),
   cekPesanan: (id, token) => fn("cek", { id, token }),

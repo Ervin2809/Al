@@ -25,11 +25,11 @@ function sesi(){
 async function selesaiMasuk(){
   SESI = await DB.sesi();
   if (!SESI) return;
-  HARGA_MEMBER = await DB.hargaMember(); sesi(); goto("top");
+  HARGA_MEMBER = await DB.hargaMember(); DISKON_RES = await DB.diskonReseller().catch(() => 0); tampilPopuler(); katalog(); sesi(); goto("top");
 }
 async function keluar(){
   try { await DB.keluar(); } catch (e) { dialog("Gagal keluar", e.message); return; }
-  SESI = null; HARGA_MEMBER = {}; $("form-akun").reset(); setMode("masuk"); sesi();
+  SESI = null; HARGA_MEMBER = {}; DISKON_RES = 0; tampilPopuler(); katalog(); $("form-akun").reset(); setMode("masuk"); sesi();
 }
 function setMode(m){
   mode = m; const d = m === "daftar";

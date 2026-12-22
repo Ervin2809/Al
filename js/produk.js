@@ -1,7 +1,7 @@
 // Semua paket stoknya 0 (habis atau maintenance di Drip).
 const kosong = n => !!NOMINAL[n]?.length && NOMINAL[n].every(x => !ada(x[2]));
 const statusProduk = n => { const p = NOMINAL[n] || []; if (p.some(x => ada(x[2]))) return ""; return p.some(x => x[2] < 0) ? "MAINTENANCE" : "HABIS"; };
-const kartu = ([k,n,h,hue,img]) => { const status = statusProduk(n); return `<article class="card prod${status ? " off" : ""}" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}${gambar(img)}${status ? `<em class="label-off">${status}</em>` : ""}</div><small class="mono">${k}</small><b>${n}</b><div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`; };
+const kartu = ([k,n,h,hue,img]) => { const status = statusProduk(n); return `<article class="card prod${status ? " off" : ""}" data-open="${PRODUK.findIndex(p => p[1] === n)}" style="--h:${hue};cursor:pointer"><div class="thumb">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}${gambar(img)}${status ? `<em class="label-off">${status}</em>` : ""}</div><small class="mono">${k}</small><b>${n}</b>${DISKON_RES ? `<i class="label-res">Diskon ${DISKON_RES}%</i>` : ""}<div class="row"><span class="g">${rp(daftarHarga(n,h)[0][1])}</span><button class="go" aria-label="Lihat ${n}">→</button></div></article>`; };
 const POPULER = ["DRIP WIRE ANDROID+IOS","REZZX MODS ANDROID+IOS","SILENT CHEATS ROOT","ANGRY MOD ROOT"];
 const urutProduk = (a,b) => Number(!!statusProduk(a[1])) - Number(!!statusProduk(b[1]));
 function tampilPopuler(){ const pilihan = POPULER.map(n => PRODUK.find(p => p[1] === n)).filter(Boolean); $("list").innerHTML = pilihan.map(kartu).join("") || "<p>Produk segera hadir.</p>"; }
@@ -36,13 +36,14 @@ function detail(i){
   $("d-thumb").insertAdjacentHTML("beforeend", gambar(img));
   $("d-kat").textContent = k;
   $("d-nama").textContent = n;
+  $("d-nama").insertAdjacentHTML("beforeend", DISKON_RES ? ` <i class="label-res">Diskon ${DISKON_RES}%</i>` : "");
   $("varian").innerHTML = daftar.map(([l,v,st],j) => `<button data-v="${j}" aria-pressed="${j === pilih}"${ada(st) ? "" : ' disabled style="opacity:.45"'}>${l}<b>${rp(v)}</b><span>${ada(st) ? "● Stok Tersedia" : "● Stok Habis"}</span></button>`).join("");
   $("pesan").disabled = !ada(daftar[pilih][2]);
   $("jumlah").textContent = qty;
   $("kurang").disabled = qty <= 1;
   $("tambah").disabled = qty >= MAKS;
   $("d-hitung").textContent = `Total bayar (${qty} item)`;
-  const sub = daftar[pilih][1] * qty, dk = diskon(sub);
+  const sub = potong(daftar[pilih][3] * qty), dk = diskon(sub);
   $("total").textContent = rp(sub - dk);
   $("promo-info").style.color = dk ? "#2ee59d" : "#ff8a8a";
   $("promo").classList.toggle("aktif", !!dk);
@@ -66,7 +67,7 @@ $("pesan").onclick = async () => {
   $("salah").textContent = "";
   $("pesan").disabled = true;
   const cara = document.querySelector("input[name=bayar]:checked")?.value === "Saldo" && userNow() ? "Saldo" : "QRIS";
-  const sub = daftarHarga(n, h)[pilih][1] * qty, bayar = sub - diskon(sub);
+  const sub = potong(daftarHarga(n, h)[pilih][3] * qty), bayar = sub - diskon(sub);
   const item = `${n} - ${l} x${qty}`, rinci = { produk: n, paket: l, jumlah: qty, promo: promoAktif };
   try {
     if (cara === "Saldo") {
