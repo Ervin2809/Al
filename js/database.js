@@ -13,7 +13,7 @@ const fn = async (rute, body) => {
 };
 const klien = () => { if (!sb) throw new Error("Database tidak bisa dihubungi. Cek koneksi lalu muat ulang."); return sb; };
 const PESAN = { "Invalid login credentials": "Email atau password salah.", "Email not confirmed": "Email belum dikonfirmasi. Cek kotak masuk kamu.", "User already registered": "Email sudah terdaftar." };
-const cek = ({ data, error }) => { if (error) throw new Error(PESAN[error.message] || error.message); return data; };
+const cek = ({ data, error }) => { if (error) { if (error.code === "23505" && /username/i.test((error.message || "") + " " + (error.details || "") + " " + (error.hint || ""))) throw new Error("Username sudah dipakai di AL-STORE atau ALXITTER. Gunakan username lain."); throw new Error(PESAN[error.message] || error.message); } return data; };
 const rpc = async (nama, arg) => cek(await klien().rpc(nama, arg));
 const emailSaya = async () => (await klien().auth.getSession()).data.session?.user.email;
 const balik = () => location.origin + location.pathname;
