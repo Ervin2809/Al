@@ -91,8 +91,11 @@
     dialog("Belum tersedia", "Metode ini belum tersedia untuk isi saldo.");
   };
   async function muatRiwayatTransfer(){
-    const el = $("tf-riwayat");
-    if (curHash() !== "#transfer" || !userNow() || !el) return;
+    const halaman = curHash();
+    const diWallet = halaman === "#wallet";
+    const diTransfer = halaman === "#transfer";
+    const el = $(diWallet ? "w-transfer-riwayat" : "tf-riwayat");
+    if ((!diWallet && !diTransfer) || !userNow() || !el) return;
     try {
       const rows = await DB.riwayatTransfer();
       if (!rows.length) { el.innerHTML = '<div class="r-empty">Belum ada transfer.</div>'; return; }
@@ -101,7 +104,7 @@
         const label = keluar ? "Transfer keluar" : "Transfer masuk";
         return '<div style="padding:10px 0;border-top:1px solid #492366;font-size:13px"><b>' + (keluar ? "−" : "+") + rp(x.amount) + '</b><div style="font-size:11px;color:#8e6da8">' + esc(label) + ' · ' + esc(tanggal(x.created_at)) + '</div></div>';
       }).join("");
-    } catch(e) { console.error(e); }
+    } catch(e) { console.error(e); if (el) el.innerHTML = '<div class="r-empty">Riwayat transfer gagal dimuat.</div>'; }
   }
   addEventListener("hashchange", muatRiwayatTransfer);
   muatRiwayatTransfer();
