@@ -78,7 +78,14 @@ async function handleMessage(m: any) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { await say(chat, "Format email belum benar. Kirim email yang terdaftar di AL-STORE."); return; }
     const anon = createClient(url, env("SUPABASE_ANON_KEY"), { auth: { persistSession: false } });
     const { error } = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-    if (error) { await say(chat, "Gagal mengirim kode verifikasi. Pastikan email sudah terdaftar, lalu coba lagi."); return; }
+    if (error) {
+      console.error("OTP send failed:", error.status, error.message);
+      const wait = String(error.message ?? "").match(/after (\\d+) seconds/i);
+      await say(chat, wait
+        ? "Supabase membatasi pengiriman OTP. Tunggu " + wait[1] + " detik sebelum meminta kode lagi."
+        : "Gagal mengirim OTP: " + esc(error.message ?? "Kesalahan layanan email"));
+      return;
+    }
     await setState(tgId, chat, { state: "await_otp", email });
     await say(chat, "Kode verifikasi sudah dikirim ke email. Kirim kode OTP 8 digit di sini. Pesan OTP akan dihapus setelah diproses."); return;
   }
