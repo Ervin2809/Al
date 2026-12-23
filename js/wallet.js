@@ -97,8 +97,8 @@
       const rows = await DB.riwayatTransfer();
       if (!rows.length) { el.innerHTML = '<div class="r-empty">Belum ada transfer.</div>'; return; }
       el.innerHTML = rows.map(x => {
-        const keluar = x.source_app === "ALSTORE";
-        const label = keluar ? "Keluar ke " + x.target_app : "Masuk dari " + x.source_app;
+        const keluar = x.is_sender;
+        const label = keluar ? "Transfer keluar" : "Transfer masuk";
         return '<div style="padding:10px 0;border-top:1px solid #492366;font-size:13px"><b>' + (keluar ? "−" : "+") + rp(x.amount) + '</b><div style="font-size:11px;color:#8e6da8">' + esc(label) + ' · ' + esc(tanggal(x.created_at)) + '</div></div>';
       }).join("");
     } catch(e) { console.error(e); }
