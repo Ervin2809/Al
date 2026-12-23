@@ -89,7 +89,7 @@ window.DB = {
   riwayatTransfer: async () => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
     if (!id) return [];
-    return cek(await klien().from("wallet_transfers").select("id,sender_id,recipient_id,source_app,target_app,amount,created_at").or("sender_id.eq." + id + ",recipient_id.eq." + id).order("created_at", { ascending: false }).limit(10));
+    return cek(await klien().from("wallet_transfers").select("id,sender_id,recipient_id,source_app,target_app,amount,created_at").or("sender_id.eq." + id + ",recipient_id.eq." + id).order("created_at", { ascending: false }).limit(20)).map(x => ({ ...x, is_sender: x.sender_id === id }));
   },
   riwayatIsiSaldo: async () => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
