@@ -80,7 +80,7 @@ async function handleMessage(m: any) {
     const { error } = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
     if (error) { await say(chat, "Gagal mengirim kode verifikasi. Pastikan email sudah terdaftar, lalu coba lagi."); return; }
     await setState(tgId, chat, { state: "await_otp", email });
-    await say(chat, "Kode verifikasi sudah dikirim ke email. Kirim kode OTP 6 digit di sini. Pesan OTP akan dihapus setelah diproses."); return;
+    await say(chat, "Kode verifikasi sudah dikirim ke email. Kirim kode OTP 8 digit di sini. Pesan OTP akan dihapus setelah diproses."); return;
   }
   if (st?.state === "await_otp") {
     await hapus(chat, msgId);
