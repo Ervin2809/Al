@@ -85,7 +85,7 @@ async function handleMessage(m: any) {
   if (st?.state === "await_otp") {
     await hapus(chat, msgId);
     const token = text.replace(/\s/g, "");
-    if (!/^\d{6}$/.test(token)) { await say(chat, "Kirim kode OTP 6 digit dari email."); return; }
+    if (!/^\d{6}$/.test(token)) { await say(chat, "Kirim kode OTP 8 digit dari email."); return; }
     const anon = createClient(url, env("SUPABASE_ANON_KEY"), { auth: { persistSession: false } });
     const { data, error } = await anon.auth.verifyOtp({ email: st.email, token, type: "email" });
     if (error || !data.user) { await say(chat, "Kode salah atau kedaluwarsa. Mulai lagi lewat Login akun lama."); await db.from("telegram_states").delete().eq("telegram_user_id", tgId); return; }
