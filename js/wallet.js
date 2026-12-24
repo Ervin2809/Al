@@ -35,15 +35,27 @@
     metode = m.dataset.m;
     document.querySelectorAll(".w-met").forEach(x => { x.classList.toggle("on", x === m); x.querySelector("em").textContent = x === m ? "DIPILIH" : ""; });
   });
-  $("bn-cek").onclick = () => {
+  $("bn-cek").onclick = async () => {
     const txid = $("bn-txid").value.trim();
-    if (!/^[A-Za-z0-9_-]{8,80}$/.test(txid)) { $("bn-err").textContent = "ID transaksi belum benar. Salin ulang dari riwayat Binance."; return; }
-    if (!WA) { $("bn-err").textContent = "Kontak admin belum tersedia."; return; }
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo AL-STORE, cek pembayaran Binance saya. Nominal: ${usd(bnNominal)}. Username: ${userNow()}. ID TRX: ${$("bn-trx").textContent}. ID transaksi Binance: ${txid}`), "_blank", "noopener");
-    trxAkhir = ["Isi saldo via Binance", bnNominal];
-    $("q-id").textContent = $("bn-trx").textContent;
-    $("binance").close();
-    dialog("Terkirim", "Admin akan mengecek pembayaranmu.");
+    const err = $("bn-err"), btn = $("bn-cek");
+    err.textContent = "";
+    if (!userNow()) { err.textContent = "Masuk dulu untuk verifikasi pembayaran."; return; }
+    if (!/^[A-Za-z0-9_-]{8,100}$/.test(txid)) { err.textContent = "ID transaksi belum benar. Salin ulang dari riwayat Binance."; return; }
+    btn.disabled = true; btn.textContent = "Memeriksa Binance...";
+    try {
+      const result = await DB.verifikasiBinance({ txid, usd: bnNominal });
+      SESI = await DB.sesi(); sesi();
+      if ($("w-saldo")) $("w-saldo").textContent = rp(SESI?.saldo || 0);
+      if ($("saldo-bayar")) $("saldo-bayar").textContent = rp(SESI?.saldo || 0);
+      $("binance").close();
+      dialog("Pembayaran berhasil", "Transaksi Binance Pay terverifikasi. Saldo " + rp(result.rupiah) + " sudah ditambahkan.");
+      addEventListener("isi-saldo", riwayatIsi, { once: true });
+      riwayatIsi();
+    } catch (e) {
+      err.textContent = e.message || "Verifikasi gagal. Pastikan TXID dan nominal benar.";
+    } finally {
+      btn.disabled = false; btn.textContent = "Verifikasi pembayaran";
+    }
   };
   $("bn-salin").onclick = () => salin($("bn-salin"), "bn-id");
   $("bn-salin-trx").onclick = () => salin($("bn-salin-trx"), "bn-trx");
@@ -73,7 +85,8 @@
       new Promise(r => setTimeout(r, 700)).then(() => bukaQris("Isi saldo", { nominal: n })).catch(e => dialog("Gagal", e.message)).finally(() => { tombol.disabled = false; tombol.classList.remove("memuat"); });
       return;
     }
-    if (metode === "Binance" && !(BINANCE_ID && WA)) { dialog("Belum tersedia", "Isi saldo lewat Binance belum tersedia. Silakan pakai QRIS."); return; }
+    if (metode === "Binance" && !BINANCE_ID) { dialog("Belum tersedia", "ID Binance Pay belum dikonfigurasi."); return; }
+    if (metode === "Binance" && !userNow()) { dialog("Masuk dulu", "Masuk ke akunmu untuk isi saldo lewat Binance."); return; }
     if (metode === "Binance") {
       const trx = idTrx();
       bnNominal = n;
@@ -83,7 +96,7 @@
       $("bn-trx").textContent = trx;
       $("bn-salin").hidden = !BINANCE_ID;
       ["bn-salin", "bn-salin-trx"].forEach(i => { $(i).textContent = "Salin"; $(i).classList.remove("ok"); });
-      $("bn-wa").style.display = WA && BINANCE_ID ? "" : "none";
+      $("bn-wa").style.display = "none";
       if (WA) $("bn-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo AL-STORE, saya sudah isi saldo ${usd(n)} via Binance. Username: ${userNow()}. ID TRX: ${trx}. Ini buktinya:`);
       $("binance").showModal();
       return;
