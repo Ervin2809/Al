@@ -29,7 +29,39 @@
   }
   $("w-in").oninput = hitung;
   $("w-pre").onclick = e => { const b = e.target.closest("[data-n]"); if (b) { $("w-in").value = b.dataset.n; hitung(); } };
-  let metode = "QRIS", bnNominal = 0;
+  let metode = "QRIS", bnNominal = 0, bnJam = null;
+  function bukaBinance(r){
+    const batas = Date.parse(r.expires_at);
+    bnNominal = Number(r.usd);
+    $("bn-txid").value = $("bn-err").textContent = "";
+    $("bn-total").textContent = usd(bnNominal);
+    $("bn-id").textContent = BINANCE_ID || "Belum diisi";
+    $("bn-trx").textContent = r.id;
+    $("bn-salin").hidden = !BINANCE_ID;
+    ["bn-salin", "bn-salin-trx"].forEach(i => { $(i).textContent = "Salin"; $(i).classList.remove("ok"); });
+    $("bn-wa").style.display = WA ? "" : "none";
+    if (WA) $("bn-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo AL-STORE, saya sudah isi saldo ${usd(bnNominal)} via Binance. Username: ${userNow()}. ID TRX: ${r.id}. Ini buktinya:`);
+    const detik = () => {
+      const sisa = Math.max(0, Math.ceil((batas - Date.now()) / 1000));
+      $("bn-waktu").textContent = String(Math.floor(sisa / 60)).padStart(2, "0") + ":" + String(sisa % 60).padStart(2, "0");
+      $("bn-qr").hidden = !sisa;
+      $("bn-habis").hidden = $("bn-ulang").hidden = !!sisa;
+      if (!sisa) clearInterval(bnJam);
+    };
+    clearInterval(bnJam); bnJam = setInterval(detik, 1000); detik();
+    if (!$("binance").open) $("binance").showModal();
+  }
+  async function buatBinance(n){
+    const tombol = $("w-go"); tombol.disabled = true;
+    try { bukaBinance(await DB.buatIsiBinance(n)); riwayatIsi(); }
+    catch (e) { $("binance").close(); dialog("Gagal", e.message); }
+    finally { tombol.disabled = false; }
+  }
+  $("bn-ulang").onclick = () => buatBinance(bnNominal);
+  $("binance").addEventListener("close", () => clearInterval(bnJam));
+  $("w-riwayat").addEventListener("click", e => {
+    const b = e.target.closest("[data-bn]"); if (b) bukaBinance({ id: b.dataset.bn, usd: b.dataset.usd, expires_at: b.dataset.exp });
+  });
   document.querySelectorAll(".w-met").forEach(m => m.onclick = () => {
     if (metode !== m.dataset.m) pakaiAturan(m.dataset.m);
     metode = m.dataset.m;
@@ -68,8 +100,11 @@
     try {
       const d = await DB.riwayatIsiSaldo();
       if (!d.length) { el.innerHTML = '<div class="r-empty"><b>Belum ada riwayat</b>Isi saldo pertamamu akan muncul di sini.</div>'; return; }
-      el.innerHTML = d.map(x => { const [t, w] = STATUS_ISI[x.status] || [x.status, "#8e6da8"];
-        return `<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #492366;font-size:13px"><div><b>${rp(x.nominal)}</b><div style="font-size:11px;color:#8e6da8">${esc(tanggal(x.created_at))} &middot; ${esc(x.id)}</div></div><span style="color:${w};font-weight:600;text-align:right">${esc(t)}</span></div>`; }).join("");
+      el.innerHTML = d.map(x => {
+        const bn = x.metode === "BINANCE", habis = x.status === "menunggu" && x.expires_at && Date.parse(x.expires_at) < Date.now();
+        const [t, w] = habis ? ["Kedaluwarsa", "#ff8a8a"] : STATUS_ISI[x.status] || [x.status, "#8e6da8"];
+        const lanjut = bn && x.status === "menunggu" && !habis ? `<button type="button" class="btn p" data-bn="${esc(x.id)}" data-usd="${esc(x.usd)}" data-exp="${esc(x.expires_at)}" style="margin-top:6px;padding:6px 14px;font-size:12px">Buka</button>` : "";
+        return `<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #492366;font-size:13px"><div><b>${rp(x.nominal)}</b><div style="font-size:11px;color:#8e6da8">${bn ? "Binance " + usd(Number(x.usd)) : "QRIS"} &middot; ${esc(tanggal(x.created_at))} &middot; ${esc(x.id)}</div></div><div style="color:${w};font-weight:600;text-align:right">${esc(t)}<br>${lanjut}</div></div>`; }).join("");
     } catch (e) { console.error(e); }
   }
   addEventListener("hashchange", riwayatIsi);
@@ -87,20 +122,7 @@
     }
     if (metode === "Binance" && !BINANCE_ID) { dialog("Belum tersedia", "ID Binance Pay belum dikonfigurasi."); return; }
     if (metode === "Binance" && !userNow()) { dialog("Masuk dulu", "Masuk ke akunmu untuk isi saldo lewat Binance."); return; }
-    if (metode === "Binance") {
-      const trx = idTrx();
-      bnNominal = n;
-      $("bn-txid").value = $("bn-err").textContent = "";
-      $("bn-total").textContent = usd(n);
-      $("bn-id").textContent = BINANCE_ID || "Belum diisi";
-      $("bn-trx").textContent = trx;
-      $("bn-salin").hidden = !BINANCE_ID;
-      ["bn-salin", "bn-salin-trx"].forEach(i => { $(i).textContent = "Salin"; $(i).classList.remove("ok"); });
-      $("bn-wa").style.display = "none";
-      if (WA) $("bn-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(`Halo AL-STORE, saya sudah isi saldo ${usd(n)} via Binance. Username: ${userNow()}. ID TRX: ${trx}. Ini buktinya:`);
-      $("binance").showModal();
-      return;
-    }
+    if (metode === "Binance") { buatBinance(n); return; }
     dialog("Belum tersedia", "Metode ini belum tersedia untuk isi saldo.");
   };
   async function muatRiwayatTransfer(){

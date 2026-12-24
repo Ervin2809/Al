@@ -85,6 +85,7 @@ window.DB = {
   buatPesanan: ({ produk, paket, jumlah, promo, cara }) => fn("buat", { produk, paket, jumlah, promo, cara }),
   cekPesanan: (id, token) => fn("cek", { id, token }),
   buatIsiSaldo: nominal => fn("isi", { nominal }),
+  buatIsiBinance: usd => rpc("buat_isi_binance", { p_usd: usd, p_app: APP }),
   verifikasiBinance: ({ txid, usd }) => fn("binance-verify", { txid, usd }),
   transferirSaldo: ({ recipient_public_id, amount, target_app }) => rpc("transfer_wallet_by_public_id", { p_recipient_public_id: recipient_public_id, p_amount: amount, p_source_app: APP, p_target_app: target_app }),
   riwayatTransfer: async () => {
@@ -95,7 +96,7 @@ window.DB = {
   riwayatIsiSaldo: async () => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
     if (!id) return [];
-    return cek(await klien().from("topups").select("id,nominal,status,created_at,expires_at,token,qris_image,bayar_total").eq("app", APP).eq("user_id", id).order("created_at", { ascending: false }).limit(20));
+    return cek(await klien().from("topups").select("id,nominal,status,created_at,expires_at,token,qris_image,bayar_total,metode,usd").eq("app", APP).eq("user_id", id).order("created_at", { ascending: false }).limit(20));
   },
   // --- halaman member ---
   kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))

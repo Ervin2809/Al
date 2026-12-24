@@ -36,7 +36,7 @@
     try {
       const [isi, psn, tf] = await Promise.all([DB.riwayatIsiSaldo(), DB.riwayatPesananSaya(), DB.riwayatTransfer()]);
       const baris = [
-        ...isi.map(x => ({ t: x.created_at, judul: "Isi saldo", id: x.id, status: stat(x), nominal: Number(x.nominal) || 0, plus: true, info: "QRIS", qris: tombolQris(x, "Isi saldo") })),
+        ...isi.map(x => ({ t: x.created_at, judul: "Isi saldo", id: x.id, status: stat(x), nominal: Number(x.nominal) || 0, plus: true, info: x.metode === "BINANCE" ? "BINANCE " + Number(x.usd).toFixed(2) + " USDT" : "QRIS", qris: tombolQris(x, "Isi saldo") })),
         ...psn.filter(x => ["dibayar","lunas","diproses","gagal","menunggu"].includes(x.status)).map(x => ({ t: x.paid_at || x.created_at, judul: "Bayar " + (x.produk || "pesanan"), id: x.id, status: stat(x), nominal: Number(x.total) || 0, plus: false, info: String(x.cara || "").toUpperCase(), qris: tombolQris(x, (x.produk || "Produk") + (x.paket ? " - " + x.paket : "")) })),
         ...tf.map(x => ({ t: x.created_at, judul: x.is_sender ? "Transfer keluar" : "Transfer masuk", id: x.id, status: "lunas", nominal: Number(x.amount) || 0, plus: !x.is_sender, info: x.is_sender ? "Ke " + x.target_app : "Dari " + x.source_app, qris: "" }))
       ].sort((a, b) => new Date(b.t) - new Date(a.t));

@@ -61,6 +61,7 @@ body:has(#detail:not([hidden])) .wa,body:has(#detail:not([hidden])) footer{displ
 .salin.ok::before{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E")}
 .salin[hidden]{display:none}.q-info.tunggu b{font-size:12px;font-weight:500;color:#ffc857;text-align:right}
 #bn-tutup{display:block;padding:7px 14px;font-size:12px}#bn-total{display:block;font-size:30px;margin:10px 0 14px}#bn-wa{display:block;padding:14px;border-radius:13px}
+#bn-waktu{font-variant-numeric:tabular-nums;font-size:18px}#bn-kotak{margin-bottom:8px}#bn-qr{display:block;width:100%;max-width:300px;height:auto}#bn-qr[hidden],#bn-ulang[hidden]{display:none}#bn-habis{color:#b00020;font-weight:700;font-size:14px}#bn-ulang{width:100%;margin-bottom:8px;padding:14px;border-radius:13px}
 #binance label{display:block;text-align:left;font-size:12px;color:var(--mute);margin-bottom:6px}
 #bn-txid{width:100%;padding:13px 16px;border-radius:13px;border:1px solid #3a1d50;background:#2a123d;color:var(--text);font:inherit;font-size:16px}
 #bn-err{color:#ff8a8a;font-size:12px;margin:6px 0;min-height:16px}#bn-cek{width:100%;padding:14px;border-radius:13px;margin-bottom:8px}
