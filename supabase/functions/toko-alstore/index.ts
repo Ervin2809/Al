@@ -3,6 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
+const serviceKey = env("SUPABASE_SERVICE_ROLE_KEY");
 const APP = "ALSTORE";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 const CORS = {
@@ -192,9 +193,82 @@ async function periksaIsi(t: any) {
   else if (s.status === "EXPIRED" || s.status === "FAILED") await db.from("topups").update({ status: "batal" }).eq("id", t.id).eq("status", "menunggu");
 }
 
+
+/* ---------- Binance Pay TXID verification ---------- */
+async function verifikasiBinance(req: Request) {
+  const uid = await uidDariToken(req);
+  if (!uid) throw new Gagal(401, "Masuk dulu untuk verifikasi pembayaran.");
+  const b = await req.json().catch(() => ({}));
+  const txid = String(b.txid ?? "").trim();
+  const usd = Math.round(Number(b.usd) * 100) / 100;
+  if (!/^[A-Za-z0-9_-]{8,100}$/.test(txid) || !Number.isFinite(usd) || usd < 0.10 || usd > 300) {
+    throw new Gagal(400, "TXID atau nominal tidak valid.");
+  }
+  const apiKey = env("BINANCE_API_KEY") || env("BINANCE_PAY_API_KEY") || env("BINANCE_KEY");
+  const apiSecret = env("BINANCE_API_SECRET") || env("BINANCE_PAY_API_SECRET") || env("BINANCE_SECRET") || env("BINANCE_SECRET_KEY");
+  if (!apiKey || !apiSecret) throw new Gagal(503, "Kunci API Binance belum terbaca di server. Periksa nama secret BINANCE_API_KEY dan BINANCE_API_SECRET.");
+  const now = Date.now();
+  const params = new URLSearchParams({
+    startTime: String(now - 90 * 24 * 60 * 60 * 1000),
+    endTime: String(now + 5000),
+    limit: "100",
+    recvWindow: "10000",
+    timestamp: String(now),
+  });
+  const signature = await hmacHex(apiSecret, params.toString());
+  const response = await panggil("https://api.binance.com/sapi/v1/pay/transactions?" + params.toString() + "&signature=" + signature, {
+    method: "GET", headers: { "X-MBX-APIKEY": apiKey, Accept: "application/json" }, ms: 25000,
+  });
+  const history = await response.json().catch(() => ({}));
+  if (!response.ok || history?.success === false || (history?.code && history.code !== "000000")) {
+    console.error("Binance Pay history error", response.status, history?.code, history?.msg ?? history?.message);
+    throw new Gagal(502, "Binance gagal memeriksa riwayat transaksi. Coba lagi nanti.");
+  }
+  const items = Array.isArray(history?.data) ? history.data : [];
+  const tx = items.find((x: any) => String(x?.transactionId ?? "") === txid);
+  if (!tx) throw new Gagal(404, "TXID tidak ditemukan di riwayat Binance Pay akun penerima.");
+  const penerima = String(tx?.receiverInfo?.accountId ?? tx?.receiverInfo?.binanceId ?? "");
+  if (penerima !== "1255812874") throw new Gagal(400, "Transaksi ini bukan pembayaran ke Binance Pay ID toko.");
+  const jumlah = Number(tx?.amount);
+  const mataUang = String(tx?.currency ?? "").toUpperCase();
+  const waktu = Number(tx?.transactionTime ?? 0);
+  if (!["C2C", "PAY"].includes(String(tx?.orderType ?? "").toUpperCase()) ||
+      !(jumlah > 0) || mataUang !== "USDT" || !Number.isFinite(waktu) ||
+      waktu < now - 90 * 24 * 60 * 60 * 1000 || waktu > now + 5 * 60 * 1000) {
+    throw new Gagal(400, "Transaksi bukan transfer USDT Binance Pay yang valid.");
+  }
+  if (Math.round(jumlah * 100) !== Math.round(usd * 100)) {
+    throw new Gagal(400, "Nominal USDT yang diterima tidak cocok dengan nominal isi saldo.");
+  }
+  const rupiah = Math.round(usd * 16000);
+  const { data: claimed, error: claimError } = await db.rpc("klaim_binance_app", {
+    p_txid: txid, p_user: uid, p_usd: usd, p_rupiah: rupiah, p_app: APP,
+  });
+  if (claimError) {
+    console.error("klaim Binance", claimError.message);
+    throw new Gagal(500, "Gagal mengamankan transaksi. Hubungi admin jika saldo belum masuk.");
+  }
+  if (!claimed) throw new Gagal(409, "TXID ini sudah pernah digunakan atau sedang diproses.");
+  const { data: credited, error: settleError } = await db.rpc("selesaikan_binance", { p_txid: txid });
+  if (settleError || Number(credited) !== rupiah) {
+    console.error("selesaikan Binance", settleError?.message ?? "nominal kredit tidak cocok");
+    await db.from("binance_trx").update({ status: "gagal", catatan: "Gagal mengkredit saldo; perlu pemeriksaan admin." }).eq("txid", txid).eq("status", "diproses");
+    throw new Gagal(500, "Pembayaran terverifikasi, tetapi saldo belum berhasil dikreditkan. Hubungi admin dengan TXID ini.");
+  }
+  return out({ ok: true, usd, rupiah, app: APP, message: "Pembayaran terverifikasi dan saldo berhasil ditambahkan." });
+}
+
 /* ---------- rute ---------- */
 const acak = () => Array.from(crypto.getRandomValues(new Uint8Array(6))).map((b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
 const idBaru = (awal = "AL") => awal + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + acak();
+
+// ID perangkat: pakai "device" dari web kalau dikirim, kalau tidak turunan dari IP + browser.
+async function idPerangkat(req: Request, b: any) {
+  const dari = String(b.device ?? "").slice(0, 100);
+  const mentah = dari || ((req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() + "|" + (req.headers.get("user-agent") ?? ""));
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(mentah)));
+  return [...h].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
 
 async function buat(req: Request) {
   const b = await req.json().catch(() => ({}));
@@ -203,14 +277,24 @@ async function buat(req: Request) {
   const cara = String(b.cara ?? "QRIS") === "Saldo" ? "Saldo" : "QRIS";
   if (!produk || !paket || !Number.isInteger(jumlah) || jumlah < 1 || jumlah > 10) throw new Gagal(400, "Data pesanan tidak valid.");
 
-  const uid = await uidDariToken(req);
+  let uid = await uidDariToken(req);
+  // Checkout Telegram hanya boleh dipanggil oleh Edge Function bot dengan service-role key.
+  if (req.headers.get("x-internal-key") === serviceKey) {
+    const tgId = Number(b.telegram_user_id), chatId = Number(b.chat_id);
+    if (!Number.isSafeInteger(tgId) || !Number.isSafeInteger(chatId)) throw new Gagal(401, "Akun Telegram tidak valid.");
+    const { data: link, error: linkError } = await db.from("telegram_links")
+      .select("user_id,chat_id").eq("telegram_user_id", tgId).maybeSingle();
+    if (linkError || !link || String(link.chat_id) !== String(chatId)) throw new Gagal(403, "Hubungkan akun Telegram terlebih dahulu.");
+    uid = String(link.user_id);
+  }
+  const device = await idPerangkat(req, b);
   if (cara === "Saldo" && !uid) throw new Gagal(401, "Masuk dulu untuk bayar pakai saldo.");
 
   const { count } = await db.from("orders").select("id", { count: "exact", head: true })
     .eq("app", APP).eq("status", "menunggu").gt("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
   if ((count ?? 0) > 60) throw new Gagal(429, "Server sedang ramai, coba lagi sebentar.");
 
-  const { data: total, error } = await db.rpc("hitung_total", { p_produk: produk, p_paket: paket, p_jumlah: jumlah, p_promo: promo });
+  const { data: total, error } = await db.rpc("hitung_total", { p_produk: produk, p_paket: paket, p_jumlah: jumlah, p_promo: promo, p_uid: uid, p_device: device });
   if (error) throw new Gagal(400, error.message);
   if (!(Number(total) >= 1)) throw new Gagal(400, "Total tidak valid.");
 
@@ -224,7 +308,7 @@ async function buat(req: Request) {
 
   const id = idBaru(APP === "ALSTORE" ? "AL" : "AE");
   const { data: o, error: e2 } = await db.from("orders").insert({
-    id, app: APP, user_id: uid, produk, paket, jumlah, total: Number(total), promo: promo || null, cara, status: "menunggu", sku: pk.sku,
+    id, app: APP, user_id: uid, produk, paket, jumlah, total: Number(total), promo: promo || null, device, cara, status: "menunggu", sku: pk.sku,
   }).select("token").single();
   if (e2) throw new Gagal(500, "Pesanan gagal dicatat.");
 
@@ -279,6 +363,34 @@ async function isi(req: Request) {
     return out({ id, token: t.token, total: nominal, bayar_total: bayar, qris_image: p.qrisImage ?? null, expires_at: p.expiresAt ?? null });
   } catch (e) {
     console.error("mutasiku isi", (e as Error).message);
+    await db.from("topups").update({ status: "batal", catatan: "Gagal membuat QRIS" }).eq("id", id);
+    throw new Gagal(502, "QRIS belum bisa dibuat, coba lagi sebentar.");
+  }
+}
+
+// Endpoint internal khusus bot Telegram; service-role key wajib cocok.
+async function isiTelegram(req: Request) {
+
+  const b = await req.json().catch(() => ({}));
+  const tgId = Number(b.telegram_user_id), chatId = Number(b.chat_id), nominal = Number(b.nominal);
+  if (!Number.isSafeInteger(tgId) || !Number.isSafeInteger(chatId)) throw new Gagal(401, "Akun Telegram tidak valid.");
+  const { data: link } = await db.from("telegram_links").select("user_id,chat_id").eq("telegram_user_id", tgId).maybeSingle();
+  if (!link || String(link.chat_id) !== String(chatId)) throw new Gagal(403, "Hubungkan akun Telegram terlebih dahulu.");
+  const uid = String(link.user_id ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(uid)) throw new Gagal(400, "Akun Telegram tidak valid.");
+  if (!Number.isInteger(nominal) || nominal < 1000 || nominal > 5000000) throw new Gagal(400, "Nominal isi saldo harus Rp1.000 sampai Rp5.000.000.");
+  const { count } = await db.from("topups").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("app", APP).eq("status", "menunggu").gt("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
+  if ((count ?? 0) >= 5) throw new Gagal(429, "Masih ada isi saldo yang menunggu pembayaran. Tunggu beberapa menit lalu coba lagi.");
+  const id = idBaru(APP === "ALSTORE" ? "AL" : "AE");
+  const { data: t, error } = await db.from("topups").insert({ id, app: APP, user_id: uid, nominal, status: "menunggu" }).select("token").single();
+  if (error || !t) throw new Gagal(500, "Isi saldo gagal dicatat.");
+  try {
+    const p = await buatQris(nominal, id, `Isi saldo ${APP === "ALSTORE" ? "AL-STORE" : "ALXITTER"} via Telegram`);
+    const bayar = Number(p.totalAmount ?? nominal + Number(p.uniqueCode ?? 0));
+    await db.from("topups").update({ mutasiku_id: p.id, qris_image: p.qrisImage ?? null, bayar_total: bayar, expires_at: p.expiresAt ?? null }).eq("id", id);
+    return out({ id, token: t.token, total: nominal, bayar_total: bayar, qris_image: p.qrisImage ?? null, expires_at: p.expiresAt ?? null });
+  } catch (e) {
+    console.error("mutasiku isi Telegram", (e as Error).message);
     await db.from("topups").update({ status: "batal", catatan: "Gagal membuat QRIS" }).eq("id", id);
     throw new Gagal(502, "QRIS belum bisa dibuat, coba lagi sebentar.");
   }
@@ -372,7 +484,9 @@ Deno.serve(async (req) => {
   const rute = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop();
   try {
     if (rute === "buat") return await buat(req);
+    if (rute === "binance-verify") return await verifikasiBinance(req);
     if (rute === "isi") return await isi(req);
+    if (rute === "isi-telegram") return await isiTelegram(req);
     if (rute === "cek") return await cek(req);
     if (rute === "webhook") return await webhook(req);
     if (rute === "sinkron") return await sinkron(req);
@@ -383,3 +497,5 @@ Deno.serve(async (req) => {
     return out({ error: "Terjadi gangguan, coba lagi sebentar." }, 500);
   }
 });
+
+
