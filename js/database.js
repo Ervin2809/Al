@@ -69,7 +69,7 @@ window.DB = {
       throw new Error("Nama profil sudah dipakai.");
     }
     const nomor = String(hp || "").replace(/[\s()-]/g, "");
-    if (nomor && !/^\\+?[0-9]{8,15}$/.test(nomor)) throw new Error("Nomor WhatsApp tidak valid. Gunakan kode negara, contoh +628123456789.");
+    if (nomor && !/^\+?[0-9]{8,15}$/.test(nomor)) throw new Error("Nomor WhatsApp tidak valid. Gunakan kode negara, contoh +628123456789.");
     cek(await klien().from("profiles").update({ username, hp: nomor || null, promosi_whatsapp: !!promosi_whatsapp }).eq("id", id).select("id").single());
   },
   kontakPromosi: async () => cek(await klien().from("profiles").select("username,hp").eq("promosi_whatsapp", true).not("hp", "is", null).order("username")),
