@@ -2,19 +2,20 @@
   const $ = id => document.getElementById(id);
   const bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
   const rp = n => "Rp" + (+n || 0).toLocaleString("id-ID");
-  const negaraTel = $("p-negara"), nomorTel = $("p-hp");
+  const negaraTel = $("p-negara"), kodeTel = $("p-kode-negara"), nomorTel = $("p-hp");
   function isiNomor(full){
     const digits=String(full||"").replace(/[^0-9]/g,"");
     const opts=[...negaraTel.options].sort((a,b)=>b.value.length-a.value.length);
     const match=opts.find(o=>digits.startsWith(o.value.slice(1)));
-    if(match){negaraTel.value=match.value;nomorTel.value=digits.slice(match.value.length-1);}
-    else{negaraTel.value="+62";nomorTel.value=digits.replace(/^0/,"");}
+    if(match){negaraTel.value=match.value;kodeTel.value=match.value;nomorTel.value=digits.slice(match.value.length-1);}
+    else{negaraTel.value="+62";kodeTel.value="+62";nomorTel.value=digits.replace(/^0/,"");}
   }
   function nomorE164(){
-    const code=negaraTel.value.replace(/[^0-9]/g,"");
+    const code=kodeTel.value.replace(/[^0-9]/g,"");
     const local=nomorTel.value.replace(/[^0-9]/g,"").replace(/^0+/,"");
     return local ? "+"+code+local : "";
   }
+  negaraTel.addEventListener("change",()=>{kodeTel.value=negaraTel.value;});
   function isi(){
     const u = userNow(); if (!u) return;
     $("p-kontak-admin").hidden = !isAdmin();
