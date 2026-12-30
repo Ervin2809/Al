@@ -96,3 +96,10 @@ body[data-product-bg]::before{background:none!important}
 #global-user-background{position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center}
 /* lapisan gelap tipis supaya teks tetap terbaca di atas video */
 body[data-product-bg="video"]::after{content:""!important;position:fixed!important;inset:0;z-index:-1!important;pointer-events:none;background:rgba(8,10,20,.45)!important}
+
+/* Background picker cleanup */
+.bg-video-text{display:block;width:100%;text-align:left;padding:12px 4px;border:0;border-bottom:1px solid var(--line,#51405e);border-radius:0;background:transparent;color:inherit;font-size:15px}
+.bg-video-text.active{color:#8b5cf6;font-weight:700}
+#bg-hapus{margin:14px 10px 0 0;padding:11px 18px;border:1px solid #7c3aed;border-radius:12px;color:inherit}
+#product-sound-toggle[hidden]{display:none!important}
+#product-sound-toggle:not([hidden]){display:grid!important}
