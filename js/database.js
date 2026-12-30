@@ -102,6 +102,23 @@ window.DB = {
     if (lama.length) await gudang.remove(lama);
   },
   kontakPromosi: async () => cek(await klien().from("profiles").select("username,hp").eq("promosi_whatsapp", true).not("hp", "is", null).order("username")),
+  // --- Authenticator TOTP / MFA (berlaku untuk akun Supabase yang sama di kedua website) ---
+  mfaStatus: async () => {
+    const d = cek(await klien().auth.mfa.listFactors());
+    return (d.totp || []).filter(x => x.factor_type === "totp");
+  },
+  mfaMulai: async (nama) => cek(await klien().auth.mfa.enroll({ factorType: "totp", friendlyName: nama || "Authenticator AL Store" })),
+  mfaChallenge: async (factorId) => cek(await klien().auth.mfa.challenge({ factorId })),
+  mfaVerifikasi: async ({ factorId, challengeId, code }) => cek(await klien().auth.mfa.verify({ factorId, challengeId, code: String(code).replace(/\\s/g, "") })),
+  mfaLoginCheck: async () => {
+    const assurance = cek(await klien().auth.mfa.getAuthenticatorAssuranceLevel());
+    if (assurance.currentLevel === "aal2" || assurance.nextLevel !== "aal2") return null;
+    const factors = await DB.mfaStatus();
+    const verified = factors.find(x => x.status === "verified");
+    if (!verified) throw new Error("Akun memiliki MFA yang belum siap. Hubungi admin untuk memulihkan akses.");
+    return { factorId: verified.id, friendlyName: verified.friendly_name };
+  },
+  mfaHapus: async (factorId) => cek(await klien().auth.mfa.unenroll({ factorId })),
   // --- produk & pesanan ---
   produk: async () => {
     if (!sb) klien();
