@@ -7,6 +7,7 @@ function tampilkanMaintenance(pesan, nama) {
   main.innerHTML = '<div class="gear" aria-hidden="true">🛠️</div><h1>Website Sedang Maintenance</h1><p class="maintenance-message"></p><small>' + nama + '</small>';
   main.querySelector(".maintenance-message").textContent = pesan || "Website sedang dalam perbaikan. Silakan kembali beberapa saat lagi.";
   document.title = "Maintenance | " + nama;
+  document.body.style.visibility = "visible";
   document.body.replaceChildren(style, main);
 }
 
@@ -18,6 +19,7 @@ addEventListener("DOMContentLoaded", async () => {
       tampilkanMaintenance(maintenance.message, "AL-STORE");
       return;
     }
+    document.body.style.visibility = "visible";
     // Dimuat bersamaan supaya halaman siap lebih cepat.
     const [produk, hargaAwal] = await Promise.all([DB.produk(), DB.hargaMember()]);
     SESI = sesiAwal;
@@ -28,7 +30,7 @@ addEventListener("DOMContentLoaded", async () => {
     // Render ulang setelah data Supabase selesai dimuat.
     tampilPopuler();
     katalog();
-  } catch (e) { dialog("Gagal memuat data", e.message); }
+  } catch (e) { document.body.style.visibility = "visible"; dialog("Gagal memuat data", e.message); }
   selesaikanRuteProduk();
   SIAP = true; sesi(); dispatchEvent(new Event("hashchange"));
   lanjutTrx();
