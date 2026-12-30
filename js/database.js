@@ -153,6 +153,12 @@ window.DB = {
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
   tukarKode: kode => rpc("tukar_kode", { p_kode: kode, p_app: APP }),
   leaderboard: periode => rpc("leaderboard", { p_periode: periode }),
+  leaderboardBackgrounds: async usernames => {
+    const names = [...new Set((usernames || []).filter(Boolean))];
+    if (!names.length) return {};
+    const rows = cek(await klien().from("profiles").select("username,latar_url").in("username", names));
+    return Object.fromEntries(rows.map(x => [x.username, x.latar_url || ""]));
+  },
   hadiah: async () => cek(await klien().from("prizes").select("*")).reduce((o, x) => { (o[x.periode] = o[x.periode] || {})[x.juara] = x.hadiah; return o; }, {}),
   // --- preferensi latar belakang pribadi per akun ---
   latarBelakangSaya: async () => {
