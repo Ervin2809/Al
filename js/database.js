@@ -109,7 +109,7 @@ window.DB = {
   },
   mfaMulai: async (nama) => cek(await klien().auth.mfa.enroll({ factorType: "totp", friendlyName: nama || "Authenticator AL Store" })),
   mfaChallenge: async (factorId) => cek(await klien().auth.mfa.challenge({ factorId })),
-  mfaVerifikasi: async ({ factorId, challengeId, code }) => cek(await klien().auth.mfa.verify({ factorId, challengeId, code: String(code).replace(/\\s/g, "") })),
+  mfaVerifikasi: async ({ factorId, challengeId, code }) => cek(await klien().auth.mfa.verify({ factorId, challengeId, code: String(code).replace(/\s/g, "") })),
   mfaLoginCheck: async () => {
     const assurance = cek(await klien().auth.mfa.getAuthenticatorAssuranceLevel());
     if (assurance.currentLevel === "aal2" || assurance.nextLevel !== "aal2") return null;
