@@ -119,7 +119,7 @@
     try {
       const d = await DB.mfaMulai("Authenticator " + (userNow() || "Akun"));
       mfaPending = { id: d.id };
-      $("mfa-qr").src = d.totp.qr_code; $("mfa-qr").hidden = false;
+      $("mfa-qr").src = d.totp.qr_code.startsWith("data:") ? d.totp.qr_code : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.totp.qr_code); $("mfa-qr").hidden = false;
       $("mfa-secret").textContent = d.totp.secret;
       $("mfa-setup-code").value = ""; $("mfa-setup-info").textContent = "Scan QR atau salin setup key, lalu masukkan kode 6 digit.";
       $("mfa-setup").showModal();
