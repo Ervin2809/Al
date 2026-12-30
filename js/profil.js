@@ -104,6 +104,17 @@
   let mfaPending = null;
   async function muatMFA(){
     const badge = $("p-mfa-badge"), list = $("p-mfa-factors"), tombol = $("p-mfa-enable");
+    // Halaman profil dapat dibuka sebelum login. Jangan panggil endpoint MFA
+    // tanpa sesi karena Supabase dapat membalas permission denied.
+    if (!userNow()) {
+      badge.textContent = "Login untuk melihat";
+      badge.classList.remove("on");
+      list.innerHTML = "";
+      tombol.hidden = true;
+      tombol.disabled = false;
+      return;
+    }
+    tombol.disabled = false;
     try {
       const factors = await DB.mfaStatus();
       const verified = factors.filter(x => x.status === "verified");
