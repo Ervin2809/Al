@@ -100,6 +100,68 @@
     ["info","sec","bhs"].forEach(t => $("tab-" + t).hidden = t !== n);
   }
   document.querySelectorAll("#profil [data-tab]").forEach(x => x.onclick = () => tab(x.dataset.tab));
+  // Pengelolaan Authenticator TOTP melalui Supabase Auth MFA.
+  let mfaPending = null;
+  async function muatMFA(){
+    const badge = $("p-mfa-badge"), list = $("p-mfa-factors"), tombol = $("p-mfa-enable");
+    try {
+      const factors = await DB.mfaStatus();
+      const verified = factors.filter(x => x.status === "verified");
+      badge.textContent = verified.length ? "Aktif" : "Tidak aktif";
+      badge.classList.toggle("on", verified.length > 0);
+      list.innerHTML = verified.map((x,i) => '<div class="p-mfa-factor"><span>Authenticator ' + (i+1) + ' · ' + esc(x.friendly_name || "TOTP") + '</span><button type="button" data-mfa-remove="' + esc(x.id) + '">Nonaktifkan</button></div>').join("");
+      tombol.hidden = verified.length > 0;
+      list.querySelectorAll("[data-mfa-remove]").forEach(b => b.onclick = () => nonaktifkanMFA(b.dataset.mfaRemove));
+    } catch(e) { badge.textContent = "Gagal memuat"; $("p-mfa-desc").textContent = e.message; tombol.disabled = true; }
+  }
+  $("p-mfa-enable").onclick = async () => {
+    const button = $("p-mfa-enable"); button.disabled = true;
+    try {
+      const d = await DB.mfaMulai("Authenticator " + (userNow() || "Akun"));
+      mfaPending = { id: d.id };
+      $("mfa-qr").src = d.totp.qr_code; $("mfa-qr").hidden = false;
+      $("mfa-secret").textContent = d.totp.secret;
+      $("mfa-setup-code").value = ""; $("mfa-setup-info").textContent = "Scan QR atau salin setup key, lalu masukkan kode 6 digit.";
+      $("mfa-setup").showModal();
+    } catch(e) { dialog("Gagal", e.message); }
+    finally { button.disabled = false; }
+  };
+  $("mfa-copy-secret").onclick = async () => {
+    try { await navigator.clipboard.writeText($("mfa-secret").textContent); $("mfa-setup-info").textContent = "Setup key disalin. Simpan dengan aman."; }
+    catch { $("mfa-setup-info").textContent = "Salin setup key secara manual."; }
+  };
+  $("mfa-setup-cancel").onclick = async () => {
+    if (mfaPending?.id) { try { await DB.mfaHapus(mfaPending.id); } catch {} }
+    mfaPending = null; $("mfa-setup").close(); $("mfa-qr").removeAttribute("src"); $("mfa-secret").textContent = "";
+  };
+  $("mfa-setup-verify").onclick = async () => {
+    const code = $("mfa-setup-code").value.trim();
+    if (!mfaPending?.id || !/^\\d{6}$/.test(code)) { $("mfa-setup-info").textContent = "Masukkan kode 6 digit dari aplikasi Authenticator."; return; }
+    const b = $("mfa-setup-verify"); b.disabled = true; $("mfa-setup-info").textContent = "Memverifikasi…";
+    try {
+      const ch = await DB.mfaChallenge(mfaPending.id);
+      await DB.mfaVerifikasi({ factorId: mfaPending.id, challengeId: ch.id, code });
+      mfaPending = null; $("mfa-setup").close(); $("mfa-secret").textContent = ""; $("mfa-qr").removeAttribute("src");
+      await muatMFA();
+      dialog("Authenticator aktif", "Verifikasi dua langkah aktif untuk akun ini di AL-STORE dan ALXITTER. Simpan authenticator di perangkat cadangan agar tidak kehilangan akses.");
+    } catch(e) { $("mfa-setup-info").textContent = e.message || "Kode salah atau kedaluwarsa."; }
+    finally { b.disabled = false; }
+  };
+  async function nonaktifkanMFA(factorId){
+    if (!confirm("Nonaktifkan Authenticator? Kamu perlu membuktikan akses ke aplikasi Authenticator.")) return;
+    const code = prompt("Masukkan kode 6 digit Authenticator untuk menonaktifkan:");
+    if (!/^\\d{6}$/.test(String(code || "").trim())) { dialog("Dibatalkan", "Kode 6 digit diperlukan."); return; }
+    try {
+      const ch = await DB.mfaChallenge(factorId);
+      await DB.mfaVerifikasi({ factorId, challengeId: ch.id, code: String(code).trim() });
+      await DB.mfaHapus(factorId);
+      await klien().auth.refreshSession();
+      await muatMFA();
+      dialog("Berhasil", "Authenticator sudah dinonaktifkan.");
+    } catch(e) { dialog("Gagal", e.message); }
+  }
+  if (curHash() === "#profil") muatMFA();
+  addEventListener("hashchange", () => { if (curHash() === "#profil") muatMFA(); });
   $("p-simpan").onclick = async () => {
     try {
       await DB.simpanProfil({ username: $("p-user").value.trim(), hp: nomorE164(), promosi_whatsapp: $("p-promosi").checked });
