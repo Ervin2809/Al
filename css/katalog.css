@@ -89,3 +89,33 @@ body:has(#katalog:not([hidden]))[data-product-bg="video"],
 body:has(#detail:not([hidden]))[data-product-bg="video"]{
   background:transparent!important;
 }
+
+
+/* Global user-selected background: visible on every route and while scrolling. */
+body{isolation:isolate!important;background:transparent!important}
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background-image:linear-gradient(rgba(8,10,20,.42),rgba(8,10,20,.56)),var(--product-bg-image,url('/product-background.png'));
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
+}
+body[data-product-bg="video"]::before{background:none!important}
+#product-bg-video{
+ display:none!important;
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100vh!important;
+ height:100dvh!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+}
+body[data-product-bg="video"] #product-bg-video{display:block!important}
+#product-sound-toggle{display:grid!important}
