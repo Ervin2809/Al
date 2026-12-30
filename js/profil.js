@@ -50,7 +50,7 @@
   }
   function gambar(u){
     for (const el of [$("p-av"), $("p-pra-foto")]) { el.textContent = SESI.foto ? "" : u.charAt(0).toUpperCase(); pasang(el, SESI.foto); }
-    pasang($("p-latar"), SESI.latar); $("p-latar").hidden = !SESI.latar; pasang($("p-pra-latar"), SESI.latar);
+    pasang($("p-head"), SESI.latar); pasang($("p-pra-latar"), SESI.latar);
     document.querySelector('[data-hapus=foto]').hidden = !SESI.foto;
     document.querySelector('[data-hapus=latar]').hidden = !SESI.latar;
   }
