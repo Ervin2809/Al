@@ -89,3 +89,10 @@ body:has(#katalog:not([hidden]))[data-product-bg="video"],
 body:has(#detail:not([hidden]))[data-product-bg="video"]{
   background:transparent!important;
 }
+
+/* Latar pilihan pengguna tampil di semua halaman; tanpa pilihan, tampilan asli web */
+body[data-product-bg]{background:transparent!important}
+body[data-product-bg]::before{background:none!important}
+#global-user-background{position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center}
+/* lapisan gelap tipis supaya teks tetap terbaca di atas video */
+body[data-product-bg="video"]::after{content:""!important;position:fixed!important;inset:0;z-index:-1!important;pointer-events:none;background:rgba(8,10,20,.45)!important}
