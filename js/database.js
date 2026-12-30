@@ -175,6 +175,14 @@ window.DB = {
     .map(x => ({ ...x, dipakai: x.profiles?.username || (x.waktu ? "akun terhapus" : ""), waktu: tanggal(x.waktu) })),
   buatTukar: async o => cek(await klien().from("redeem_codes").insert({ ...o, app: APP, sampai: o.sampai || null })),
   hapusTukar: async kode => cek(await klien().from("redeem_codes").delete().eq("app", APP).eq("kode", kode)),
+  daftarBroadcast: async () => cek(await klien().from("broadcasts").select("id,app,title,message,media_url,link_url,status,created_at,published_at").in("app", [APP, "ALL"]).eq("status", "published").order("created_at", { ascending: false }).limit(50)),
+  daftarBroadcastAdmin: async () => cek(await klien().from("broadcasts").select("id,app,title,message,media_url,link_url,status,created_at,published_at").order("created_at", { ascending: false }).limit(100)),
+  buatBroadcast: async ({ app, title, message, media_url, link_url }) => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    if (!id) throw new Error("Sesi admin tidak ditemukan. Silakan masuk ulang.");
+    return cek(await klien().from("broadcasts").insert({ app, title: title.trim(), message: message.trim(), media_url: media_url || null, link_url: link_url || null, status: "published", created_by: id, published_at: new Date().toISOString() }).select("id").single());
+  },
+  hapusBroadcast: async id => cek(await klien().from("broadcasts").delete().eq("id", id)),
   simpanHadiah: hadiah => rpc("simpan_hadiah", { p_hadiah: hadiah })
 };
 // Pemulihan password memakai OTP yang diverifikasi melalui verifyOtp({ type: "recovery" }).
