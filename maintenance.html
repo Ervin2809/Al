@@ -4,42 +4,84 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Sedang Maintenance</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:#f6f7ff;color:#1d2350;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;overflow-x:hidden}
-main{width:100%;max-width:620px;margin:auto;padding:32px 20px}
-svg{display:block;width:100%;height:auto;margin-bottom:24px}
-.label{display:inline-block;background:#fff1c7;color:#8a5a00;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:99px;margin-bottom:14px}
-h1{font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
-p{color:#5b628a;line-height:1.65;max-width:420px;margin:0 auto 26px}
-a{display:inline-block;padding:14px 30px;border-radius:14px;background:#5b5cf0;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 5px 0 #3b3cb8}
-a:active{transform:translateY(4px);box-shadow:0 1px 0 #3b3cb8}
-.garis{height:16px;background:repeating-linear-gradient(-45deg,#ffc43d 0 18px,#1d2350 18px 36px);background-size:50.9px 100%;animation:jalan 1.5s linear infinite}
-.putar{animation:putar 7s linear infinite;transform-origin:210px 130px}
-.kilau path{animation:kilau 1.6s ease-in-out infinite alternate}
-@keyframes putar{to{transform:rotate(360deg)}}@keyframes kilau{to{opacity:.2}}@keyframes jalan{to{background-position:50.9px 0}}
-#maintenance{display:flex;flex-direction:column;min-height:100vh;justify-content:center}
-#kotak{cursor:pointer;outline-offset:4px}
-dialog{margin:auto;width:min(340px,calc(100% - 32px));border:0;border-radius:18px;padding:24px;color:#1d2350;text-align:center;box-shadow:0 18px 60px #1d235055}
-dialog::backdrop{background:rgba(29,35,80,.6)}
-input,.tombol,.batal{width:100%;padding:13px;border-radius:12px;font:inherit;margin-top:10px}
-input{border:2px solid #dfe2fb}.tombol{border:0;background:#5b5cf0;color:#fff;font-weight:700;cursor:pointer}.batal{border:0;background:none;color:#5b628a;cursor:pointer}
-#login-error{min-height:20px;margin:8px 0 0;color:#c6284b;font-size:13px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:#f6f7ff;color:#1d2350;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;overflow-x:hidden}
+  main{width:100%;max-width:620px;margin:auto;padding:32px 20px}
+  svg{display:block;width:100%;height:auto;margin-bottom:24px}
+  .label{display:inline-block;background:#fff1c7;color:#8a5a00;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:99px;margin-bottom:14px}
+  h1{font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+  p{color:#5b628a;line-height:1.65;max-width:420px;margin:0 auto 26px}
+  a{display:inline-block;padding:14px 30px;border-radius:14px;background:#5b5cf0;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 5px 0 #3b3cb8}
+  a:active{transform:translateY(4px);box-shadow:0 1px 0 #3b3cb8}
+  .garis{height:16px;background:repeating-linear-gradient(-45deg,#ffc43d 0 18px,#1d2350 18px 36px);background-size:50.9px 100%;animation:jalan 1.5s linear infinite}
+  .putar{animation:putar 7s linear infinite}
+  .balik{animation:putar 4.5s linear infinite reverse}
+  .kunci{transform-origin:112px 150px;animation:kunci 1.2s ease-in-out infinite alternate}
+  .kuas{transform-origin:348px 93px;animation:kuas .9s ease-in-out infinite alternate}
+  .kilau path{animation:kilau 1.6s ease-in-out infinite alternate}
+  @keyframes putar{to{transform:rotate(360deg)}}
+  @keyframes kunci{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+  @keyframes kuas{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+  @keyframes kilau{to{opacity:.2}}
+  @keyframes jalan{to{background-position:50.9px 0}}
+  [hidden]{display:none!important}
+  #maintenance{display:flex;flex-direction:column;min-height:100vh;justify-content:center}
+  #kotak{cursor:pointer}
+  dialog{margin:auto;width:min(340px,calc(100% - 32px));border:0;border-radius:18px;padding:24px;color:#1d2350;text-align:center}
+  dialog::backdrop{background:rgba(29,35,80,.6)}
+  input,.tombol,.batal{width:100%;padding:13px;border-radius:12px;font:inherit;margin-top:10px}
+  input{border:2px solid #dfe2fb}
+  .tombol{border:0;background:#5b5cf0;color:#fff;font-weight:700;cursor:pointer}
+  .batal{border:0;background:none;color:#5b628a;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  #login-error{min-height:20px;margin:8px 0 0;color:#c6284b;font-size:13px}
 </style></head>
 <body><div id="maintenance"><div class="garis"></div><main>
-<svg viewBox="0 0 420 270" role="group" aria-label="Teknisi sedang memperbaiki website">
+<svg viewBox="0 0 420 270" role="group" aria-label="Dua teknisi sedang memperbaiki website">
 <circle cx="210" cy="135" r="128" fill="#e8e9ff"/>
-<rect x="92" y="34" width="236" height="170" rx="14" fill="#fff" stroke="#1d2350" stroke-width="3"/>
-<path d="M92 62V48a14 14 0 0 1 14-14h208a14 14 0 0 1 14 14v14z" fill="#5b5cf0" stroke="#1d2350" stroke-width="3"/>
+<!-- jendela website -->
+<rect x="92" y="34" width="236" height="170" rx="14" fill="#fff" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<path d="M92 62V48a14 14 0 0 1 14-14h208a14 14 0 0 1 14 14v14z" fill="#5b5cf0" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
 <g fill="#fff"><circle cx="108" cy="48" r="4"/><circle cx="122" cy="48" r="4"/><circle cx="136" cy="48" r="4"/></g>
 <g fill="#dfe2fb"><rect x="108" y="78" width="80" height="11" rx="5"/><rect x="108" y="98" width="58" height="8" rx="4"/><rect x="108" y="114" width="70" height="8" rx="4"/></g>
-<g class="putar"><path d="M210 130l16-10-4 18 18 3-16 9 8 17-17-8-12 14-1-19-18-5 17-8z" fill="#14b8c4" stroke="#1d2350" stroke-width="3"/></g>
+<g class="putar" style="transform-origin:248px 126px"><polygon points="284.8,126.0 293.7,131.2 292.2,138.8 282.0,140.2 277.8,147.6 281.9,157.1 276.2,162.3 267.1,157.4 259.4,161.0 257.2,171.1 249.4,172.0 245.0,162.7 236.6,161.0 228.9,167.9 222.1,164.0 224.0,153.9 218.2,147.6 208.0,148.7 204.7,141.6 212.2,134.5 211.2,126.0 202.3,120.8 203.8,113.2 214.0,111.8 218.2,104.4 214.1,94.9 219.8,89.7 228.9,94.6 236.6,91.0 238.8,80.9 246.6,80.0 251.0,89.3 259.4,91.0 267.1,84.1 273.9,88.0 272.0,98.1 277.8,104.4 288.0,103.3 291.3,110.4 283.8,117.5" fill="#14b8c4" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/><circle cx="248" cy="126" r="13.799999999999999" fill="#fff" stroke="#1d2350" stroke-width="3"/><path d="M248 97.48v9.200000000000001" stroke="#1d2350" stroke-width="4" stroke-linecap="round"/></g>
+<g class="balik" style="transform-origin:292px 164px"><polygon points="313.6,164.0 318.7,167.8 317.3,173.3 311.0,174.3 307.3,179.3 308.2,185.6 303.3,188.5 298.2,184.7 292.0,185.6 288.2,190.7 282.7,189.3 281.7,183.0 276.7,179.3 270.4,180.2 267.5,175.3 271.3,170.2 270.4,164.0 265.3,160.2 266.7,154.7 273.0,153.7 276.7,148.7 275.8,142.4 280.7,139.5 285.8,143.3 292.0,142.4 295.8,137.3 301.3,138.7 302.3,145.0 307.3,148.7 313.6,147.8 316.5,152.7 312.7,157.8" fill="#ff7a59" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/><circle cx="292" cy="164" r="8.1" fill="#fff" stroke="#1d2350" stroke-width="3"/><path d="M292 147.26v5.4" stroke="#1d2350" stroke-width="4" stroke-linecap="round"/></g>
 <path d="M24 244h372" stroke="#1d2350" stroke-width="4" stroke-linecap="round"/>
-<g><path d="M98 188L86 236M112 188L126 236" stroke="#2f3a78" stroke-width="15" stroke-linecap="round"/><rect x="85" y="137" width="40" height="56" rx="15" fill="#ff7a59" stroke="#1d2350" stroke-width="3"/><circle cx="106" cy="121" r="15" fill="#f1b98f" stroke="#1d2350" stroke-width="3"/><path d="M88 117a18 18 0 0 1 36 0z" fill="#ffc43d" stroke="#1d2350" stroke-width="3"/></g>
-<g><path d="M328 244L352 106M386 244L362 106M333 216h48M338 188h38M343 160h28" fill="none" stroke="#1d2350" stroke-width="9" stroke-linecap="round"/><rect x="340" y="80" width="36" height="54" rx="14" fill="#5b5cf0" stroke="#1d2350" stroke-width="3"/><circle cx="358" cy="64" r="15" fill="#c98a63" stroke="#1d2350" stroke-width="3"/></g>
-<path d="M37 240l15-46h9l15 46z" fill="#ff7a59" stroke="#1d2350" stroke-width="3"/>
-<g id="kotak" role="button" tabindex="0" aria-label="Login admin"><rect x="176" y="196" width="80" height="54" fill="transparent"/><rect x="188" y="218" width="56" height="26" rx="4" fill="#ef4f6b" stroke="#1d2350" stroke-width="3"/><path d="M204 218v-9h24v9M188 228h56" fill="none" stroke="#1d2350" stroke-width="3"/></g>
-<g class="kilau" fill="#ffc43d"><path d="M74 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M362 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>
+<!-- teknisi kiri: memutar kunci pas -->
+<g>
+<path d="M98 188L86 236h-8" fill="none" stroke="#1d2350" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 188L86 236h-8" fill="none" stroke="#2f3a78" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 188L126 236h10" fill="none" stroke="#1d2350" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 188L126 236h10" fill="none" stroke="#2f3a78" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="85" y="137" width="40" height="56" rx="15" fill="#ff7a59" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<path d="M87 170h36" stroke="#ffe08a" stroke-width="7"/>
+<circle cx="106" cy="121" r="15" fill="#f1b98f" stroke="#1d2350" stroke-width="3"/>
+<path d="M88 117a18 18 0 0 1 36 0z" fill="#ffc43d" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<path d="M85 117h44M106 100v9" stroke="#1d2350" stroke-width="3" stroke-linecap="round"/>
+<circle cx="112" cy="125" r="2" fill="#1d2350"/><path d="M109 131q4 3 8 0" stroke="#1d2350" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="kunci"><path d="M112 150L142 166L170 148" fill="none" stroke="#1d2350" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 150L142 166L170 148" fill="none" stroke="#ff8f73" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M167 153L201 130" stroke="#1d2350" stroke-width="12" stroke-linecap="round"/><path d="M167 153L201 130" stroke="#c9d0e8" stroke-width="7" stroke-linecap="round"/>
+<path d="M197 120a13 13 0 1 0 15 17l-10-2-4-7z" fill="#c9d0e8" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="171" cy="149" r="7" fill="#f1b98f" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/></g>
+</g>
+<!-- teknisi kanan: mengecat di tangga -->
+<path d="M328 244L352 106M386 244L362 106M333 216h48M338 188h38M343 160h28M348 132h18" fill="none" stroke="#1d2350" stroke-width="10" stroke-linecap="round"/>
+<path d="M328 244L352 106M386 244L362 106M333 216h48M338 188h38M343 160h28M348 132h18" fill="none" stroke="#ffc43d" stroke-width="5" stroke-linecap="round"/>
+<path d="M354 130L340 156L343 186" fill="none" stroke="#1d2350" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M354 130L340 156L343 186" fill="none" stroke="#2f3a78" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M364 130L374 152L368 184" fill="none" stroke="#1d2350" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M364 130L374 152L368 184" fill="none" stroke="#2f3a78" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="340" y="80" width="36" height="54" rx="14" fill="#5b5cf0" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<path d="M342 112h32" stroke="#ffe08a" stroke-width="7"/>
+<g transform="translate(716 0) scale(-1 1)"><circle cx="358" cy="64" r="15" fill="#c98a63" stroke="#1d2350" stroke-width="3"/>
+<path d="M340 60a18 18 0 0 1 36 0z" fill="#ffc43d" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<path d="M337 60h44M358 43v9" stroke="#1d2350" stroke-width="3" stroke-linecap="round"/>
+<circle cx="364" cy="68" r="2" fill="#1d2350"/><path d="M361 74q4 3 8 0" stroke="#1d2350" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<g class="kuas"><path d="M348 93L326 108L310 88" fill="none" stroke="#1d2350" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M348 93L326 108L310 88" fill="none" stroke="#7577ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 88L298 72" stroke="#1d2350" stroke-width="6" stroke-linecap="round"/>
+<rect x="281" y="56" width="26" height="14" rx="6" transform="rotate(-37 294 63)" fill="#14b8c4" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="310" cy="88" r="6.500" fill="#c98a63" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/></g>
+<!-- kerucut dan kotak alat -->
+<path d="M37 240l15-46h9l15 46z" fill="#ff7a59" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/><path d="M46 213h21M42 227h29" stroke="#fff" stroke-width="6"/><rect x="30" y="238" width="54" height="7" rx="3" fill="#1d2350"/>
+<g id="kotak" role="button" tabindex="0" aria-label="Login admin"><rect x="176" y="196" width="80" height="54" fill="transparent"/>
+<rect x="188" y="218" width="56" height="26" rx="4" fill="#ef4f6b" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/><path d="M204 218v-9h24v9M188 228h56" fill="none" stroke="#1d2350" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g class="kilau" fill="#ffc43d"><path d="M74 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M362 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+</svg>
 <span class="label">Perbaikan sedang berlangsung</span><h1>Website lagi dibenerin</h1>
 <p id="maintenance-message">Tim kami lagi bekerja supaya layanan makin cepat dan lancar. Coba balik lagi sebentar lagi, ya.</p>
 <a id="kontak" href="#">Hubungi Admin</a></main><div class="garis"></div></div>
