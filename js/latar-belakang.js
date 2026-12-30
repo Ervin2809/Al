@@ -1,108 +1,50 @@
-(function () {
-  "use strict";
-  const el = id => document.getElementById(id);
-  const menu = el("m-latar-bg");
-  const dialog = el("dlg-latar-bg");
-  const video = el("product-bg-video");
-  if (!menu || !dialog || !video) return;
-
-  const videos = { donghua: "/Donghua2.mp4" };
-  const labels = { donghua: "Donghua", alam: "Alam Asli", anime: "Anime" };
-  const defaults = { mode: "photo", video_category: "donghua" };
-  let setting = { ...defaults };
-  let signedIn = false;
-
-  function localKey() { return "alstore-background-guest"; }
-  function saveLocal() {
-    try { localStorage.setItem(localKey(), JSON.stringify(setting)); } catch (_) {}
-  }
-  function paint() {
-    const file = setting.mode === "video" ? videos[setting.video_category] : null;
-    const available = !!file;
-    document.body.dataset.productBg = setting.mode === "video" && available ? "video" : "photo";
-    if (available) {
-      if (video.getAttribute("src") !== file) video.setAttribute("src", file);
-      video.load();
-      const p = video.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    } else {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-    }
-    const foto = el("bg-foto"), vid = el("bg-video");
-    if (foto) foto.classList.toggle("active", setting.mode === "photo");
-    if (vid) vid.classList.toggle("active", setting.mode === "video");
-    document.querySelectorAll("[data-bg-video]").forEach(button => {
-      button.classList.toggle("active", button.dataset.bgVideo === setting.video_category);
-    });
-    const section = el("bg-video-kategori");
-    if (section) section.hidden = setting.mode !== "video";
-    const info = el("bg-video-info");
-    if (info) info.textContent = available
-      ? labels[setting.video_category] + " — video tersedia."
-      : labels[setting.video_category] + " — video belum tersedia.";
-    const status = el("bg-status");
-    if (status) status.textContent = setting.mode === "video" && !available
-      ? "Video kategori ini belum tersedia. Pilih Donghua untuk melihat video yang sudah ada."
-      : "Latar belakang aktif: " + (setting.mode === "photo" ? "Foto" : labels[setting.video_category]) + ".";
-  }
-
-  async function loadChoice() {
-    try {
-      const session = await window.DB?.latarBelakangSaya?.();
-      signedIn = !!session || !!(await window.DB?.sesi?.());
-      if (session) setting = { ...defaults, ...session };
-      else {
-        try {
-          const saved = JSON.parse(localStorage.getItem(localKey()) || "null");
-          if (saved && ["photo", "video"].includes(saved.mode) && labels[saved.video_category]) setting = { ...defaults, ...saved };
-        } catch (_) {}
-      }
-    } catch (_) {
-      try {
-        const saved = JSON.parse(localStorage.getItem(localKey()) || "null");
-        if (saved) setting = { ...defaults, ...saved };
-      } catch (_) {}
-    }
-    paint();
-  }
-
-  async function persist() {
-    paint();
-    try {
-      if (signedIn && window.DB?.simpanLatarBelakangSaya) {
-        await window.DB.simpanLatarBelakangSaya(setting);
-      } else {
-        saveLocal();
-      }
-      const status = el("bg-status");
-      if (status && !(setting.mode === "video" && !videos[setting.video_category])) {
-        status.textContent = "Pilihan latar belakang berhasil disimpan.";
-      }
-    } catch (error) {
-      const status = el("bg-status");
-      if (status) status.textContent = error?.message || "Gagal menyimpan pilihan.";
-    }
-  }
-
-  menu.addEventListener("click", async () => {
-    await loadChoice();
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-  });
-  el("bg-foto")?.addEventListener("click", () => { setting.mode = "photo"; persist(); });
-  el("bg-video")?.addEventListener("click", () => { setting.mode = "video"; persist(); });
-  document.querySelectorAll("[data-bg-video]").forEach(button => {
-    button.addEventListener("click", () => {
-      setting.video_category = button.dataset.bgVideo;
-      setting.mode = "video";
-      persist();
-    });
-  });
-  el("bg-tutup")?.addEventListener("click", () => dialog.close?.());
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close?.();
-  });
-  loadChoice();
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const menu=$("m-latar-bg"),dialog=$("dlg-latar-bg"),video=$("product-bg-video");
+if(!menu||!dialog||!video)return;
+const repos=["Ervin2809/Al","Ervin2809/Chat"];
+const key="product-background-choice-v2";
+let files=[],mode="photo",category="donghua",chosen=null;
+const ext=p=>(p.split(".").pop()||"").toLowerCase();
+const photo=p=>["png","jpg","jpeg","webp","gif","avif"].includes(ext(p));
+const movie=p=>["mp4","webm","mov","m4v"].includes(ext(p));
+const categoryOf=p=>{const s=p.toLowerCase();return /alam|nature|landscape|forest|sea/.test(s)?"alam":/anime/.test(s)?"anime":"donghua";};
+const title=p=>p.split("/").pop().replace(/[-_]/g," ").replace(/\.[^.]+$/,"");
+const raw=(repo,path)=>"https://raw.githubusercontent.com/"+repo+"/main/"+path.split("/").map(encodeURIComponent).join("/");
+async function scan(){
+ const all=[];
+ await Promise.all(repos.map(async repo=>{try{
+  const r=await fetch("https://api.github.com/repos/"+repo+"/git/trees/main?recursive=1",{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)return;const j=await r.json();
+  (j.tree||[]).forEach(x=>{if(x.type==="blob"&&(photo(x.path)||movie(x.path)))all.push({repo,path:x.path,type:movie(x.path)?"video":"photo",category:categoryOf(x.path),url:raw(repo,x.path)});});
+ }catch(_){}}));
+ files=all;render();
+}
+function load(){try{const x=JSON.parse(localStorage.getItem(key)||"null");if(x){mode=x.mode||"photo";category=x.category||"donghua";chosen=x.chosen||null;}}catch(_){}}
+function save(){try{localStorage.setItem(key,JSON.stringify({mode,category,chosen}));}catch(_){}apply();}
+function apply(){
+ const item=files.find(x=>x.repo+"/"+x.path===chosen);
+ const valid=item&&((mode==="photo"&&item.type==="photo")||(mode==="video"&&item.type==="video"));
+ document.body.dataset.productBg=valid&&mode==="video"?"video":"photo";
+ if(valid&&mode==="photo")document.body.style.setProperty("--product-bg-image","url('"+item.url+"')");
+ else document.body.style.removeProperty("--product-bg-image");
+ if(valid&&mode==="video"){if(video.src!==item.url){video.src=item.url;video.load();}video.play().catch(()=>{});}
+ else{video.pause();video.removeAttribute("src");video.load();}
+}
+function render(){
+ const host=$("bg-media-list");if(!host)return;host.replaceChildren();
+ const list=files.filter(x=>mode==="photo"?x.type==="photo":x.type==="video"&&x.category===category);
+ if(!list.length){host.textContent=mode==="photo"?"Belum ada foto yang ditemukan di repo Al atau Chat.":"Belum ada video pada kategori ini.";return;}
+ list.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="bg-media"+(chosen===item.repo+"/"+item.path?" active":"");
+ if(item.type==="photo"){const img=document.createElement("img");img.src=item.url;img.alt=title(item.path);b.append(img);}else{const icon=document.createElement("span");icon.textContent="▶";b.append(icon);}
+ const small=document.createElement("small");small.textContent=title(item.path);b.append(small);
+ b.addEventListener("click",()=>{mode=item.type;category=item.category;chosen=item.repo+"/"+item.path;save();render();const s=$("bg-status");if(s)s.textContent="Latar belakang dipilih untuk akun/perangkat ini.";});host.append(b);});
+}
+menu.addEventListener("click",()=>{dialog.showModal();render();});
+$("bg-tutup")?.addEventListener("click",()=>dialog.close());
+$("bg-foto")?.addEventListener("click",()=>{mode="photo";chosen=null;save();render();});
+$("bg-video")?.addEventListener("click",()=>{mode="video";chosen=null;save();render();});
+document.querySelectorAll("[data-bg-video]").forEach(b=>b.addEventListener("click",()=>{mode="video";category=b.dataset.bgVideo;chosen=null;render();}));
+load();scan();apply();
 })();
