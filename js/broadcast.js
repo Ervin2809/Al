@@ -147,4 +147,13 @@
     if (location.hash === "#broadcast" || (typeof curHash === "function" && curHash() === "#broadcast")) muatBroadcast();
   });
   if (typeof SESI !== "undefined" && location.hash === "#broadcast") muatBroadcast();
+  // Sinkronisasi langsung: pesan broadcast baru dari bot/server tampil tanpa refresh.
+  if (typeof sb !== "undefined" && sb) {
+    sb.channel("broadcast-live-" + APP)
+      .on("postgres_changes", { event: "*", schema: "public", table: "broadcasts" }, () => {
+        if (location.hash === "#broadcast" || (typeof curHash === "function" && curHash() === "#broadcast")) muatBroadcast();
+      })
+      .subscribe();
+  }
+
 })();
