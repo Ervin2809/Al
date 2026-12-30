@@ -78,3 +78,7 @@ main.skel #d-thumb,main.skel #d-nama,main.skel #d-kat,main.skel .box,main.skel #
 main.skel #d-thumb>*,main.skel #d-nama>*,main.skel .box>*,main.skel #beli .isi>div>*{visibility:hidden}
 main.skel #d-nama,main.skel #d-kat{color:transparent!important;min-height:20px}
 @media(prefers-reduced-motion:reduce){main.masuk,main.skel *{animation:none!important}}
+
+/* Anime nature background — product detail only */
+body:has(#detail:not([hidden])){background-image:linear-gradient(rgba(8,10,20,.54),rgba(8,10,20,.68)),url('/product-background.png');background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
+body:has(#detail:not([hidden])) #detail{background:transparent}
