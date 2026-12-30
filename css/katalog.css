@@ -97,7 +97,7 @@ body::before{
  content:"";
  position:fixed;
  inset:0;
- z-index:-2;
+ z-index:-1;
  pointer-events:none;
  background-image:linear-gradient(rgba(8,10,20,.42),rgba(8,10,20,.56)),var(--product-bg-image,url('/product-background.png'));
  background-size:cover;
