@@ -3,3 +3,7 @@
 #filter{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px}
 #filter button{flex:none;padding:6px 16px;border-radius:99px;border:1px solid var(--line);font-size:12px;font-weight:600}
 #filter button[aria-pressed=true]{background:var(--grad);border:0;color:#fff}
+
+/* Anime nature background — catalog only */
+body:has(#katalog:not([hidden])){background-image:linear-gradient(rgba(8,10,20,.58),rgba(8,10,20,.72)),url('/product-background.png');background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
+body:has(#katalog:not([hidden])) #katalog{background:transparent}
