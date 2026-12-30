@@ -176,7 +176,7 @@ window.DB = {
   buatTukar: async o => cek(await klien().from("redeem_codes").insert({ ...o, app: APP, sampai: o.sampai || null })),
   hapusTukar: async kode => cek(await klien().from("redeem_codes").delete().eq("app", APP).eq("kode", kode)),
   daftarBroadcast: async () => cek(await klien().from("broadcasts").select("id,app,category,title,message,media_url,link_url,status,created_at,published_at").in("app", [APP, "ALL"]).eq("status", "published").order("created_at", { ascending: false }).limit(50)),
-  daftarBroadcastAdmin: async () => cek(await klien().from("broadcasts").select("id,app,title,message,media_url,link_url,status,created_at,published_at").order("created_at", { ascending: false }).limit(100)),
+  daftarBroadcastAdmin: async () => cek(await klien().from("broadcasts").select("id,app,category,title,message,media_url,link_url,status,created_at,published_at").order("created_at", { ascending: false }).limit(100)),
   buatBroadcast: async ({ app, category = "informasi", title, message, media_url, link_url }) => {
     const id = (await klien().auth.getSession()).data.session?.user.id;
     if (!id) throw new Error("Sesi admin tidak ditemukan. Silakan masuk ulang.");
