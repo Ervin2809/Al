@@ -21,7 +21,25 @@ function save(){const item=files.find(x=>x.repo+"/"+x.path===chosen)||selectedMe
 function soundUI(){const b=$("product-sound-toggle");if(!b)return;b.classList.toggle("is-muted",muted);b.setAttribute("aria-pressed",String(muted));b.setAttribute("aria-label",muted?"Nyalakan suara":"Matikan suara");b.title=muted?"Nyalakan suara":"Matikan suara";}
 function setMuted(value){muted=!!value;try{localStorage.setItem("product-background-muted-v1",muted?"1":"0");}catch(_){}if(video)video.muted=muted;soundUI();if(!muted)syncVideo();}
 function syncVideo(){if(!video)return;const item=files.find(x=>x.repo+"/"+x.path===chosen)||selectedMedia,valid=mode==="video"&&item&&item.type==="video";if(!valid){video.pause();return;}if(document.hidden){video.pause();return;}if(video.src!==item.url){video.src=item.url;video.load();}video.muted=muted;video.volume=1;video.play().catch(()=>{const st=$("bg-status");if(st)st.textContent="Tekan layar di halaman produk untuk mengaktifkan suara video.";});}
-function apply(){const item=files.find(x=>x.repo+"/"+x.path===chosen)||selectedMedia,valid=item&&((mode==="photo"&&item.type==="photo")||(mode==="video"&&item.type==="video"));document.body.dataset.productBg=valid&&mode==="video"?"video":"photo";document.body.style.isolation="isolate";if(valid&&mode==="photo")document.body.style.setProperty("--product-bg-image","url('"+item.url+"')");else document.body.style.removeProperty("--product-bg-image");syncVideo();}
+function apply(){
+ const item=files.find(x=>x.repo+"/"+x.path===chosen)||selectedMedia;
+ const valid=!!(item&&((mode==="photo"&&item.type==="photo")||(mode==="video"&&item.type==="video")));
+ document.documentElement.style.background="transparent";
+ document.body.style.isolation="isolate";
+ document.body.style.background="transparent";
+ document.body.dataset.productBg=valid&&mode==="video"?"video":"photo";
+ if(valid&&mode==="photo"){
+   document.body.style.setProperty("--product-bg-image","url('"+item.url+"')");
+   if(video){video.pause();video.style.display="none";}
+ }else if(valid&&mode==="video"){
+   document.body.style.removeProperty("--product-bg-image");
+   if(video){video.style.display="block";video.style.position="fixed";video.style.inset="0";video.style.width="100vw";video.style.height="100vh";video.style.height="100dvh";video.style.objectFit="cover";video.style.zIndex="-1";}
+ }else{
+   document.body.style.removeProperty("--product-bg-image");
+   if(video){video.pause();video.style.display="none";}
+ }
+ syncVideo();
+}
 function render(){const host=$("bg-media-list");if(!host)return;const section=$("bg-video-kategori");if(section)section.hidden=mode!=="video";$("bg-foto")?.classList.toggle("active",mode==="photo");$("bg-video")?.classList.toggle("active",mode==="video");document.querySelectorAll("[data-bg-video]").forEach(b=>b.classList.toggle("active",b.dataset.bgVideo===category));host.textContent="";const list=files.filter(x=>mode==="photo"?x.type==="photo":x.type==="video"&&x.category===category);if(!list.length){host.textContent=mode==="photo"?"Belum ada foto yang ditemukan di repo Al atau Chat.":"Belum ada video pada kategori ini.";return;}list.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="bg-media"+(chosen===item.repo+"/"+item.path?" active":"");if(item.type==="photo"){const img=document.createElement("img");img.src=item.url;img.alt=title(item.path);b.append(img);}else{const icon=document.createElement("span");icon.textContent="▶";b.append(icon);}const small=document.createElement("small");small.textContent=title(item.path);b.append(small);b.addEventListener("click",()=>{mode=item.type;category=item.category;chosen=item.repo+"/"+item.path;selectedMedia=item;save();render();const st=$("bg-status");if(st)st.textContent="Latar belakang dipilih untuk akun/perangkat ini.";});host.append(b);});}
 menu.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();open();},true);menu.addEventListener("touchend",function(e){e.preventDefault();e.stopPropagation();open();},{capture:true,passive:false});menu.addEventListener("pointerup",function(e){if(e.pointerType==="touch"){e.preventDefault();e.stopPropagation();open();}},{capture:true});$("bg-tutup")?.addEventListener("click",close);$("bg-foto")?.addEventListener("click",()=>{mode="photo";chosen=null;save();render();});$("bg-video")?.addEventListener("click",()=>{mode="video";chosen=null;save();render();});document.querySelectorAll("[data-bg-video]").forEach(b=>b.addEventListener("click",()=>{mode="video";category=b.dataset.bgVideo;chosen=null;render();}));try{muted=localStorage.getItem("product-background-muted-v1")==="1";}catch(_){}soundUI();$("product-sound-toggle")?.addEventListener("click",()=>setMuted(!muted));load();scan();apply();
 const routeObserver=new MutationObserver(syncVideo);routeObserver.observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
