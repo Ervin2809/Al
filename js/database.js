@@ -108,6 +108,18 @@ window.DB = {
   tukarKode: kode => rpc("tukar_kode", { p_kode: kode, p_app: APP }),
   leaderboard: periode => rpc("leaderboard", { p_periode: periode }),
   hadiah: async () => cek(await klien().from("prizes").select("*")).reduce((o, x) => { (o[x.periode] = o[x.periode] || {})[x.juara] = x.hadiah; return o; }, {}),
+  // --- preferensi latar belakang pribadi per akun ---
+  latarBelakangSaya: async () => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    if (!id) return null;
+    const d = cek(await klien().from("user_product_background_settings").select("mode,video_category").eq("user_id", id).maybeSingle());
+    return d || { mode: "photo", video_category: "donghua" };
+  },
+  simpanLatarBelakangSaya: async ({ mode, video_category }) => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    if (!id) throw new Error("Masuk ke akun untuk menyimpan pilihan latar belakang.");
+    cek(await klien().from("user_product_background_settings").upsert({ user_id: id, mode, video_category, updated_at: new Date().toISOString() }, { onConflict: "user_id" }));
+  },
   // --- admin (dibatasi oleh RLS di server) ---
   simpanHargaMember: harga => rpc("simpan_harga_member", { p_harga: harga }),
   daftarPromo: async () => cek(await klien().from("promos").select("*").order("created_at", { ascending: false })),
