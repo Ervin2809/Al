@@ -1,18 +1,34 @@
 // Muat data awal dari database setelah semua skrip halaman siap.
-function tampilkanMaintenance(pesan, nama) {
-  const style = document.createElement("style");
-  style.textContent = "html,body{margin:0;min-height:100%;background:#0b1020;color:#f5f7ff;font-family:Inter,system-ui,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}.maintenance{width:min(560px,100%);text-align:center;padding:34px 24px;border:1px solid #29334b;border-radius:22px;background:#121a2d;box-sizing:border-box}.maintenance .gear{font-size:52px;margin-bottom:12px}.maintenance h1{font-size:clamp(25px,6vw,36px);margin:0 0 12px}.maintenance p{color:#b7c2d8;line-height:1.7;margin:0}.maintenance small{display:block;color:#8390aa;margin-top:24px}.maintenance form{display:grid;gap:9px;margin:24px auto 0;max-width:340px;text-align:left}.maintenance input,.maintenance button{width:100%;padding:12px;border-radius:9px;box-sizing:border-box;font:inherit}.maintenance input{border:1px solid #394663;background:#0b1020;color:#fff}.maintenance button{border:0;background:#3978ff;color:#fff;font-weight:700}.maintenance .admin-error{color:#ff9b9b;font-size:13px;min-height:18px;margin:0}";
-  const main = document.createElement("main");
-  main.className = "maintenance";
-  main.innerHTML = '<div class="gear" aria-hidden="true">🛠️</div><h1>Website Sedang Maintenance</h1><p class="maintenance-message"></p><small>' + nama + '</small>';
-  main.querySelector(".maintenance-message").textContent = pesan || "Website sedang dalam perbaikan. Silakan kembali beberapa saat lagi.";
-  const form = document.createElement("form");
-  form.setAttribute("aria-label", "Login admin");
-  form.innerHTML = '<input type="email" name="email" autocomplete="username" placeholder="Email admin" required><input type="password" name="password" autocomplete="current-password" placeholder="Password admin" required><button type="submit">Masuk sebagai admin</button><p class="admin-error" role="alert"></p>';
-  form.addEventListener("submit", async (event) => {
+async function tampilkanMaintenance(pesan, nama) {
+  const response = await fetch("/maintenance.html?v=20261230-modal1", { cache: "no-store" });
+  if (!response.ok) throw new Error("Halaman maintenance gagal dimuat.");
+  const source = await response.text();
+  const parsed = new DOMParser().parseFromString(source, "text/html");
+  document.title = "Maintenance | " + nama;
+  parsed.head.querySelectorAll("style").forEach((node) => {
+    const style = document.createElement("style");
+    style.textContent = node.textContent;
+    document.head.append(style);
+  });
+  document.body.innerHTML = parsed.body.innerHTML;
+  document.body.style.visibility = "visible";
+  const message = document.getElementById("maintenance-message");
+  if (message) message.textContent = pesan || "Website sedang dalam perbaikan. Silakan kembali beberapa saat lagi.";
+  const contact = document.getElementById("kontak");
+  if (contact) contact.href = "https://t.me/AlSTORE28";
+  const login = document.getElementById("login");
+  const kotak = document.getElementById("kotak");
+  const bukaLogin = () => { if (login && !login.open) login.showModal(); };
+  kotak?.addEventListener("click", bukaLogin);
+  kotak?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); bukaLogin(); }
+  });
+  document.getElementById("batal")?.addEventListener("click", () => login?.close());
+  const form = document.getElementById("form");
+  form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const button = form.querySelector("button");
-    const error = form.querySelector(".admin-error");
+    const button = form.querySelector(".tombol");
+    const error = document.getElementById("login-error");
     button.disabled = true;
     button.textContent = "Memeriksa…";
     error.textContent = "";
@@ -22,13 +38,9 @@ function tampilkanMaintenance(pesan, nama) {
     } catch (e) {
       error.textContent = e.message || "Login admin gagal.";
       button.disabled = false;
-      button.textContent = "Masuk sebagai admin";
+      button.textContent = "Masuk";
     }
   });
-  main.append(form);
-  document.title = "Maintenance | " + nama;
-  document.body.style.visibility = "visible";
-  document.body.replaceChildren(style, main);
 }
 
 // Muat data awal dari database setelah semua skrip halaman siap.
@@ -36,7 +48,7 @@ addEventListener("DOMContentLoaded", async () => {
   try {
     const [maintenance, sesiAwal] = await Promise.all([DB.maintenance(), DB.sesi()]);
     if (maintenance.enabled && !sesiAwal?.admin) {
-      tampilkanMaintenance(maintenance.message, "AL-STORE");
+      await tampilkanMaintenance(maintenance.message, "AL-STORE");
       return;
     }
     document.body.style.visibility = "visible";
