@@ -39,7 +39,15 @@
     let b = "id"; try { b = localStorage.getItem("bhs") || "id"; } catch {}
     document.querySelector('input[name=bhs][value=' + b + ']').checked = true;
   }
-  function pasang(el, url){ el.style.backgroundImage = url ? 'url("' + encodeURI(url) + '")' : ""; }
+  function pasang(el, url){
+    const video = /\.(mp4|webm|mov)$/i.test(url || "") || (url || "").startsWith("blob:video");
+    el.querySelector("video")?.remove();
+    el.style.backgroundImage = url && !video ? 'url("' + encodeURI(url) + '")' : "";
+    if (!video) return;
+    const v = document.createElement("video");
+    v.muted = v.loop = v.autoplay = v.playsInline = true; v.src = url;
+    el.append(v); v.play().catch(() => {});
+  }
   function gambar(u){
     for (const el of [$("p-av"), $("p-pra-foto")]) { el.textContent = SESI.foto ? "" : u.charAt(0).toUpperCase(); pasang(el, SESI.foto); }
     pasang($("p-latar"), SESI.latar); $("p-latar").hidden = !SESI.latar; pasang($("p-pra-latar"), SESI.latar);
@@ -59,14 +67,26 @@
       return await new Promise((ok, gagal) => c.toBlob(b => b ? ok(b) : gagal(new Error("Gambar gagal diproses.")), "image/jpeg", .85));
     } finally { URL.revokeObjectURL(src); }
   }
+  const MAKS_DETIK = 10, MAKS_MB = 20;
+  async function cekVideo(file){
+    if (!["video/mp4","video/webm","video/quicktime"].includes(file.type)) throw new Error("Format video harus MP4, WEBM, atau MOV.");
+    if (file.size > MAKS_MB * 1024 * 1024) throw new Error("Ukuran video maksimal " + MAKS_MB + " MB.");
+    const src = URL.createObjectURL(file), v = document.createElement("video");
+    try {
+      await new Promise((ok, gagal) => { v.preload = "metadata"; v.onloadedmetadata = ok; v.onerror = () => gagal(new Error("Video tidak bisa dibuka.")); v.src = src; });
+      // toleransi kecil karena rekaman "10 detik" sering terbaca 10,0x detik
+      if (!(v.duration <= MAKS_DETIK + .5)) throw new Error("Durasi video maksimal " + MAKS_DETIK + " detik.");
+      return file;
+    } finally { URL.revokeObjectURL(src); }
+  }
   async function simpanGambar(jenis, file){
     const status = $("p-edit-status"), tombol = $("p-edit-box").querySelectorAll("input,[data-hapus]");
     tombol.forEach(x => x.disabled = true);
     status.textContent = file ? "Mengunggah…" : "Menghapus…";
     try {
-      await DB.simpanGambarProfil(jenis, file ? await kecilkan(file, jenis === "foto" ? 512 : 1440) : null);
+      await DB.simpanGambarProfil(jenis, !file ? null : file.type.startsWith("video/") ? await cekVideo(file) : await kecilkan(file, jenis === "foto" ? 512 : 1440));
       SESI = await DB.sesi(); gambar(userNow());
-      status.textContent = file ? "Gambar tersimpan." : "Gambar dihapus.";
+      status.textContent = file ? "Tersimpan." : "Sudah dihapus.";
     } catch (e) { status.textContent = "Gagal: " + e.message; }
     finally { tombol.forEach(x => x.disabled = false); }
   }

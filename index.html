@@ -180,16 +180,17 @@
 </div></main>
 
 <link rel="stylesheet" href="/css/footer.css?v=20261230-v2">
-<link rel="stylesheet" href="/css/profil.css?v=20261230-profil1">
+<link rel="stylesheet" href="/css/profil.css?v=20261230-video1">
 <main class="wrap" id="profil" hidden>
   <div id="p-latar" hidden></div>
   <dialog id="p-edit-box" aria-labelledby="p-edit-judul">
     <h2 id="p-edit-judul">Edit Profil</h2>
     <div class="p-pratinjau"><div id="p-pra-latar"></div><div class="p-av" id="p-pra-foto"></div></div>
-    <label class="p-pilih">Unggah foto profil<input type="file" accept="image/*" data-jenis="foto"></label>
+    <label class="p-pilih">Unggah foto profil<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" data-jenis="foto"></label>
     <button type="button" class="p-hapus" data-hapus="foto">Hapus foto</button>
-    <label class="p-pilih">Unggah background akun<input type="file" accept="image/*" data-jenis="latar"></label>
+    <label class="p-pilih">Unggah background akun<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" data-jenis="latar"></label>
     <button type="button" class="p-hapus" data-hapus="latar">Hapus background</button>
+    <p class="p-n">Bisa gambar atau video. Video maksimal 10 detik dan 20 MB, diputar tanpa suara.</p>
     <p class="p-n" id="p-edit-status" role="status"></p>
     <button type="button" class="p-out" id="p-edit-tutup">Selesai</button>
   </dialog>
@@ -494,7 +495,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="/js/konfigurasi.js"></script>
-<script src="/js/database.js?v=20261230-profil1"></script>
+<script src="/js/database.js?v=20261230-video1"></script>
 <script src="/js/data.js?v=20261222-res"></script>
 <script src="/js/router.js?v=20261230-rememberpage2"></script>
 <script src="/js/produk.js?v=20261222-muat"></script>
@@ -503,7 +504,7 @@
 <script src="/js/umum.js"></script>
 <script src="/js/akun.js?v=20261222-res"></script>
 <script src="/js/mulai.js?v=20261230-v4"></script>
-<script src="/js/profil.js?v=20261230-profil1"></script>
+<script src="/js/profil.js?v=20261230-video1"></script>
 <script src="/js/referral.js?v=20261230-v4"></script>
 <script src="/js/wallet.js?v=20261224-riwayat"></script>
 <script src="/js/leaderboard.js"></script>

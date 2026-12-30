@@ -92,8 +92,10 @@ window.DB = {
     const lama = cek(await gudang.list(id)).filter(f => f.name.startsWith(jenis + "-")).map(f => id + "/" + f.name);
     let url = null;
     if (blob) {
-      const path = id + "/" + jenis + "-" + Date.now() + ".jpg";
-      cek(await gudang.upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" }));
+      const tipe = blob.type;
+      const ext = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" }[tipe] || "jpg";
+      const path = id + "/" + jenis + "-" + Date.now() + "." + ext;
+      cek(await gudang.upload(path, blob, { contentType: tipe, cacheControl: "31536000" }));
       url = gudang.getPublicUrl(path).data.publicUrl;
     }
     cek(await klien().from("profiles").update({ [jenis + "_url"]: url }).eq("id", id).select("id").single());
