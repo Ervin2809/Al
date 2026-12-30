@@ -1,6 +1,12 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),menu=$("m-latar-bg"),page=$("dlg-latar-bg"),video=$("product-bg-video");
+if(video){
+  // Keep the video in the document root so mobile browsers don't bind it to a scrolling ancestor.
+  if(video.parentElement!==document.body)document.body.insertBefore(video,document.body.firstChild);
+  Object.assign(video.style,{position:"fixed",top:"0",left:"0",right:"0",bottom:"0",width:"100vw",height:"100dvh",maxWidth:"none",maxHeight:"none",objectFit:"cover",pointerEvents:"none",zIndex:"-1"});
+  document.body.style.isolation="isolate";
+}
 if(!menu||!page)return;
 const repos=["Ervin2809/Al","Ervin2809/Chat"];let key="product-background-choice-v2:guest",files=[],mode="photo",category="donghua",chosen=null,muted=false;
 const ext=p=>(p.split(".").pop()||"").toLowerCase(),photo=p=>["png","jpg","jpeg","webp","gif","avif"].includes(ext(p)),movie=p=>["mp4","webm","mov","m4v"].includes(ext(p));
