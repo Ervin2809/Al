@@ -4,6 +4,9 @@
   const form = document.getElementById("broadcast-form");
   const list = document.getElementById("broadcast-list");
   const status = document.getElementById("broadcast-status");
+  const filters = document.getElementById("broadcast-filters");
+  let activeFilter = "all";
+  let cachedItems = [];
   if (!menu || !page || !form || !list) return;
 
   menu.addEventListener("click", () => {
@@ -29,7 +32,8 @@
 
   function kartu(item, admin) {
     const card = elemen("article", "broadcast-card");
-    const meta = elemen("small", "broadcast-meta", (item.app === "ALL" ? "Semua web" : item.app) + " · " + tanggal(item.published_at || item.created_at));
+    const labels = { informasi: "Informasi", telegram: "Telegram", topup: "Top Up", pembelian: "Pembelian", wallet: "Wallet" };
+    const meta = elemen("small", "broadcast-meta", (labels[item.category || "informasi"] || "Informasi") + " · " + (item.app === "ALL" ? "Semua web" : item.app) + " · " + tanggal(item.published_at || item.created_at));
     const title = elemen("h3", "", item.title);
     const body = elemen("p", "broadcast-message", item.message);
     card.append(meta, title, body);
@@ -63,14 +67,21 @@
     return card;
   }
 
+  function renderItems(admin = !!SESI?.admin) {
+    const tampil = cachedItems.filter(item => activeFilter === "all" || (item.category || "informasi") === activeFilter);
+    list.replaceChildren();
+    if (!tampil.length) { list.append(elemen("p", "lead", "Belum ada aktivitas untuk kategori ini.")); return; }
+    tampil.forEach(item => list.append(kartu(item, admin)));
+  }
+
   async function muatBroadcast() {
     list.replaceChildren(elemen("p", "lead", "Memuat pengumuman..."));
     const admin = !!SESI?.admin;
     document.getElementById("broadcast-admin").hidden = !admin;
     try {
       const items = admin ? await DB.daftarBroadcastAdmin() : await DB.daftarBroadcast();
-      list.replaceChildren();
-      const tampil = admin ? items : items.filter(x => x.status === "published" && (x.app === APP || x.app === "ALL"));
+      cachedItems = admin ? items : items.filter(x => x.status === "published" && (x.app === APP || x.app === "ALL"));
+      renderItems(admin);
       if (!tampil.length) {
         list.append(elemen("p", "lead", "Belum ada pengumuman."));
         return;
@@ -80,6 +91,14 @@
       list.replaceChildren(elemen("p", "lead", e.message || "Pengumuman gagal dimuat."));
     }
   }
+
+  if (filters) filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-broadcast-filter]");
+    if (!button) return;
+    activeFilter = button.dataset.broadcastFilter || "all";
+    filters.querySelectorAll("[data-broadcast-filter]").forEach(x => x.classList.toggle("on", x === button));
+    renderItems();
+  });
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -94,7 +113,7 @@
     button.disabled = true;
     status.textContent = "Mengirim broadcast...";
     try {
-      await DB.buatBroadcast({ app: document.getElementById("broadcast-target").value, title, message, media_url: media, link_url: link });
+      await DB.buatBroadcast({ app: document.getElementById("broadcast-target").value, category: document.getElementById("broadcast-category").value, title, message, media_url: media, link_url: link });
       form.reset();
       status.textContent = "Broadcast berhasil diterbitkan.";
       await muatBroadcast();
