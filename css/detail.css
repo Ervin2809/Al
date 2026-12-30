@@ -82,3 +82,7 @@ main.skel #d-nama,main.skel #d-kat{color:transparent!important;min-height:20px}
 /* Anime nature background — product detail only */
 body:has(#detail:not([hidden])){background-image:linear-gradient(rgba(8,10,20,.54),rgba(8,10,20,.68)),url('/product-background.png');background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
 body:has(#detail:not([hidden])) #detail{background:transparent}
+
+/* Reframe portrait artwork so the character is visible instead of only the hair */
+body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){background-position:center 42%;background-size:cover}
+@media (max-width: 700px){body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){background-position:center 38%;background-size:cover}}
