@@ -1,4 +1,6 @@
 function halaman(){
+  const infoBar = document.getElementById("top");
+  if (infoBar) infoBar.hidden = curHash() !== "#top";
   const m = curHash().match(/^#item-(\d+)$/);
   const item = m && PRODUK[+m[1]] ? +m[1] : null;
   const kat = curHash() === "#katalog";
