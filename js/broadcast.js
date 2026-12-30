@@ -1,0 +1,110 @@
+(() => {
+  const menu = document.getElementById("m-broadcast");
+  const page = document.getElementById("broadcast");
+  const form = document.getElementById("broadcast-form");
+  const list = document.getElementById("broadcast-list");
+  const status = document.getElementById("broadcast-status");
+  if (!menu || !page || !form || !list) return;
+
+  menu.addEventListener("click", () => {
+    document.body.classList.remove("buka");
+    goto("broadcast");
+    muatBroadcast();
+  });
+
+  const amanUrl = value => {
+    if (!value) return "";
+    try {
+      const u = new URL(value);
+      return ["http:", "https:"].includes(u.protocol) ? u.href : "";
+    } catch { return ""; }
+  };
+  const tanggal = value => value ? new Date(value).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "";
+  const elemen = (tag, cls, value) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  };
+
+  function kartu(item, admin) {
+    const card = elemen("article", "broadcast-card");
+    const meta = elemen("small", "broadcast-meta", (item.app === "ALL" ? "Semua web" : item.app) + " · " + tanggal(item.published_at || item.created_at));
+    const title = elemen("h3", "", item.title);
+    const body = elemen("p", "broadcast-message", item.message);
+    card.append(meta, title, body);
+    const media = amanUrl(item.media_url);
+    if (media) {
+      const isVideo = /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(media);
+      const node = document.createElement(isVideo ? "video" : "img");
+      node.src = media;
+      node.className = "broadcast-media";
+      if (isVideo) { node.controls = true; node.playsInline = true; }
+      else { node.alt = item.title; node.loading = "lazy"; }
+      card.append(node);
+    }
+    const link = amanUrl(item.link_url);
+    if (link) {
+      const a = elemen("a", "btn", "Buka tautan →");
+      a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer";
+      card.append(a);
+    }
+    if (admin) {
+      const del = elemen("button", "btn broadcast-delete", "Hapus");
+      del.type = "button";
+      del.addEventListener("click", async () => {
+        if (!confirm("Hapus broadcast ini?")) return;
+        del.disabled = true;
+        try { await DB.hapusBroadcast(item.id); await muatBroadcast(); }
+        catch (e) { alert(e.message || "Gagal menghapus broadcast."); del.disabled = false; }
+      });
+      card.append(del);
+    }
+    return card;
+  }
+
+  async function muatBroadcast() {
+    list.replaceChildren(elemen("p", "lead", "Memuat pengumuman..."));
+    const admin = !!SESI?.admin;
+    document.getElementById("broadcast-admin").hidden = !admin;
+    try {
+      const items = admin ? await DB.daftarBroadcastAdmin() : await DB.daftarBroadcast();
+      list.replaceChildren();
+      const tampil = admin ? items : items.filter(x => x.status === "published" && (x.app === APP || x.app === "ALL"));
+      if (!tampil.length) {
+        list.append(elemen("p", "lead", "Belum ada pengumuman."));
+        return;
+      }
+      tampil.forEach(item => list.append(kartu(item, admin)));
+    } catch (e) {
+      list.replaceChildren(elemen("p", "lead", e.message || "Pengumuman gagal dimuat."));
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!SESI?.admin) { status.textContent = "Hanya admin yang dapat mengirim broadcast."; return; }
+    const button = document.getElementById("broadcast-send");
+    const title = document.getElementById("broadcast-title").value.trim();
+    const message = document.getElementById("broadcast-message").value.trim();
+    const media = document.getElementById("broadcast-media").value.trim();
+    const link = document.getElementById("broadcast-link").value.trim();
+    if (!title || !message) { status.textContent = "Judul dan isi wajib diisi."; return; }
+    if ((media && !amanUrl(media)) || (link && !amanUrl(link))) { status.textContent = "URL harus menggunakan http:// atau https://."; return; }
+    button.disabled = true;
+    status.textContent = "Mengirim broadcast...";
+    try {
+      await DB.buatBroadcast({ app: document.getElementById("broadcast-target").value, title, message, media_url: media, link_url: link });
+      form.reset();
+      status.textContent = "Broadcast berhasil diterbitkan.";
+      await muatBroadcast();
+    } catch (e) {
+      status.textContent = e.message || "Broadcast gagal dikirim.";
+    } finally { button.disabled = false; }
+  });
+
+  addEventListener("hashchange", () => {
+    if (location.hash === "#broadcast" || (typeof curHash === "function" && curHash() === "#broadcast")) muatBroadcast();
+  });
+  if (typeof SESI !== "undefined" && location.hash === "#broadcast") muatBroadcast();
+})();
