@@ -136,7 +136,7 @@
   };
   $("mfa-setup-verify").onclick = async () => {
     const code = $("mfa-setup-code").value.trim();
-    if (!mfaPending?.id || !/^\\d{6}$/.test(code)) { $("mfa-setup-info").textContent = "Masukkan kode 6 digit dari aplikasi Authenticator."; return; }
+    if (!mfaPending?.id || !/^\d{6}$/.test(code)) { $("mfa-setup-info").textContent = "Masukkan kode 6 digit dari aplikasi Authenticator."; return; }
     const b = $("mfa-setup-verify"); b.disabled = true; $("mfa-setup-info").textContent = "Memverifikasi…";
     try {
       const ch = await DB.mfaChallenge(mfaPending.id);
@@ -150,7 +150,7 @@
   async function nonaktifkanMFA(factorId){
     if (!confirm("Nonaktifkan Authenticator? Kamu perlu membuktikan akses ke aplikasi Authenticator.")) return;
     const code = prompt("Masukkan kode 6 digit Authenticator untuk menonaktifkan:");
-    if (!/^\\d{6}$/.test(String(code || "").trim())) { dialog("Dibatalkan", "Kode 6 digit diperlukan."); return; }
+    if (!/^\d{6}$/.test(String(code || "").trim())) { dialog("Dibatalkan", "Kode 6 digit diperlukan."); return; }
     try {
       const ch = await DB.mfaChallenge(factorId);
       await DB.mfaVerifikasi({ factorId, challengeId: ch.id, code: String(code).trim() });
