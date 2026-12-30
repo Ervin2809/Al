@@ -18,3 +18,13 @@
 .l-me b{display:block}.l-me small{color:var(--mute)}
 .l-empty{padding:30px 14px;text-align:center;color:var(--mute);font-size:13px}.l-empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
 body:has(#leaderboard:not([hidden])) .wa,body:has(#leaderboard:not([hidden])) .info{display:none}
+
+/* Leaderboard cards display each member's profile background. */
+#leaderboard .l-card{position:relative;isolation:isolate;overflow:hidden}
+#leaderboard .l-card-content{position:relative;z-index:2;display:flex;align-items:center;gap:inherit;width:100%;min-width:0}
+#leaderboard .l-pod .l-card-content{display:flex;flex-direction:column;gap:0}
+#leaderboard .l-bg-photo,#leaderboard .l-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+#leaderboard .l-bg-photo{background-size:cover;background-position:center}
+#leaderboard .l-card:has(.l-bg-photo)::after,#leaderboard .l-card:has(.l-bg-video)::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(12,10,20,.38);pointer-events:none}
+#leaderboard .l-card:has(.l-bg-photo),#leaderboard .l-card:has(.l-bg-video){color:#fff;text-shadow:0 1px 3px #000}
+#leaderboard .l-card:has(.l-bg-photo) small,#leaderboard .l-card:has(.l-bg-video) small{color:#fff}
