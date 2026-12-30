@@ -38,7 +38,7 @@ window.DB = {
     if (!s) return null;
     const p = cek(await sb.from("profiles").select("*").eq("id", s.user.id).single());
     const o = cek(await sb.from("orders").select("total").eq("user_id", s.user.id).eq("status", "lunas"));
-    return { username: p.username, email: s.user.email, uid: p.uid, hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo_alstore, publicId: p.alstore_user_id, alstorePublicId: p.alstore_user_id, alxitterPublicId: p.alxitter_user_id, admin: p.is_admin,
+    return { username: p.username, email: s.user.email, uid: p.uid, foto: p.foto_url || "", latar: p.latar_url || "", hp: p.hp, promosi_whatsapp: !!p.promosi_whatsapp, sejak: p.created_at, saldo: p.saldo_alstore, publicId: p.alstore_user_id, alstorePublicId: p.alstore_user_id, alxitterPublicId: p.alxitter_user_id, admin: p.is_admin,
       pesanan: o.length, belanja: o.reduce((a, x) => a + x.total, 0), komisi: 0 };
   },
   masuk: async ({ login, password }) => {
@@ -83,6 +83,21 @@ window.DB = {
     const nomor = String(hp || "").replace(/[\s()-]/g, "");
     if (nomor && !/^\+?[0-9]{8,15}$/.test(nomor)) throw new Error("Nomor WhatsApp tidak valid. Gunakan kode negara, contoh +628123456789.");
     cek(await klien().from("profiles").update({ username, hp: nomor || null, promosi_whatsapp: !!promosi_whatsapp }).eq("id", id).select("id").single());
+  },
+  // jenis: "foto" atau "latar". blob null = hapus gambar.
+  simpanGambarProfil: async (jenis, blob) => {
+    const id = (await klien().auth.getSession()).data.session?.user.id;
+    if (!id) throw new Error("Masuk ke akun dulu.");
+    const gudang = klien().storage.from("profil");
+    const lama = cek(await gudang.list(id)).filter(f => f.name.startsWith(jenis + "-")).map(f => id + "/" + f.name);
+    let url = null;
+    if (blob) {
+      const path = id + "/" + jenis + "-" + Date.now() + ".jpg";
+      cek(await gudang.upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" }));
+      url = gudang.getPublicUrl(path).data.publicUrl;
+    }
+    cek(await klien().from("profiles").update({ [jenis + "_url"]: url }).eq("id", id).select("id").single());
+    if (lama.length) await gudang.remove(lama);
   },
   kontakPromosi: async () => cek(await klien().from("profiles").select("username,hp").eq("promosi_whatsapp", true).not("hp", "is", null).order("username")),
   // --- produk & pesanan ---

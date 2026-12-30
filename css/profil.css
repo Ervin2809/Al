@@ -37,3 +37,18 @@ body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{displa
 .p-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:11px;border:1px solid #492366;border-radius:10px;font-size:12px}
 .p-contact span{color:var(--mute);flex:1;min-width:110px}
 .p-contact a{padding:7px 10px;border-radius:8px;background:#16865c;color:#fff;font-weight:700;text-decoration:none}
+
+/* foto profil & background akun */
+.p-av{background-size:cover;background-position:center}
+#p-latar{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+#p-latar::after{content:"";position:absolute;inset:0;background:#14061fa6}
+#p-latar[hidden]{display:none}
+#p-edit-box{margin:auto;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);background:#210e30;color:var(--text);border:1px solid #492366;border-radius:18px;padding:18px}
+#p-edit-box::backdrop{background:#000a}
+#p-edit-box h2{font:700 18px 'Space Grotesk',Inter;margin:0 0 12px}
+.p-pratinjau{position:relative;margin-bottom:44px}
+#p-pra-latar{height:120px;border-radius:12px;background:#190a24 center/cover;border:1px solid #492366}
+#p-pra-foto{position:absolute;left:14px;bottom:-32px;width:72px;height:72px;background-color:#481b6b}
+.p-pilih{display:block;margin-top:12px;font-size:13px;font-weight:700}
+.p-pilih input{display:block;width:100%;margin-top:6px;font-size:12px;color:var(--mute)}
+.p-hapus{margin-top:6px;font-size:12px;color:#ff8fa3;background:none;border:0;padding:4px 0}

@@ -19,7 +19,7 @@
   function isi(){
     const u = userNow(); if (!u) return;
     $("p-kontak-admin").hidden = !isAdmin();
-    $("p-av").textContent = u.charAt(0).toUpperCase();
+    gambar(u);
     $("p-email").textContent = SESI.email || "";
     $("p-role").textContent = isAdmin() ? "Admin" : "Member";
     $ ("p-nama").textContent = "@" + u; $("p-user").value = u;
@@ -39,6 +39,42 @@
     let b = "id"; try { b = localStorage.getItem("bhs") || "id"; } catch {}
     document.querySelector('input[name=bhs][value=' + b + ']').checked = true;
   }
+  function pasang(el, url){ el.style.backgroundImage = url ? 'url("' + encodeURI(url) + '")' : ""; }
+  function gambar(u){
+    for (const el of [$("p-av"), $("p-pra-foto")]) { el.textContent = SESI.foto ? "" : u.charAt(0).toUpperCase(); pasang(el, SESI.foto); }
+    pasang($("p-latar"), SESI.latar); $("p-latar").hidden = !SESI.latar; pasang($("p-pra-latar"), SESI.latar);
+    document.querySelector('[data-hapus=foto]').hidden = !SESI.foto;
+    document.querySelector('[data-hapus=latar]').hidden = !SESI.latar;
+  }
+  // Perkecil di HP sebelum diunggah supaya hemat kuota dan di bawah 2 MB.
+  async function kecilkan(file, maks){
+    const src = URL.createObjectURL(file);
+    try {
+      const img = new Image(); img.src = src;
+      await img.decode().catch(() => { throw new Error("File itu bukan gambar yang bisa dibuka."); });
+      const k = Math.min(1, maks / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const x = c.getContext("2d"); x.fillStyle = "#210e30"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise((ok, gagal) => c.toBlob(b => b ? ok(b) : gagal(new Error("Gambar gagal diproses.")), "image/jpeg", .85));
+    } finally { URL.revokeObjectURL(src); }
+  }
+  async function simpanGambar(jenis, file){
+    const status = $("p-edit-status"), tombol = $("p-edit-box").querySelectorAll("input,[data-hapus]");
+    tombol.forEach(x => x.disabled = true);
+    status.textContent = file ? "Mengunggah…" : "Menghapus…";
+    try {
+      await DB.simpanGambarProfil(jenis, file ? await kecilkan(file, jenis === "foto" ? 512 : 1440) : null);
+      SESI = await DB.sesi(); gambar(userNow());
+      status.textContent = file ? "Gambar tersimpan." : "Gambar dihapus.";
+    } catch (e) { status.textContent = "Gagal: " + e.message; }
+    finally { tombol.forEach(x => x.disabled = false); }
+  }
+  $("p-edit").onclick = () => { $("p-edit-status").textContent = ""; $("p-edit-box").showModal(); };
+  $("p-edit-tutup").onclick = () => $("p-edit-box").close();
+  $("p-edit-box").querySelectorAll("input[type=file]").forEach(i => i.onchange = () => { const f = i.files[0]; i.value = ""; if (f) simpanGambar(i.dataset.jenis, f); });
+  $("p-edit-box").querySelectorAll("[data-hapus]").forEach(b => b.onclick = () => simpanGambar(b.dataset.hapus, null));
+  addEventListener("hashchange", () => { if (curHash() !== "#profil" && $("p-edit-box").open) $("p-edit-box").close(); });
   function tab(n){
     document.querySelectorAll("#profil [data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === n));
     ["info","sec","bhs"].forEach(t => $("tab-" + t).hidden = t !== n);
