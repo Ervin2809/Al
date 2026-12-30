@@ -528,13 +528,15 @@
       <input id="broadcast-media" type="url" placeholder="https://.../gambar.jpg atau video.mp4">
       <label for="broadcast-link">Tautan (opsional)</label>
       <input id="broadcast-link" type="url" placeholder="https://...">
+      <label for="broadcast-category">Kategori</label><select id="broadcast-category"><option value="informasi">Informasi</option><option value="telegram">Telegram</option><option value="topup">Top Up</option><option value="pembelian">Pembelian</option><option value="wallet">Wallet</option></select>
       <label for="broadcast-target">Kirim ke</label>
       <select id="broadcast-target"><option value="ALSTORE">Pengguna ALSTORE</option><option value="ALL">Semua web (AL-STORE + ALXITTER)</option></select>
       <button class="btn p" id="broadcast-send" type="submit">Kirim broadcast</button>
       <p id="broadcast-status" role="status"></p>
     </form>
   </section>
-  <h2>Pengumuman terbaru</h2>
+  <h2>Aktivitas terbaru</h2>
+  <div class="broadcast-filters" id="broadcast-filters" role="group" aria-label="Filter broadcast"><button type="button" class="on" data-broadcast-filter="all">Semua</button><button type="button" data-broadcast-filter="informasi">Informasi</button><button type="button" data-broadcast-filter="telegram">Telegram</button><button type="button" data-broadcast-filter="topup">Top Up</button><button type="button" data-broadcast-filter="pembelian">Pembelian</button><button type="button" data-broadcast-filter="wallet">Wallet</button></div>
   <div id="broadcast-list" class="broadcast-list"><p class="lead">Memuat pengumuman...</p></div>
 </main>
 <section id="dlg-latar-bg" class="bg-page" hidden><h3>Latar Belakang Produk</h3><p>Pilih latar belakang yang ingin kamu lihat. Pilihan tersimpan untuk akun/perangkatmu sendiri.</p><div class="bg-opsi"><button type="button" id="bg-foto">Foto</button><button type="button" id="bg-video">Video</button></div><section id="bg-video-kategori" hidden><p>Kategori video</p><div class="bg-opsi"><button type="button" data-bg-video="donghua">Donghua</button><button type="button" data-bg-video="alam">Alam Asli</button><button type="button" data-bg-video="anime">Anime</button></div><small id="bg-video-info">Donghua tersedia. Alam Asli dan Anime belum memiliki video.</small></section><div id="bg-media-list" class="bg-media-list"></div><p id="bg-status" role="status"></p><button class="btn" type="button" id="bg-tutup">← Kembali</button></section>
