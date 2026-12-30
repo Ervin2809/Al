@@ -140,9 +140,13 @@ body[data-product-bg="video"] #product-bg-video{display:block!important}
  background-position:center center!important;
  background-repeat:no-repeat!important;
 }
-body>*:not(#global-user-background):not(#product-bg-video){
- position:relative;
- z-index:1;
+/* Keep page layers below fixed navigation and floating controls. */
+body>*:not(#global-user-background):not(#product-bg-video){z-index:1;}
+#menu,#menu-toggle,#btn-menu,#tombol-menu,.menu-toggle,.menu-btn,.titik-tiga,.more-menu,.header-menu-button{
+ position:fixed!important;
+ left:auto!important;
+ right:16px!important;
+ z-index:100001!important;
 }
 #product-bg-video{
  position:fixed!important;
