@@ -9,8 +9,20 @@
   let cachedItems = [];
   if (!menu || !page || !form || !list) return;
 
-  // Tangkap aksi di tombol sebelum handler menu umum agar rute tidak tertimpa
-  // oleh handler penutup drawer yang mengembalikan pengguna ke Home.
+  // Tangkap dari document capture: handler ancestor pada drawer tidak boleh mengalihkan ke Home.
+  document.addEventListener("click", event => {
+    const trigger = event.target instanceof Element ? event.target.closest("#m-broadcast") : null;
+    if (!trigger) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    document.body.classList.remove("buka");
+    const drawer = document.getElementById("menu");
+    if (drawer) drawer.style.visibility = "";
+    goto("broadcast");
+    requestAnimationFrame(() => muatBroadcast());
+  }, true);
+
   const bukaHalamanBroadcast = event => {
     event.preventDefault();
     event.stopPropagation();
