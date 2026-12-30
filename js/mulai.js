@@ -1,6 +1,6 @@
 // Muat data awal dari database setelah semua skrip halaman siap.
 async function tampilkanMaintenance(pesan, nama) {
-  const response = await fetch("/maintenance.html?v=20261230-v2", { cache: "no-store" });
+  const response = await fetch("/maintenance.html?v=20261230-v3", { cache: "no-store" });
   if (!response.ok) throw new Error("Halaman maintenance gagal dimuat.");
   const source = await response.text();
   const parsed = new DOMParser().parseFromString(source, "text/html");

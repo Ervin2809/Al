@@ -35,6 +35,7 @@
   .batal{border:0;background:none;color:#5b628a;cursor:pointer}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   #login-error{min-height:20px;margin:8px 0 0;color:#c6284b;font-size:13px}
+  p.info-beli{background:#fff;border:2px dashed #5b5cf0;border-radius:14px;padding:14px;color:#1d2350}
 </style></head>
 <body><div id="maintenance"><div class="garis"></div><main>
 <svg viewBox="0 0 420 270" role="group" aria-label="Dua teknisi sedang memperbaiki website">
@@ -84,6 +85,7 @@
 </svg>
 <span class="label">Perbaikan sedang berlangsung</span><h1>Website lagi dibenerin</h1>
 <p id="maintenance-message">Tim kami lagi bekerja supaya layanan makin cepat dan lancar. Coba balik lagi sebentar lagi, ya.</p>
-<a id="kontak" href="#">Hubungi Admin</a></main><div class="garis"></div></div>
+<p class="info-beli"><b>Mau beli sekarang?</b><br>Selama perbaikan, pembelian dialihkan ke manual lewat admin Telegram.</p>
+<a id="kontak" href="#">Beli Manual via Admin</a></main><div class="garis"></div></div>
 <dialog id="login"><form id="form"><h2>Login Admin</h2><input id="user" name="email" type="email" placeholder="Email admin" autocomplete="username" required><input id="pass" name="password" type="password" placeholder="Password" autocomplete="current-password" required><p id="login-error" role="alert"></p><button class="tombol" type="submit">Masuk</button><button type="button" class="batal" id="batal">Batal</button></form></dialog>
 </body></html>
