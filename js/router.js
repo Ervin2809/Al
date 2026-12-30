@@ -26,11 +26,12 @@ function bersihkan(){
   if(!/^https?:$/.test(location.protocol) || /^item-slug-/.test(HAL)) return;
   try{history.replaceState({hal:HAL},"",alamatHal(HAL)+location.search);}catch{}
 }
-let HAL=dariAlamat()||(history.state&&history.state.hal)||"top";
+let HAL=dariAlamat()||(history.state&&history.state.hal)||(()=>{try{return localStorage.getItem("al-last-page-v1")||"top";}catch{return "top";}})();
 bersihkan();
 function curHash(){return "#"+HAL;}
 function setHal(t,ganti){
   HAL=t;
+  try{localStorage.setItem("al-last-page-v1",t);}catch{}
   try{history[ganti?"replaceState":"pushState"]({hal:t},"",/^https?:$/.test(location.protocol)?alamatHal(t)+location.search:undefined);}catch{}
 }
 function goto(t,ganti){
@@ -47,7 +48,7 @@ function selesaikanRuteProduk(){
   dispatchEvent(new Event("hashchange"));
 }
 addEventListener("popstate",e=>{
-  HAL=dariAlamat()||(e.state&&e.state.hal)||"top";
+  HAL=dariAlamat()||(e.state&&e.state.hal)||(()=>{try{return localStorage.getItem("al-last-page-v1")||"top";}catch{return "top";}})();
   if(HAL.startsWith("item-slug-")) selesaikanRuteProduk(); else bersihkan();
   dispatchEvent(new Event("hashchange"));
 });
