@@ -27,6 +27,26 @@ async function selesaiMasuk(){
   if (!SESI) return;
   HARGA_MEMBER = await DB.hargaMember(); DISKON_RES = await DB.diskonReseller().catch(() => 0); tampilPopuler(); katalog(); sesi(); goto("top");
 }
+async function lanjutSetelahLogin(){
+  const faktor = await DB.mfaLoginCheck();
+  if (!faktor) return selesaiMasuk();
+  const challenge = await DB.mfaChallenge(faktor.factorId);
+  const dialogMfa = $("mfa-login");
+  $("mfa-login-code").value = "";
+  $("mfa-login-info").textContent = "";
+  dialogMfa.showModal();
+  $("mfa-login-verify").onclick = async () => {
+    const code = $("mfa-login-code").value.trim();
+    if (!/^\\d{6}$/.test(code)) { $("mfa-login-info").textContent = "Masukkan kode 6 digit."; return; }
+    const button = $("mfa-login-verify"); button.disabled = true;
+    $("mfa-login-info").textContent = "Memeriksa kode…";
+    try {
+      await DB.mfaVerifikasi({ factorId: faktor.factorId, challengeId: challenge.id, code });
+      dialogMfa.close(); await selesaiMasuk();
+    } catch (e) { $("mfa-login-info").textContent = e.message || "Kode salah atau kedaluwarsa."; }
+    finally { button.disabled = false; }
+  };
+}
 async function keluar(){
   try { await DB.keluar(); } catch (e) { dialog("Gagal keluar", e.message); return; }
   SESI = null; HARGA_MEMBER = {}; DISKON_RES = 0; tampilPopuler(); katalog(); $("form-akun").reset(); setMode("masuk"); sesi();
@@ -64,10 +84,10 @@ $("form-akun").onsubmit = async e => { e.preventDefault();
   try {
     if (mode === "daftar") await DB.daftar({ username: login, email: $("email").value.trim(), password });
     else await DB.masuk({ login, password });
-    $("sandi").value = ""; $("sandi").oninput(); await selesaiMasuk();
+    $("sandi").value = ""; $("sandi").oninput(); await lanjutSetelahLogin();
   } catch (err) { info(err.message); }
 };
-$("google").onclick = async () => { try { await DB.masukGoogle(); await selesaiMasuk(); } catch (e) { info(e.message); } };
+$("google").onclick = async () => { try { await DB.masukGoogle(); await lanjutSetelahLogin(); } catch (e) { info(e.message); } };
 // Login Google langsung di web, supaya layar Google menampilkan domain toko, bukan domain Supabase.
 // Hanya di domain yang terdaftar di "Authorized JavaScript origins"; selain itu tombol lama (redirect) tetap dipakai.
 const GOOGLE_ID = "344366471605-1sepon7gsrvurcfiie64jct5p4eivtgb.apps.googleusercontent.com";
