@@ -19,6 +19,10 @@ const emailSaya = async () => (await klien().auth.getSession()).data.session?.us
 const balik = () => location.origin + location.pathname;
 const tanggal = t => t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
 window.DB = {
+  maintenance: async () => {
+    const d = cek(await klien().from("site_maintenance").select("enabled,message").eq("app", APP).maybeSingle());
+    return d || { enabled: false, message: "" };
+  },
   // --- akun ---
   sesi: async () => {
     if (!sb) return null;
