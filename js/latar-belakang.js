@@ -24,14 +24,15 @@ function setMuted(value){muted=!!value;try{localStorage.setItem("product-backgro
 function syncVideo(){if(!video)return;const item=files.find(x=>x.repo+"/"+x.path===chosen)||selectedMedia,valid=mode==="video"&&item&&item.type==="video";if(!valid){video.pause();return;}if(document.hidden){video.pause();return;}if(video.src!==item.url){video.src=item.url;video.load();}video.muted=muted;video.volume=1;video.play().catch(()=>{const st=$("bg-status");if(st)st.textContent="Tekan layar di halaman produk untuk mengaktifkan suara video.";});}
 function apply(){
  const item=files.find(x=>x.repo+"/"+x.path===chosen)||selectedMedia;
- const valid=!!(item&&((mode==="photo"&&item.type==="photo")||(mode==="video"&&item.type==="video")));
- document.documentElement.style.background="transparent";
- document.body.style.background="transparent";
- document.body.dataset.productBg=valid&&mode==="video"?"video":"photo";
+ const onProduct=!!document.querySelector("#katalog:not([hidden]),#detail:not([hidden])");
+ const valid=!!(onProduct&&item&&((mode==="photo"&&item.type==="photo")||(mode==="video"&&item.type==="video")));
+ document.documentElement.style.background="";
+ document.body.style.background="";
+ if(valid)document.body.dataset.productBg=mode==="video"?"video":"photo";else delete document.body.dataset.productBg;
  bgLayer.style.backgroundImage=valid&&mode==="photo"?"linear-gradient(rgba(8,10,20,.35),rgba(8,10,20,.45)),url('"+item.url+"')":"none";
  bgLayer.style.display=valid&&mode==="photo"?"block":"none";
  if(valid&&mode==="video"){
-   if(video){video.style.display="block";video.style.position="fixed";video.style.inset="0";video.style.width="100vw";video.style.height="100vh";video.style.height="100dvh";video.style.objectFit="cover";video.style.zIndex="0";}
+  if(video){video.style.display="block";video.style.position="fixed";video.style.inset="0";video.style.width="100vw";video.style.height="100vh";video.style.height="100dvh";video.style.objectFit="cover";video.style.zIndex="-1";}
  }else if(video){video.pause();video.style.display="none";}
  syncVideo();
 }
