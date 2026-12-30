@@ -71,3 +71,21 @@ body:has(#katalog:not([hidden]))::before,body:has(#detail:not([hidden]))::before
 body:has(#katalog:not([hidden])) #product-sound-toggle,body:has(#detail:not([hidden])) #product-sound-toggle{display:grid}
 body:has(#detail:not([hidden])) .wa{display:grid}
 .wa img{width:32px;height:32px;object-fit:contain;display:block}
+
+/* Fix video background stacking and prevent the photo fallback from covering it on mobile browsers. */
+body:has(#katalog:not([hidden]))[data-product-bg="video"]::before,
+body:has(#detail:not([hidden]))[data-product-bg="video"]::before{
+  background-image:none!important;
+  background:none!important;
+  z-index:-2!important;
+}
+#product-bg-video{
+  z-index:-1!important;
+  object-fit:cover;
+  object-position:center center;
+  background:transparent!important;
+}
+body:has(#katalog:not([hidden]))[data-product-bg="video"],
+body:has(#detail:not([hidden]))[data-product-bg="video"]{
+  background:transparent!important;
+}
