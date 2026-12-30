@@ -33,3 +33,11 @@
   })).observe(document.documentElement, {subtree:true,childList:true,characterData:true});
   document.documentElement.dataset.domainBrand = brand;
 })();
+
+
+// Pop up kerja sama AlSTORE x ALXITTER
+(() => {
+  const s = document.createElement('script');
+  s.src = '/js/popup-kerjasama.js?v=1';
+  document.body.appendChild(s);
+})();
