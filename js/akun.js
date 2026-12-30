@@ -37,7 +37,7 @@ async function lanjutSetelahLogin(){
   dialogMfa.showModal();
   $("mfa-login-verify").onclick = async () => {
     const code = $("mfa-login-code").value.trim();
-    if (!/^\\d{6}$/.test(code)) { $("mfa-login-info").textContent = "Masukkan kode 6 digit."; return; }
+    if (!/^\d{6}$/.test(code)) { $("mfa-login-info").textContent = "Masukkan kode 6 digit."; return; }
     const button = $("mfa-login-verify"); button.disabled = true;
     $("mfa-login-info").textContent = "Memeriksa kode…";
     try {
