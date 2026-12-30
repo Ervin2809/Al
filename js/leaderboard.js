@@ -13,7 +13,7 @@
     const d = data.slice().sort((a, b) => b.total - a.total).slice(0, 10);
     const medali = ["🥇", "🥈", "🥉"], urut = [1, 0, 2];
     const hd = semuaHadiah[p] || {};
-    const media = x => { const u = x ? latar[x.nama] : ""; return u ? ( /\\.(mp4|webm|mov)(?:\\?|$)/i.test(u) ? '<video class="l-bg-video" src="' + esc(u) + '" autoplay muted loop playsinline></video>' : '<span class="l-bg-photo" style="background-image:url(&quot;' + esc(u) + '&quot;)"></span>') : ""; };
+    const media = x => { const u = x ? latar[x.nama] : ""; return u ? ( /\.(mp4|webm|mov)(?:\?|$)/i.test(u) ? '<video class="l-bg-video" src="' + esc(u) + '" autoplay muted loop playsinline></video>' : '<span class="l-bg-photo" style="background-image:url(&quot;' + esc(u) + '&quot;)"></span>') : ""; };
     const brs = [1, 2, 3].filter(i => hd[i]).map(i => medali[i - 1] + " " + esc(hd[i]));
     $("l-hadiah").innerHTML = brs.length ? "<b>HADIAH</b><br>" + brs.join("<br>") : "";
     $("l-pod").innerHTML = urut.map(i => {
