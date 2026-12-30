@@ -18,7 +18,7 @@
     $("l-hadiah").innerHTML = brs.length ? "<b>HADIAH</b><br>" + brs.join("<br>") : "";
     $("l-pod").innerHTML = urut.map(i => {
       const x = d[i];
-      return '<div class="p l-card' + (i + 1) + (x ? "" : " kosong") + '">' + media(x) + '<span class="l-card-content"><span class="md">' + medali[i] + '</span><b>' + (x ? esc(x.nama) : "Kosong") + '</b><small>' + (x ? rp(x.total) : "-") + '</small></span></div>';
+      return '<div class="p l-card p' + (i + 1) + (x ? "" : " kosong") + '">' + media(x) + '<span class="l-card-content"><span class="md">' + medali[i] + '</span><b>' + (x ? esc(x.nama) : "Kosong") + '</b><small>' + (x ? rp(x.total) : "-") + '</small></span></div>';
     }).join("");
     $("l-list").innerHTML = d.length > 3
       ? d.slice(3).map((x, i) => '<div class="l-row l-card">' + media(x) + '<span class="l-card-content"><span class="no">' + (i + 4) + '</span><b>' + esc(x.nama) + '<small>' + x.pesanan + ' pesanan</small></b><span class="t">' + rp(x.total) + '</span></span></div>').join("")
