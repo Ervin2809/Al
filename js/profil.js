@@ -67,7 +67,7 @@
       return await new Promise((ok, gagal) => c.toBlob(b => b ? ok(b) : gagal(new Error("Gambar gagal diproses.")), "image/jpeg", .85));
     } finally { URL.revokeObjectURL(src); }
   }
-  const MAKS_DETIK = 10, MAKS_MB = 20;
+  const MAKS_DETIK = 60, MAKS_MB = 20;
   async function cekVideo(file){
     if (!["video/mp4","video/webm","video/quicktime"].includes(file.type)) throw new Error("Format video harus MP4, WEBM, atau MOV.");
     if (file.size > MAKS_MB * 1024 * 1024) throw new Error("Ukuran video maksimal " + MAKS_MB + " MB.");
@@ -75,7 +75,7 @@
     try {
       await new Promise((ok, gagal) => { v.preload = "metadata"; v.onloadedmetadata = ok; v.onerror = () => gagal(new Error("Video tidak bisa dibuka.")); v.src = src; });
       // toleransi kecil karena rekaman "10 detik" sering terbaca 10,0x detik
-      if (!(v.duration <= MAKS_DETIK + .5)) throw new Error("Durasi video maksimal " + MAKS_DETIK + " detik.");
+      if (!(v.duration <= MAKS_DETIK + .5)) throw new Error("Durasi video maksimal 1 menit (60 detik).");
       return file;
     } finally { URL.revokeObjectURL(src); }
   }
