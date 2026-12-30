@@ -61,3 +61,13 @@ body:has(#katalog:not([hidden]))::before,body:has(#detail:not([hidden]))::before
 
 .bg-page{position:fixed;inset:0;z-index:99999;display:block;overflow-y:auto;overscroll-behavior:contain;background:var(--bg,#0b1020);color:inherit;padding:clamp(18px,4vw,36px);padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
 .bg-page[hidden]{display:none!important}.bg-page h3{font-size:clamp(25px,5vw,34px);margin:8px 0 10px}.bg-page>p{max-width:760px;line-height:1.55}.bg-page #bg-tutup{margin-top:20px;min-width:120px}.bg-page .bg-media-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:none;overflow:visible;gap:14px}.bg-page .bg-media img,.bg-page .bg-media span{height:clamp(120px,20vw,190px)}.bg-page .bg-opsi{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.bg-page .bg-opsi button{padding:11px 20px;border-radius:12px}
+
+/* Floating product background sound control */
+#product-sound-toggle{position:fixed;right:78px;bottom:96px;z-index:16;width:52px;height:52px;border:0;border-radius:50%;display:none;place-items:center;background:#202938;color:#fff;box-shadow:0 4px 16px #0005;cursor:pointer}
+#product-sound-toggle svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#product-sound-toggle .sound-off{display:none}
+#product-sound-toggle.is-muted .sound-on{display:none}
+#product-sound-toggle.is-muted .sound-off{display:block}
+body:has(#katalog:not([hidden])) #product-sound-toggle,body:has(#detail:not([hidden])) #product-sound-toggle{display:grid}
+body:has(#detail:not([hidden])) .wa{display:grid}
+.wa img{width:32px;height:32px;object-fit:contain;display:block}
