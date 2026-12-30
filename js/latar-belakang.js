@@ -2,7 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id),menu=$("m-latar-bg"),dialog=$("dlg-latar-bg"),video=$("product-bg-video");
 if(!menu||!dialog||!video)return;
-const repos=["Ervin2809/Al","Ervin2809/Chat"],key="product-background-choice-v2";
+const repos=["Ervin2809/Al","Ervin2809/Chat"];let key="product-background-choice-v2:guest";
 let files=[],mode="photo",category="donghua",chosen=null;
 const ext=p=>(p.split(".").pop()||"").toLowerCase(),photo=p=>["png","jpg","jpeg","webp","gif","avif"].includes(ext(p)),movie=p=>["mp4","webm","mov","m4v"].includes(ext(p));
 const categoryOf=p=>{const s=p.toLowerCase();return /alam|nature|landscape|forest|sea/.test(s)?"alam":/anime/.test(s)?"anime":"donghua";};
