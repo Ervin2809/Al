@@ -103,3 +103,19 @@ body[data-product-bg="video"]::after{content:""!important;position:fixed!importa
 #bg-hapus{margin:14px 10px 0 0;padding:11px 18px;border:1px solid #7c3aed;border-radius:12px;color:inherit}
 #product-sound-toggle[hidden]{display:none!important}
 #product-sound-toggle:not([hidden]){display:grid!important}
+
+
+/* UI refinement: keep the announcement only on the home page. */
+.info[hidden]{display:none!important}
+
+/* Make selected product photo/video backgrounds clear, without a heavy dark veil. */
+body:has(#katalog:not([hidden]))::before,
+body:has(#detail:not([hidden]))::before{
+  background-image:linear-gradient(rgba(8,10,20,.06),rgba(8,10,20,.10)),var(--product-bg-image,url('/product-background.png'))!important;
+  background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+body:has(#katalog:not([hidden]))[data-product-bg="photo"]::before,
+body:has(#detail:not([hidden]))[data-product-bg="photo"]::before{
+  background-image:linear-gradient(rgba(8,10,20,.06),rgba(8,10,20,.10)),var(--product-bg-image,url('/product-background.png'))!important;
+}
+body[data-product-bg="video"]::after{background:rgba(8,10,20,.08)!important}
