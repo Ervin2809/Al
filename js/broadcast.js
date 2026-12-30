@@ -82,11 +82,6 @@
       const items = admin ? await DB.daftarBroadcastAdmin() : await DB.daftarBroadcast();
       cachedItems = admin ? items : items.filter(x => x.status === "published" && (x.app === APP || x.app === "ALL"));
       renderItems(admin);
-      if (!tampil.length) {
-        list.append(elemen("p", "lead", "Belum ada pengumuman."));
-        return;
-      }
-      tampil.forEach(item => list.append(kartu(item, admin)));
     } catch (e) {
       list.replaceChildren(elemen("p", "lead", e.message || "Pengumuman gagal dimuat."));
     }
