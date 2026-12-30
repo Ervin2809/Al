@@ -11,3 +11,13 @@ body:has(#katalog:not([hidden])) #katalog{background:transparent}
 /* Reframe portrait artwork so the character is visible instead of only the hair */
 body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){background-position:center 42%;background-size:cover}
 @media (max-width: 700px){body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){background-position:center 38%;background-size:cover}}
+
+/* Mobile: show the full portrait artwork; avoid cover-cropping the subject */
+@media (max-width: 700px){
+ body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){
+  background-size:100% auto!important;
+  background-position:center top!important;
+  background-attachment:scroll!important;
+  background-repeat:no-repeat!important;
+ }
+}
