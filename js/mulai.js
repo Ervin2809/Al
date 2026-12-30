@@ -1,6 +1,6 @@
 // Muat data awal dari database setelah semua skrip halaman siap.
 async function tampilkanMaintenance(pesan, nama) {
-  const response = await fetch("/maintenance.html?v=20261230-v3", { cache: "no-store" });
+  const response = await fetch("/maintenance.html?v=20261230-v4", { cache: "no-store" });
   if (!response.ok) throw new Error("Halaman maintenance gagal dimuat.");
   const source = await response.text();
   const parsed = new DOMParser().parseFromString(source, "text/html");
@@ -15,7 +15,7 @@ async function tampilkanMaintenance(pesan, nama) {
   const message = document.getElementById("maintenance-message");
   if (message) message.textContent = pesan || "Website sedang dalam perbaikan. Silakan kembali beberapa saat lagi.";
   const contact = document.getElementById("kontak");
-  if (contact) contact.href = "https://t.me/AlSTORE28";
+  if (contact) contact.href = "https://t.me/ALXITTER";
   const login = document.getElementById("login");
   const kotak = document.getElementById("kotak");
   const bukaLogin = () => { if (login && !login.open) login.showModal(); };
