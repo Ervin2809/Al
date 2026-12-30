@@ -87,12 +87,19 @@ body:has(#detail:not([hidden])) #detail{background:transparent}
 body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){background-position:center 42%;background-size:cover}
 @media (max-width: 700px){body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){background-position:center 38%;background-size:cover}}
 
-/* Mobile: show the full portrait artwork; avoid cover-cropping the subject */
-@media (max-width: 700px){
- body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){
-  background-size:100% auto!important;
-  background-position:center top!important;
-  background-attachment:scroll!important;
-  background-repeat:no-repeat!important;
- }
+/* Keep the anime artwork visible behind the entire scrolling product page (including iOS Safari). */
+body:has(#katalog:not([hidden])),body:has(#detail:not([hidden])){
+ background:transparent!important;
+ position:relative;
+}
+body:has(#katalog:not([hidden]))::before,body:has(#detail:not([hidden]))::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background-image:linear-gradient(rgba(8,10,20,.48),rgba(8,10,20,.62)),url('/product-background.png');
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
 }
