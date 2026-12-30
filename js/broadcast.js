@@ -9,11 +9,25 @@
   let cachedItems = [];
   if (!menu || !page || !form || !list) return;
 
-  menu.addEventListener("click", () => {
+  // Tangkap aksi di tombol sebelum handler menu umum agar rute tidak tertimpa
+  // oleh handler penutup drawer yang mengembalikan pengguna ke Home.
+  const bukaHalamanBroadcast = event => {
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
     document.body.classList.remove("buka");
+    const drawer = document.getElementById("menu");
+    if (drawer) drawer.style.visibility = "";
     goto("broadcast");
-    muatBroadcast();
-  });
+    requestAnimationFrame(() => muatBroadcast());
+  };
+  menu.addEventListener("click", bukaHalamanBroadcast, true);
+  menu.addEventListener("pointerup", event => {
+    if (event.pointerType === "touch") {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, { capture: true, passive: false });
 
   const amanUrl = value => {
     if (!value) return "";
