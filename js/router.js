@@ -18,7 +18,7 @@ function alamatHal(t){
   const m=/^item-(\d+)$/.exec(t);
   if(m && typeof PRODUK!=="undefined" && PRODUK[+m[1]]){
     const s=slugProduk(PRODUK[+m[1]]), id=PRODUCT_IDS[s];
-    if(id) return "/produk/"+id+"/"+s.replace(/-/g,"_")+"/";
+    if(id) return "/produk/"+id+"/"+s.replace(/-/g,"_");
   }
   return "/";
 }
