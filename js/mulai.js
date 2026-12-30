@@ -1,8 +1,25 @@
 // Muat data awal dari database setelah semua skrip halaman siap.
+function tampilkanMaintenance(pesan, nama) {
+  const style = document.createElement("style");
+  style.textContent = "html,body{margin:0;min-height:100%;background:#0b1020;color:#f5f7ff;font-family:Inter,system-ui,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}.maintenance{width:min(560px,100%);text-align:center;padding:34px 24px;border:1px solid #29334b;border-radius:22px;background:#121a2d;box-sizing:border-box}.maintenance .gear{font-size:52px;margin-bottom:12px}.maintenance h1{font-size:clamp(25px,6vw,36px);margin:0 0 12px}.maintenance p{color:#b7c2d8;line-height:1.7;margin:0}.maintenance small{display:block;color:#8390aa;margin-top:24px}";
+  const main = document.createElement("main");
+  main.className = "maintenance";
+  main.innerHTML = '<div class="gear" aria-hidden="true">🛠️</div><h1>Website Sedang Maintenance</h1><p class="maintenance-message"></p><small>' + nama + '</small>';
+  main.querySelector(".maintenance-message").textContent = pesan || "Website sedang dalam perbaikan. Silakan kembali beberapa saat lagi.";
+  document.title = "Maintenance | " + nama;
+  document.body.replaceChildren(style, main);
+}
+
+// Muat data awal dari database setelah semua skrip halaman siap.
 addEventListener("DOMContentLoaded", async () => {
   try {
+    const [maintenance, sesiAwal] = await Promise.all([DB.maintenance(), DB.sesi()]);
+    if (maintenance.enabled && !sesiAwal?.admin) {
+      tampilkanMaintenance(maintenance.message, "AL-STORE");
+      return;
+    }
     // Dimuat bersamaan supaya halaman siap lebih cepat.
-    const [sesiAwal, produk, hargaAwal] = await Promise.all([DB.sesi(), DB.produk(), DB.hargaMember()]);
+    const [produk, hargaAwal] = await Promise.all([DB.produk(), DB.hargaMember()]);
     SESI = sesiAwal;
     DISKON_RES = SESI ? await DB.diskonReseller().catch(() => 0) : 0;
     PRODUK.splice(0, PRODUK.length, ...produk.map(p => [p.kategori, p.nama, p.harga, p.warna, p.image]));
