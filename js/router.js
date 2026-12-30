@@ -28,6 +28,12 @@ function bersihkan(){
 }
 let HAL=dariAlamat()||(history.state&&history.state.hal)||(()=>{try{return localStorage.getItem("al-last-page-v1")||"top";}catch{return "top";}})();
 bersihkan();
+function simpanHalTerakhir(){
+  try{if(HAL) localStorage.setItem("al-last-page-v1",HAL);}catch{}
+}
+addEventListener("hashchange",simpanHalTerakhir);
+addEventListener("pagehide",simpanHalTerakhir);
+addEventListener("beforeunload",simpanHalTerakhir);
 function curHash(){return "#"+HAL;}
 function setHal(t,ganti){
   HAL=t;
