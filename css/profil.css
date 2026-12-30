@@ -40,9 +40,10 @@ body:has(#profil:not([hidden])) .wa,body:has(#profil:not([hidden])) .info{displa
 
 /* foto profil & background akun */
 .p-av{background-size:cover;background-position:center}
-#p-latar{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
-#p-latar::after{content:"";position:absolute;inset:0;background:#14061fa6}
-#p-latar[hidden]{display:none}
+#profil .p-head{position:relative;isolation:isolate;overflow:hidden;min-height:92px;background-size:cover;background-position:center}
+#profil .p-head::before{content:"";position:absolute;inset:0;background:#14061f99;z-index:0;pointer-events:none}
+#profil .p-head>*:not(video){position:relative;z-index:1}
+#profil .p-head>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
 #p-edit-box{margin:auto;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);background:#210e30;color:var(--text);border:1px solid #492366;border-radius:18px;padding:18px}
 #p-edit-box::backdrop{background:#000a}
 #p-edit-box h2{font:700 18px 'Space Grotesk',Inter;margin:0 0 12px}
