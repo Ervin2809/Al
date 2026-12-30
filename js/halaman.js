@@ -37,8 +37,9 @@ function halaman(){
   const psn = curHash() === "#pesanan";
   const trx = curHash() === "#transaksi";
   const tf = curHash() === "#transfer";
+  const br = curHash() === "#broadcast";
   const bt = ["#faq","#syarat","#garansi","#privasi"].includes(curHash());
-  const dalam = kat || akun || prof || refp || wal || lb || cod || psn || trx || tf || bt || item !== null;
+  const dalam = kat || akun || prof || refp || wal || lb || cod || psn || trx || tf || br || bt || item !== null;
   const footer = document.querySelector("footer");
   if (footer) footer.hidden = !(curHash() === "#top" || kat || item !== null);
   $("bantuan").hidden = !bt;
@@ -49,9 +50,10 @@ function halaman(){
   $("pesanan").hidden = !psn;
   $("transaksi").hidden = !trx;
   $("transfer").hidden = !tf;
+  $("broadcast").hidden = !br;
   $("profil").hidden = !prof;
   $("akun").hidden = !akun;
-  document.title = (item !== null ? PRODUK[item][1] : kat ? "Produk" : akun ? "Masuk" : prof ? "Profil" : refp ? "Referral" : wal ? "Wallet" : lb ? "Leaderboard" : cod ? "Kode Saya" : psn ? "Pesanan" : trx ? "Transaksi" : tf ? "Transfer Saldo" :  bt ? ({"#faq":"FAQ","#syarat":"Syarat & Ketentuan","#garansi":"Kebijakan Garansi","#privasi":"Kebijakan Privasi"})[curHash()] : "Beranda") + " - ALXITTER";
+  document.title = (item !== null ? PRODUK[item][1] : kat ? "Produk" : akun ? "Masuk" : prof ? "Profil" : refp ? "Referral" : wal ? "Wallet" : lb ? "Leaderboard" : cod ? "Kode Saya" : psn ? "Pesanan" : trx ? "Transaksi" : tf ? "Transfer Saldo" : br ? "Broadcast" :  bt ? ({"#faq":"FAQ","#syarat":"Syarat & Ketentuan","#garansi":"Kebijakan Garansi","#privasi":"Kebijakan Privasi"})[curHash()] : "Beranda") + " - ALXITTER";
   const pindah = $("home").hidden && !dalam;
   $("katalog").hidden = !kat;
   $("detail").hidden = item === null;
