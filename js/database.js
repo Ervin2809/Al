@@ -19,6 +19,14 @@ const emailSaya = async () => (await klien().auth.getSession()).data.session?.us
 const balik = () => location.origin + location.pathname;
 const tanggal = t => t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
 window.DB = {
+  masukAdmin: async ({ email, password }) => {
+    cek(await klien().auth.signInWithPassword({ email, password }));
+    const p = await klien().from("profiles").select("is_admin").eq("id", (await klien().auth.getSession()).data.session?.user.id).single();
+    if (p.error || p.data?.is_admin !== true) {
+      await klien().auth.signOut();
+      throw new Error("Akun ini bukan admin.");
+    }
+  },
   maintenance: async () => {
     const d = cek(await klien().from("site_maintenance").select("enabled,message").eq("app", APP).maybeSingle());
     return d || { enabled: false, message: "" };
