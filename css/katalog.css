@@ -48,3 +48,13 @@ body:has(#detail:not([hidden]))[data-product-bg="video"] #product-bg-video{displ
 #bg-video-kategori{margin:14px 0;padding-top:10px;border-top:1px solid #493552}
 #bg-video-kategori .bg-opsi{grid-template-columns:1fr}
 #bg-video-info,#bg-status{display:block;color:#d4c6df;font-size:12px;margin:10px 0}
+
+/* Background media picker shared by AL-STORE and ALXITTER */
+body:has(#katalog:not([hidden]))::before,body:has(#detail:not([hidden]))::before{background-image:linear-gradient(rgba(8,10,20,.48),rgba(8,10,20,.62)),var(--product-bg-image,url('/product-background.png'))!important;background-size:cover;background-position:center center;background-repeat:no-repeat}
+.bg-media-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:42vh;overflow:auto;margin:12px 0}
+.bg-media{min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172033;display:flex;flex-direction:column;gap:6px;align-items:center}
+.bg-media.active,.bg-media:focus-visible{outline:2px solid #2563eb;border-color:#2563eb}
+.bg-media img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+.bg-media span{display:grid;place-items:center;width:100%;height:100px;border-radius:8px;background:#e8eefb;color:#2563eb;font-size:30px}
+.bg-media small{font-size:11px;overflow-wrap:anywhere;text-align:center}
+.bg-opsi button.active{background:#2563eb;color:#fff;border-color:#2563eb}
