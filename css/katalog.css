@@ -119,3 +119,10 @@ body[data-product-bg="video"]::before{background:none!important}
 }
 body[data-product-bg="video"] #product-bg-video{display:block!important}
 #product-sound-toggle{display:grid!important}
+
+/* Stack sound toggle directly above the Telegram floating button. */
+#product-sound-toggle{
+ right:20px!important;
+ bottom:164px!important;
+ z-index:30!important;
+}
