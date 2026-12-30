@@ -26,7 +26,7 @@ function bersihkan(){
   if(!/^https?:$/.test(location.protocol) || /^item-slug-/.test(HAL)) return;
   try{history.replaceState({hal:HAL},"",alamatHal(HAL)+location.search);}catch{}
 }
-let HAL=(history.state&&history.state.hal)||dariAlamat()||"top";
+let HAL=dariAlamat()||(history.state&&history.state.hal)||"top";
 bersihkan();
 function curHash(){return "#"+HAL;}
 function setHal(t,ganti){
@@ -47,7 +47,7 @@ function selesaikanRuteProduk(){
   dispatchEvent(new Event("hashchange"));
 }
 addEventListener("popstate",e=>{
-  HAL=(e.state&&e.state.hal)||dariAlamat()||"top";
+  HAL=dariAlamat()||(e.state&&e.state.hal)||"top";
   if(HAL.startsWith("item-slug-")) selesaikanRuteProduk(); else bersihkan();
   dispatchEvent(new Event("hashchange"));
 });
