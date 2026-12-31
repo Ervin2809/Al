@@ -148,7 +148,7 @@ window.DB = {
   kodeSaya: async () => cek(await klien().from("user_keys").select("produk,kode,status,created_at").order("id", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
   riwayatPesananSaya: async () => cek(await klien().from("orders")
-    .select("id,produk,paket,jumlah,total,cara,status,created_at,paid_at,expires_at,token,qris_image,bayar_total")
+    .select("id,produk,paket,jumlah,total,cara,status,catatan,created_at,paid_at,expires_at,token,qris_image,bayar_total")
     .eq("app", APP).order("created_at", { ascending: false }))
     .map(x => ({ ...x, tanggal: tanggal(x.created_at) })),
   tukarKode: kode => rpc("tukar_kode", { p_kode: kode, p_app: APP }),
