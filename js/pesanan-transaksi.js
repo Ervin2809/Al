@@ -1,9 +1,9 @@
 (function(){
   const $ = id => document.getElementById(id);
-  const label = { lunas:"SUKSES", dibayar:"DIBAYAR", diproses:"DIPROSES", menunggu:"MENUNGGU", gagal:"GAGAL", batal:"DIBATALKAN", kedaluwarsa:"KEDALUWARSA", expired:"KEDALUWARSA", tinjau:"DITINJAU" };
-  const kelas = { lunas:"c-aktif", dibayar:"c-aktif", diproses:"c-menunggu", menunggu:"c-menunggu", gagal:"c-gagal", batal:"c-gagal", kedaluwarsa:"c-gagal", expired:"c-gagal", tinjau:"c-menunggu" };
+  const label = { lunas:"SUKSES", dibayar:"DIBAYAR", diproses:"DIPROSES", menunggu:"MENUNGGU", gagal:"GAGAL", menunggu_pesanan:"MENUNGGU PESANAN", batal:"DIBATALKAN", kedaluwarsa:"KEDALUWARSA", expired:"KEDALUWARSA", tinjau:"DITINJAU" };
+  const kelas = { lunas:"c-aktif", dibayar:"c-aktif", diproses:"c-menunggu", menunggu:"c-menunggu", gagal:"c-gagal", menunggu_pesanan:"c-menunggu", batal:"c-gagal", kedaluwarsa:"c-gagal", expired:"c-gagal", tinjau:"c-menunggu" };
   const kadaluarsa = x => x.status === "menunggu" && x.expires_at && Date.parse(x.expires_at) < Date.now();
-  const stat = x => kadaluarsa(x) ? "kedaluwarsa" : x.status;
+  const stat = x => kadaluarsa(x) ? "kedaluwarsa" : (x.status === "gagal" && /saldo drip admin kurang/i.test(String(x.catatan || "")) ? "menunggu_pesanan" : x.status);
   const pill = st => '<em class="' + (kelas[st] || "c-pakai") + '">' + esc(label[st] || String(st || "DIPROSES").toUpperCase()) + '</em>';
   const buka = {};
   const tombolQris = (x, judul) => {
