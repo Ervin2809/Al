@@ -16,6 +16,23 @@
     const d = buka[b.dataset.qris]; if (!d) return;
     tampilQris(d.judul, { id: d.x.id, token: d.x.token, bayar_total: d.x.bayar_total || d.x.total || d.x.nominal, qris_image: d.x.qris_image, expires_at: d.x.expires_at });
   });
+  const detailOrder = {};
+  const tombolDetail = x => {
+    const st = stat(x);
+    detailOrder[x.id] = x;
+    if (st === "lunas") return '<button class="r-btn p" data-order-codes="' + esc(x.id) + '" style="margin-top:10px;padding:10px">Ambil Key / Lihat Codes</button>';
+    if (st === "menunggu_pesanan") return '<button class="r-btn p" data-order-detail="' + esc(x.id) + '" style="margin-top:10px;padding:10px">Lihat Detail Pesanan</button>';
+    return "";
+  };
+  document.addEventListener("click", e => {
+    const key = e.target.closest("[data-order-codes]");
+    if (key) { goto("codes"); return; }
+    const detail = e.target.closest("[data-order-detail]");
+    if (!detail) return;
+    const x = detailOrder[detail.dataset.orderDetail];
+    if (!x) return;
+    dialog("Detail Pesanan", "ID: " + x.id + "\\nProduk: " + (x.produk || "-") + "\\nPaket: " + (x.paket || "-") + "\\nStatus: MENUNGGU PESANAN\\n\\nPesanan sudah tercatat. Admin sedang menyiapkan/mengirim produk secara manual. Setelah status SUKSES, tekan tombol Ambil Key / Lihat Codes. Key yang sudah masuk ke akun akan tersedia di menu Codes.");
+  });
   const gagalMuat = (el, e) => { console.error(e); el.innerHTML = '<div class="r-empty"><b>Gagal dimuat</b>' + esc(e.message || "Coba muat ulang halaman.") + '</div>'; };
   async function muatPesanan(){
     const el = $("ps-list");
@@ -26,7 +43,7 @@
         '<div class="c-item"><div class="c-top"><b>' + esc(x.produk || "Produk") + '</b>' + pill(stat(x)) + '</div>' +
         '<div class="c-order-detail">' + (x.paket ? '<span>Paket: ' + esc(x.paket) + '</span>' : '') +
         '<span>Jumlah: ' + esc(x.jumlah ?? 1) + '</span><b>' + rp(Number(x.total) || 0) + '</b></div>' +
-        '<small>ID: ' + esc(x.id) + '</small><small>' + esc(x.tanggal || "") + (x.cara ? ' · ' + esc(String(x.cara).toUpperCase()) : '') + '</small>' + tombolQris(x, (x.produk || "Produk") + (x.paket ? " - " + x.paket : "")) + '</div>'
+        '<small>ID: ' + esc(x.id) + '</small><small>' + esc(x.tanggal || "") + (x.cara ? ' · ' + esc(String(x.cara).toUpperCase()) : '') + '</small>' + tombolQris(x, (x.produk || "Produk") + (x.paket ? " - " + x.paket : "")) + tombolDetail(x) + '</div>'
       ).join("") : '<div class="r-empty"><b>Belum ada pesanan</b>Pesanan yang kamu buat akan muncul di sini.</div>';
     } catch (e) { gagalMuat(el, e); }
   }
