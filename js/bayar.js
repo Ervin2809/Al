@@ -56,7 +56,7 @@ async function pantau(trx){
         $("q-habis").hidden = $("q-ulang").hidden = false;
         return;
       }
-      if (s.status !== "menunggu") tampilHasil(trx, s); // dibayar / diproses / gagal: key masih disiapkan
+      if (!["menunggu", "menunggu_pesanan"].includes(s.status)) tampilHasil(trx, s); // status menunggu tidak membuka modal otomatis
     } catch (e) { console.error(e); }
     await new Promise(r => setTimeout(r, 3000));
   }
@@ -85,14 +85,14 @@ function tampilHasil(trx, s){
 }
 // Setelah halaman dimuat ulang: lanjutkan transaksi terakhir (mis. tab tertutup saat sudah bayar).
 async function lanjutTrx(){
+  // Pemulihan transaksi hanya memeriksa status di belakang layar.
+  // QRIS belum dibayar dan pesanan menunggu Drip tidak boleh membuka modal sendiri.
   const t = bacaTrx(); if (!t) return;
   try {
     const s = await DB.cekPesanan(t.id, t.token);
-    if (s.status === "menunggu") {
-      // QRIS yang masih menunggu tidak dibuka otomatis; buka lewat halaman Pesanan/Transaksi.
-      if (t.exp <= Date.now()) simpanTrx(null);
-    } else if (s.status === "batal") simpanTrx(null);
-    else { tampilHasil(t, s); if (s.status !== "lunas" && s.status !== "tinjau") pantau(t); }
+    if (["menunggu", "menunggu_pesanan"].includes(s.status)) return;
+    if (s.status === "batal") simpanTrx(null);
+    // Status lain tetap tersimpan untuk dibuka dari halaman riwayat saat pengguna menekannya.
   } catch (e) { if (/tidak ditemukan/i.test(e.message)) simpanTrx(null); }
 }
 $("hasil").addEventListener("close", () => { if (hasilAkhir) { simpanTrx(null); hasilAkhir = false; } });
