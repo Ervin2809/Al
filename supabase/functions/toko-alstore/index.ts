@@ -472,9 +472,31 @@ async function sinkron(req: Request) {
   for (const o of tunggu ?? []) { try { await periksaBayar(o); } catch (e) { console.error("periksa", o.id, (e as Error).message); } }
   const { data: tungguIsi } = await db.from("topups").select("*").eq("app", APP).eq("status", "menunggu").not("mutasiku_id", "is", null).gt("created_at", sejam).limit(20);
   for (const t of tungguIsi ?? []) { try { await periksaIsi(t); } catch (e) { console.error("periksa isi", t.id, (e as Error).message); } }
-  const { data: antre } = await db.from("orders").select("id").eq("app", APP).in("status", ["dibayar", "diproses", "gagal"]).gt("paid_at", new Date(Date.now() - 24 * 3600e3).toISOString()).limit(10);
-  for (const o of antre ?? []) { try { await proses(o.id); } catch (e) { console.error("proses", o.id, (e as Error).message); } }
-  hasil.menunggu = tunggu?.length ?? 0; hasil.menunggu_isi = tungguIsi?.length ?? 0; hasil.antre = antre?.length ?? 0;
+  const batasRetry = new Date(Date.now() - 24 * 3600e3).toISOString();
+  const { data: antre } = await db.from("orders").select("id,status,catatan")
+    .eq("app", APP).in("status", ["dibayar", "diproses", "gagal"])
+    .gt("paid_at", batasRetry).limit(30);
+  let dicobaUlang = 0;
+  for (const o of antre ?? []) {
+    try {
+      // klaim_pesanan hanya mengklaim order dibayar/diproses. Kembalikan order yang
+      // gagal khusus karena saldo Drip kurang ke antrean dibayar saat cron berjalan.
+      if (o.status === "gagal" && /saldo drip admin kurang/i.test(String(o.catatan ?? ""))) {
+        const { data: pulih, error: pulihErr } = await db.from("orders")
+          .update({ status: "dibayar", catatan: null })
+          .eq("id", o.id).eq("app", APP).eq("status", "gagal")
+          .ilike("catatan", "%Saldo Drip admin kurang%").select("id").maybeSingle();
+        if (pulihErr) throw pulihErr;
+        if (!pulih) continue;
+        dicobaUlang++;
+      }
+      await proses(o.id);
+    } catch (e) { console.error("proses/ulang", o.id, (e as Error).message); }
+  }
+  hasil.menunggu = tunggu?.length ?? 0;
+  hasil.menunggu_isi = tungguIsi?.length ?? 0;
+  hasil.antre = antre?.length ?? 0;
+  hasil.dicoba_ulang_saldo_drip = dicobaUlang;
   return out(hasil);
 }
 
